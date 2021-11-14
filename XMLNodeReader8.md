@@ -4,4 +4,4 @@ XMLNodeReader8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#c
 * to an object mode stream of [Buffer](https://nodejs.org/docs/latest/api/buffer.html)s representing complete raw byte sequences corresponding to its nodes.
 
 # Limitations
-* The input stream must be in `utf-8` or an 8-bit `ascii` compatible encoding
+* The input stream must be either in `utf-8` or in an 8-bit encoding which first half (up to 127th character) is equal to `ascii`'s one.
