@@ -17,3 +17,15 @@ someBinaryInputStream.pipe (nr).pipe (someObjectOutputStream)
 |Name|Default|Description|
 |-|-|-|
 |maxLength|1048576|Maximum length of a single node source, bytes|
+
+# What it does
+XMLNodeReader8 splits the incoming stream into byte ranges matching with following templates:
+| Template | Explanation |
+|-|-|
+|`<?` ... `?>`|PI / prolog|
+|`<!--` ... `-->`|Comment|
+|`<!` ... `[` ... `[`  ...  `]]>`|Doctype, nested|
+|`<!` ... `[` ... `]>`|Conditional|
+|`<!` ... `>`|Doctype, atomic|
+|`<` ... `>`|Element tag (opening, closing or both)|
+| ... |Text node|
