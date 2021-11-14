@@ -101,6 +101,7 @@ Methods
 | append (chunk) | | append this chunk to the buffer |
 | slice () | String | find a lexem at `start`, move `start` and return the lexem found or null|
 | trim () | | replace the buffer with its slice from `start` |
-| indexOf (charCode, fromPos) | int | As in String |
+| indexOfLt () | int | indexOf ('<', this.start) |
+| indexOfGt (fromPos) | int | indexOf ('<', fromPos) |
 | charCodeAt (pos) | int | As in String |
 | isClosed () | boolean | charCodeAt (pos) === '>', previous chars match awaited |
