@@ -1,5 +1,5 @@
 # Description
-XMLNodeReader8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
+XMLLexer8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * from a binary [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
 * to an object mode stream of [Buffer](https://nodejs.org/docs/latest/api/buffer.html)s representing complete raw byte sequences corresponding to its nodes.
 
@@ -8,7 +8,7 @@ XMLNodeReader8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#c
 
 # Usage
 ```js
-const nr = XMLNodeReader8 ({...options})
+const nr = XMLLexer8 ({...options})
 
 someBinaryInputStream.pipe (nr).pipe (someObjectOutputStream)
 ```
@@ -19,7 +19,7 @@ someBinaryInputStream.pipe (nr).pipe (someObjectOutputStream)
 |maxLength|1048576|Maximum length of a single node source, bytes|
 
 # What it does
-XMLNodeReader8 splits the incoming stream into byte ranges matching with following templates:
+XMLLexer8 splits the incoming stream into byte ranges matching with following templates:
 | Template | Explanation |
 |-|-|
 |`<?` ... `?>`|PI / prolog|
