@@ -5,7 +5,7 @@ XMLLexer8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-
 
 # Usage
 ```js
-const nr = XMLLexer8 ({...options})
+const nr = XMLLexer ({...options})
 
 someInputStream.pipe (nr).pipe (someObjectOutputStream)
 ```
@@ -35,3 +35,15 @@ The following combinations are precomputed:
 |-|-|-|
 |LX_SET_COMPLETE|511|Anything possible|
 |LX_SET_DATA|LX_CDATA + LX_TAG + LX_TEXT|Practical data representing XML|
+
+# Implementation
+
+XMLLexer is a finite state machine with the following states:
+
+| Constant | Buffer contetnts | Explanation |
+|-|-|-|
+|ST_UNKNOWN|  |Before the 1st lexeme char|
+|ST_LT| `<` |Some tag opened|
+|ST_LT_Q| `<?` |Prolog/PI opened|
+|ST_LT_X| `<!` |CDATA/doctype opened|
+
