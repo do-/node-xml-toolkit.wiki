@@ -98,5 +98,9 @@ Methods
 
 | Name, Params | Type | Description |
 |-|-|-|
+| append (chunk) | | append this chunk to the buffer |
+| parse () | | parse the buffer's content |
+| trim () | | replace the buffer with its slice from start |
+| indexOf (charCode, fromPos) | int | As in String |
 | charCodeAt (pos) | int | As in String |
-| isAtEnd () | boolean | charCodeAt (pos) === '>', previous chars match awaited |
+| isClosed () | boolean | charCodeAt (pos) === '>', previous chars match awaited |
