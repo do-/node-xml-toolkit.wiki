@@ -11,9 +11,15 @@ where by a lexeme we mean either
 
 # Usage
 ```js
-const nr = XMLLexer ({...options})
+const lexer = XMLLexer ({...options})
 
-someInputStream.pipe (nr).pipe (someObjectOutputStream)
+someInputStream.pipe (lexer).pipe (someObjectOutputStream)
+
+// or
+
+lexer.on  ('data', s => console.log (s))
+lexed.end ('<root>...</root>')
+
 ```
 
 # Options
