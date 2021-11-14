@@ -99,7 +99,6 @@ Methods
 | Name, Params | Type | Description |
 |-|-|-|
 | append (chunk) | | append this chunk to the buffer |
-| parse () | | parse the buffer's content |
 | slice () | String | find a lexem at `start`, move `start` and return the lexem found or null|
 | trim () | | replace the buffer with its slice from `start` |
 | indexOf (charCode, fromPos) | int | As in String |
