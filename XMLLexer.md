@@ -66,6 +66,16 @@ Following transitions are possible:
 |ST_LT_X | ST_TAG | `>` / `]>` / `]]>` | counting `[`s
 |ST_TAG | ST_TEXT | | `<` occured, previous characters match -- giving out the tag
 
+All possible enclosing sequences (`>` chopped):
+
+| Name | Value | Explanation |
+|-|-|-|
+| CL_DEAFULT | '' | default |
+| CL_PI | `?` | for `<?` |
+| CL_COMMENT | `--` | for `<!-` |
+| CL_SQ_1 | `]` | if `[` occured in ST_TAG state and CL_DEAFULT awaited|
+| CL_SQ_2 | `]]` | if `[` occured in ST_TAG state and CL_SQ_1 awaited |
+
 Members
 
 | Name | Type | Description |
