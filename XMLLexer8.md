@@ -33,3 +33,8 @@ XMLLexer8 splits the incoming stream into byte ranges matching with following te
 |64|LX_EXCL_0|`<!` ... `>`|Doctype, atomic|
 |128|LX_TAG|`<` ... `>`|Element tag (opening, closing or both)|
 |256|LX_TEXT| ... |Text node|
+
+| Constant | Value | Explanation |
+|-|-|-|
+|LX_SET_COMPLETE|511|Anything possible|
+|LX_SET_DATA|LX_CDATA + LX_TAG + LX_TEXT|Data representing XML|
