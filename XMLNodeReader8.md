@@ -24,7 +24,7 @@ XMLNodeReader8 splits the incoming stream into byte ranges matching with followi
 |-|-|
 |`<?` ... `?>`|PI / prolog|
 |`<!--` ... `-->`|Comment|
-|`<!` ... `[` ... `[`  ...  `]]>`|Doctype, nested|
+|`<!` ... `[` ... `[`  ...  `]]>`|CDATA or nested doctype|
 |`<!` ... `[` ... `]>`|Conditional|
 |`<!` ... `>`|Doctype, atomic|
 |`<` ... `>`|Element tag (opening, closing or both)|
