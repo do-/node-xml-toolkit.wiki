@@ -51,5 +51,5 @@ XMLLexer is a finite state machine with the following states:
 |ST_TEXT| anyting but `<` ||
 |ST_LT| `<` |Some tag opened|
 |ST_LT_X| `<!` |Comment/CDATA/doctype opened|
-|ST_TAG| `<...` |Awaiting the enclosing tag|
+|ST_TAG| `<...` |Awaiting the enclosing bracket|
 
