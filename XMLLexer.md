@@ -45,5 +45,5 @@ XMLLexer is a finite state machine with the following states:
 |ST_UNKNOWN|  |Before the 1st lexeme char|
 |ST_LT| `<` |Some tag opened|
 |ST_LT_Q| `<?` |Prolog/PI opened|
-|ST_LT_X| `<!` |CDATA/doctype opened|
+|ST_LT_X| `<!` |Comment/CDATA/doctype opened|
 
