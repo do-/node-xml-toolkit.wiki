@@ -90,6 +90,8 @@ Members
 | bodyBuffer | Buffer | What's left unparsed, if isBinary |
 | bodyString | String | What's left unparsed, unless isBinary |
 | state | int | Current state |
+| start | int | Start of the current lexeme in buffer |
+| pos | int | Position of the character to analyze |
 | awaited | Buffer | Enclosing sequence |
 
 Methods
@@ -97,3 +99,4 @@ Methods
 | Name, Params | Type | Description |
 |-|-|-|
 | charCodeAt (pos) | int | As in String |
+| isAtEnd () | boolean | charCodeAt (pos) === '>', previous chars match awaited |
