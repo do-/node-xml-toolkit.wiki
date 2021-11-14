@@ -65,3 +65,17 @@ Following transitions are possible:
 |ST_LT_X | ST_TAG | `-->` | `-` occured, must be a comment (unless broken)
 |ST_LT_X | ST_TAG | `>` / `]>` / `]]>` | counting `[`s
 |ST_TAG | ST_TEXT | | awaited bracket found, giving out the tag
+
+Members
+
+| Name | Type | Description |
+|-|-|-|
+| buffer | String or Buffer | What's left unparsed |
+| state | int | Current state |
+| awaited | Buffer | Enclosing sequence |
+
+Methods
+
+| Name, Params | Type | Description |
+|-|-|-|
+| charCodeAt (pos) | int | As in String |
