@@ -37,4 +37,4 @@ XMLLexer8 splits the incoming stream into byte ranges matching with following te
 | Constant | Value | Explanation |
 |-|-|-|
 |LX_SET_COMPLETE|511|Anything possible|
-|LX_SET_DATA|LX_CDATA + LX_TAG + LX_TEXT|Data representing XML|
+|LX_SET_DATA|LX_CDATA + LX_TAG + LX_TEXT|Practical data representing XML|
