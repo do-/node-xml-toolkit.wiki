@@ -64,13 +64,15 @@ Following transitions are possible:
 |ST_LT | ST_TAG | `>` | not `!`, normal tag
 |ST_LT_X | ST_TAG | `-->` | `-` occured, must be a comment (unless broken)
 |ST_LT_X | ST_TAG | `>` / `]>` / `]]>` | counting `[`s
-|ST_TAG | ST_TEXT | | awaited bracket found, giving out the tag
+|ST_TAG | ST_TEXT | | `<` occured, previous characters match -- giving out the tag
 
 Members
 
 | Name | Type | Description |
 |-|-|-|
-| buffer | String or Buffer | What's left unparsed |
+| isBinary | Boolean |  |
+| bodyBuffer | Buffer | What's left unparsed, if isBinary |
+| bodyString | String | What's left unparsed, unless isBinary |
 | state | int | Current state |
 | awaited | Buffer | Enclosing sequence |
 
