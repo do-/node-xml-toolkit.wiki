@@ -56,7 +56,7 @@ XMLLexer is a finite state machine with the following states:
 Following transitions are possible:
 
 | From | To | Awaited | Explanation |
-|-|-|-|
+|-|-|-|-|
 |ST_TEXT | ST_LT   | | `<` occured, buffered text is given out (if any)|
 |ST_TEXT | ST_TEXT | | some other char occured|
 |ST_LT | ST_LT_X | | `!` occured
