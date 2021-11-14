@@ -25,8 +25,8 @@ XMLLexer8 splits the incoming stream into byte ranges matching with following te
 |`<?` ... `?>`|PI / prolog|
 |`<!--` ... `-->`|Comment|
 |`<![CDATA[`  ...  `]]>`|CDATA|
-|`<!` ... `[` ... `[`  ...  `]]>`|Complex doctype|
-|`<!` ... `[` ... `]>`|Conditional|
+|`<!` ... `[` ... `[`  ...  `]]>`|Conditional, complex doctype|
+|`<!` ... `[` ... `]>`|Medium doctype|
 |`<!` ... `>`|Doctype, atomic|
 |`<` ... `>`|Element tag (opening, closing or both)|
 | ... |Text node|
