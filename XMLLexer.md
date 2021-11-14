@@ -16,7 +16,7 @@ someInputStream.pipe (nr).pipe (someObjectOutputStream)
 |lexemeTypes|LX_SET_DATA|Bit mask of lexeme types|
 
 # Lexeme types
-XMLLexer8 splits the incoming stream into byte ranges matching with following templates:
+XMLLexer splits the incoming stream into strings matching following patterns:
 | ID | Constant | Template | Explanation |
 |-|-|-|-|
 |1|LX_PROLOG|`<?xml` ... `?>`|Prolog|
@@ -28,6 +28,8 @@ XMLLexer8 splits the incoming stream into byte ranges matching with following te
 |64|LX_EXCL_0|`<!` ... `>`|Doctype, atomic|
 |128|LX_TAG|`<` ... `>`|Element tag (opening, closing or both)|
 |256|LX_TEXT| ... |Text node|
+
+The following combinations are precomputed:
 
 | Constant | Value | Explanation |
 |-|-|-|
