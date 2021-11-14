@@ -1,7 +1,13 @@
 # Description
-XMLLexer8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
+XMLLexer is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * from a [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
-* to an **object** mode stream **of strings** representing its lexemes.
+* to an **object** mode stream **of strings** representing its lexemes,
+
+where by a lexeme we mean either 
+* a text node
+* or some pointy brackets delimited tag
+  * including comments, processing instructions and all weird `<!` stuff inherited from SGML
+    * and, yes `<![CDATA[` belongs here.
 
 # Usage
 ```js
