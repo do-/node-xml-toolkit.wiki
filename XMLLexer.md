@@ -7,14 +7,13 @@ XMLLexer8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-
 ```js
 const nr = XMLLexer8 ({...options})
 
-someBinaryInputStream.pipe (nr).pipe (someObjectOutputStream)
+someInputStream.pipe (nr).pipe (someObjectOutputStream)
 ```
 
 # Options
 |Name|Default|Description|
 |-|-|-|
-|maxLength|1048576|Maximum length of a single node source, characters or bytes|
-|types|LX_SET_DATA|Bit mask of lexeme types|
+|lexemeTypes|LX_SET_DATA|Bit mask of lexeme types|
 
 # Lexeme types
 XMLLexer8 splits the incoming stream into byte ranges matching with following templates:
