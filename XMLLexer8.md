@@ -1,7 +1,7 @@
 # Description
 XMLLexer8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * from a binary [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
-* to an object mode stream of [Buffer](https://nodejs.org/docs/latest/api/buffer.html)s representing complete raw byte sequences corresponding to its nodes.
+* to an **object** mode stream **of strings** representing its lexemes.
 
 # Limitations
 * The input stream must be either in `utf-8` or in an 8-bit encoding which first half (up to 127th character) is equal to `ascii`'s one.
@@ -16,9 +16,11 @@ someBinaryInputStream.pipe (nr).pipe (someObjectOutputStream)
 # Options
 |Name|Default|Description|
 |-|-|-|
+|encoding|utf-8|The input stream encoding|
 |maxLength|1048576|Maximum length of a single node source, bytes|
+|types|LX_SET_DATA|Bit mask of lexeme types|
 
-# What it does
+# Lexeme types
 XMLLexer8 splits the incoming stream into byte ranges matching with following templates:
 | ID | Constant | Template | Explanation |
 |-|-|-|-|
