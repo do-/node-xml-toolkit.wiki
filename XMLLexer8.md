@@ -22,11 +22,12 @@ someBinaryInputStream.pipe (nr).pipe (someObjectOutputStream)
 XMLLexer8 splits the incoming stream into byte ranges matching with following templates:
 | ID | Template | Explanation |
 |-|-|-|
-|0|`<?` ... `?>`|PI / prolog|
-|1|`<!--` ... `-->`|Comment|
-|2|`<![CDATA[`  ...  `]]>`|CDATA|
-|4|`<!` ... `[` ... `[`  ...  `]]>`|Conditional, complex doctype|
-|8|`<!` ... `[` ... `]>`|Medium doctype|
-|16|`<!` ... `>`|Doctype, atomic|
-|32|`<` ... `>`|Element tag (opening, closing or both)|
-|64| ... |Text node|
+|0|`<?xml` ... `?>`|Prolog|
+|1|`<?` ... `?>`|Processing instruction|
+|2|`<!--` ... `-->`|Comment|
+|4|`<![CDATA[`  ...  `]]>`|CDATA|
+|8|`<!` ... `[` ... `[`  ...  `]]>`|Conditional, complex doctype|
+|16|`<!` ... `[` ... `]>`|Medium doctype|
+|32|`<!` ... `>`|Doctype, atomic|
+|64|`<` ... `>`|Element tag (opening, closing or both)|
+|128| ... |Text node|
