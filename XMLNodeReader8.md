@@ -5,3 +5,15 @@ XMLNodeReader8 is a [transform](https://nodejs.org/docs/latest/api/stream.html#c
 
 # Limitations
 * The input stream must be either in `utf-8` or in an 8-bit encoding which first half (up to 127th character) is equal to `ascii`'s one.
+
+# Usage
+```js
+const nr = XMLNodeReader8 ({...options})
+
+someBinaryInputStream.pipe (nr).pipe (someObjectOutputStream)
+```
+
+# Options
+|Name|Default|Description|
+|-|-|-|
+|maxLength|1048576|Maximum length of a single node source, bytes|
