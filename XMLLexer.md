@@ -58,6 +58,7 @@ XMLLexer is a finite state machine with the following states:
 |ST_LT| `<` |Some tag opened|
 |ST_LT_X| `<!` |Comment/CDATA/doctype opened|
 |ST_TAG| `<...` |Awaiting the enclosing bracket|
+|ST_TAG_X| `<!...` |Awaiting the enclosing bracket, adjusting it|
 
 Following transitions are possible:
 
@@ -69,8 +70,9 @@ Following transitions are possible:
 |ST_LT | ST_TAG | `?>` | `!` occured
 |ST_LT | ST_TAG | `>` | not `!`, normal tag
 |ST_LT_X | ST_TAG | `-->` | `-` occured, must be a comment (unless broken)
-|ST_LT_X | ST_TAG | `>` / `]>` / `]]>` | counting `[`s
+|ST_LT_X | ST_TAG_X | `>` / `]>` / `]]>` | counting `[`s
 |ST_TAG | ST_TEXT | | `<` occured, previous characters match -- giving out the tag
+|ST_TAG_X | ST_TEXT | | `<` occured, previous characters match -- giving out the tag
 
 All possible enclosing sequences (`>` chopped):
 
