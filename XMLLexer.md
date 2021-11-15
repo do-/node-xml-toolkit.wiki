@@ -71,8 +71,8 @@ Following transitions are possible:
 |ST_LT | ST_TAG | `>` | not `!`, normal tag
 |ST_LT_X | ST_TAG | `-->` | `-` occured, must be a comment (unless broken)
 |ST_LT_X | ST_TAG_X | `>` / `]>` / `]]>` | counting `[`s
-|ST_TAG | ST_TEXT | | `<` occured, previous characters match -- giving out the tag
-|ST_TAG_X | ST_TEXT | | `<` occured, previous characters match -- giving out the tag
+|ST_TAG | ST_TEXT | | `>` occured, previous characters match -- giving out the tag
+|ST_TAG_X | ST_TEXT | | `>` occured, previous characters match -- giving out the tag
 
 All possible enclosing sequences (`>` chopped):
 
