@@ -6,3 +6,4 @@ The motive behind `node-xml-toolkit`, other than to practice in node.js, is to b
 
 The kit contains:
 * [XMLLexer](XMLLexer)
+  * [XMLLexerBodyString](XMLLexerBodyString)
