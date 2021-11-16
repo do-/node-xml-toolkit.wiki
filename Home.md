@@ -4,6 +4,10 @@ There already is a plethora of XML parsers for node.js, the author is well aware
 
 The motive behind `node-xml-toolkit`, other than to practice in node.js, is to build a set of isolated, configurable and easy combinable components to implement real XML processing scenarios with best performance possible using low level optimizations.
 
-The kit contains:
+# Components
 * [XMLLexer](XMLLexer)
   * [XMLLexerBodyString](XMLLexerBodyString)
+
+# References
+* [W3C XML specification](https://www.w3.org/TR/xml/)
+
