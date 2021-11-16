@@ -48,7 +48,7 @@ XMLLexer splits the incoming stream into strings matching following patterns:
 | body | XMLLexerBodyBuffer or XMLLexerBodyString | What's left unparsed |
 | beforeBody | BigInt | Amount of chars or bytes left past current `body` contents |
 | state | int | Current state |
-| start | int | Start of the current lexeme in buffer |
+| poosition | int | Last position analyzed for `[` in state `ST_TAG_X`|
 | awaited | Buffer | Enclosing sequence |
 
 ## Constants
