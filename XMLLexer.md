@@ -24,7 +24,8 @@ lexed.end ('<root>...</root>')
 # Options
 |Name|Default|Description|
 |-|-|-|
-|maxLength |1 << 20 |Maximum lexeme length (in bytes or characters)|
+|maxLength | 1 << 20 | Maximum lexeme length (in bytes or characters) |
+|encoding  | utf8 | Encoding for output lexemes, used with binary input |
 
 # Lexeme types
 XMLLexer splits the incoming stream into strings matching following patterns:
