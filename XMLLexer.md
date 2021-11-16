@@ -94,8 +94,10 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 | Name, Params | Type | Description |
 |-|-|-|
 | append (chunk) | | append this chunk to the body |
-| slice () | String | find a lexem at `start`, move `start` and return the lexem found or null|
-| trim () | | replace the buffer with its slice from `start` |
+| sliceTo (pos) | String | get the slice from `start` to `pos` an shift `start` after `pos`
+| publishTo (pos) | String | `push` the `sliceTo` result in the output stream
+| parse () | | scan the body from `start`, publish lexemes found, move `start` after the last one|
+| trim () | | replace the buffer with its slice from `start`, reset `start` to `0` |
 | indexOfLt () | int | indexOf ('<', this.start) |
 | indexOfGt (fromPos) | int | indexOf ('>', fromPos) |
 | charCodeAt (pos) | int | As in String |
