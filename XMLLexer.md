@@ -28,28 +28,19 @@ lexed.end ('<root>...</root>')
 
 # Lexeme types
 XMLLexer splits the incoming stream into strings matching following patterns:
-| ID | Constant | Template | Explanation |
-|-|-|-|-|
-|1|LX_PROLOG|`<?xml` ... `?>`|Prolog|
-|2|LX_PI|`<?` ... `?>`|Processing instruction|
-|4|LX_COMMENT|`<!--` ... `-->`|Comment|
-|8|LX_CDATA|`<![CDATA[`  ...  `]]>`|CDATA|
-|16|LX_EXCL_2|`<!` ... `[` ... `[`  ...  `]]>`|Conditional, complex doctype|
-|32|LX_EXCL_1|`<!` ... `[` ... `]>`|Medium doctype|
-|64|LX_EXCL_0|`<!` ... `>`|Doctype, atomic|
-|128|LX_TAG|`<` ... `>`|Element tag (opening, closing or both)|
-|256|LX_TEXT| ... |Text node|
-
-The following combinations are precomputed:
-
-| Constant | Value | Explanation |
+| Template | Description | Note |
 |-|-|-|
-|LX_SET_COMPLETE|511|Anything possible|
-|LX_SET_DATA|LX_CDATA + LX_TAG + LX_TEXT|Practical data representing XML|
+|`<?` ... `?>`|Processing instruction| or prolog `<?xml` ... `?>`
+|`<!--` ... `-->`|Comment||
+|`<!` ... `[` ... `[`  ...  `]]>`|Conditional, complex doctype| or `<![CDATA[`  ...  `]]>`
+|`<!` ... `[` ... `]>`|Medium doctype|
+|`<!` ... `>`|Doctype, atomic|
+|`<` ... `>`|Element tag (opening, closing or both)|
+| ... |Text node|
 
 # Implementation
 
-XMLLexer is a finite state machine with the following states:
+XMLLexer is basically a finite state machine with the following states:
 
 | Constant | Buffer contetnts | Explanation |
 |-|-|-|
