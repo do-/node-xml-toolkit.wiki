@@ -66,7 +66,7 @@ Following transitions are possible:
 
 All possible enclosing sequences (`>` chopped):
 
-| Name | Value | Explanation |
+| Name | Value | Description |
 |-|-|-|
 | CL_DEAFULT | '' | default |
 | CL_PI | `?` | for `<?` |
@@ -78,12 +78,9 @@ Members
 
 | Name | Type | Description |
 |-|-|-|
-| isBinary | Boolean |  |
-| bodyBuffer | Buffer | What's left unparsed, if isBinary |
 | bodyString | String | What's left unparsed, unless isBinary |
 | state | int | Current state |
 | start | int | Start of the current lexeme in buffer |
-| pos | int | Position of the character to analyze |
 | awaited | Buffer | Enclosing sequence |
 
 Methods
