@@ -103,3 +103,4 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 | checkMaxLength () | | Throws an error if `body.size () > maxLength` | 
 | _transform (chunk, encoding, callback) |  | `append` the incoming chunk, `parse` the body, then `trim`, reset `start` to `0` it and invoke `callback` |
 | _flush (callback) |  | publish the rest of the `body`, invoke `callback` |
+| getPosition () | BigInt | Position of the current lexeme in the incoming stream (for error reporting) |
