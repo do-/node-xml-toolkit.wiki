@@ -40,15 +40,17 @@ XMLLexer splits the incoming stream into strings matching following patterns:
 
 # Implementation
 
+## States (`state` values)
+
 XMLLexer is basically a finite state machine with the following states:
 
-| Constant | Buffer contetnts | Explanation |
+| Constant | Body from `start` | Description |
 |-|-|-|
-|ST_TEXT| anyting but `<` ||
-|ST_LT| `<` |Some tag opened|
-|ST_LT_X| `<!` |Comment/CDATA/doctype opened|
-|ST_TAG| `<...` |Awaiting the enclosing bracket|
-|ST_TAG_X| `<!...` |Awaiting the enclosing bracket, adjusting it|
+|ST_TEXT| unknown or anyting but `<` | find the nearest `<`, slice the text |
+|ST_LT| `<` | Look ahead for the next byte to switch to `ST_LT_X` (if `!`) or `ST_TAG` (otherwise) |
+|ST_LT_X| `<!` |Look ahead for the next byte to switch to `ST_TAG` with awaited `-->` (if `-`) or `ST_TAG_X` (otherwise)|
+|ST_TAG| `<...` |Scan for '>', find the one preceded with `awaited` sequence, slice the tag|
+|ST_TAG_X| `<!...` |Scan through all bytes, adjust `awaited` when `[` occur, watch for '>', finally slice the tag|
 
 Following transitions are possible:
 
@@ -64,6 +66,8 @@ Following transitions are possible:
 |ST_TAG | ST_TEXT | | `>` occured, previous characters match -- giving out the tag
 |ST_TAG_X | ST_TEXT | | `>` occured, previous characters match -- giving out the tag
 
+## Enclosing sequences (`awaited` values)
+
 All possible enclosing sequences (`>` chopped):
 
 | Name | Value | Description |
@@ -74,16 +78,16 @@ All possible enclosing sequences (`>` chopped):
 | CL_SQ_1 | `]` | if `[` occured in ST_TAG state and CL_DEAFULT awaited|
 | CL_SQ_2 | `]]` | if `[` occured in ST_TAG state and CL_SQ_1 awaited |
 
-Members
+## Members
 
 | Name | Type | Description |
 |-|-|-|
-| bodyString | String | What's left unparsed, unless isBinary |
+| bodyString | String | What's left unparsed |
 | state | int | Current state |
 | start | int | Start of the current lexeme in buffer |
 | awaited | Buffer | Enclosing sequence |
 
-Methods
+## Methods
 
 | Name, Params | Type | Description |
 |-|-|-|
