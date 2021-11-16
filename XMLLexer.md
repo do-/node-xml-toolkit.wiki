@@ -96,8 +96,7 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 | append (chunk) | | append this chunk to the body |
 | setState (state, awaited) | | set the `state` and `awaited` members|
 | isClosing (pos) | boolean | do bytes preceding `pos` match `awaited` |
-| sliceTo (pos) | String | get the slice from `start` to `pos` an shift `start` after `pos`
-| publishTo (pos) | | `push` the `sliceTo` result in the output stream
+| publishTo (pos) | | `push` the the slice from `start` to `pos` in the output stream, then `start` after `pos`
 | parse () | | scan the body from `start`, publish lexemes found, move `start` after the last one|
 | _transform (chunk, encoding, callback) |  | `append` the incoming chunk, `parse` the body, then `trim`, reset `start` to `0` it and invoke `callback` |
 | _flush (callback) |  | publish the rest of the `body`, invoke `callback` |
