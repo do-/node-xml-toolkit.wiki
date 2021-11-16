@@ -11,4 +11,5 @@ The motive behind `node-xml-toolkit`, other than to practice in node.js, is to b
 
 # References
 * [W3C XML specification](https://www.w3.org/TR/xml/)
+* [unicode.org FAQ about Byte Order Marks (BOM)](https://www.unicode.org/faq/utf_bom.html#bom1)
 
