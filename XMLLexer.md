@@ -40,7 +40,18 @@ XMLLexer splits the incoming stream into strings matching following patterns:
 
 # Implementation
 
-## States (`state` values)
+## Members
+
+| Name | Type | Description |
+|-|-|-|
+| bodyString | String | What's left unparsed |
+| state | int | Current state |
+| start | int | Start of the current lexeme in buffer |
+| awaited | Buffer | Enclosing sequence |
+
+## Constants
+
+### States (`state` values)
 
 XMLLexer is basically a finite state machine with the following states:
 
@@ -66,9 +77,9 @@ Following transitions are possible:
 |ST_TAG | ST_TEXT | | `>` occured, previous characters match -- giving out the tag
 |ST_TAG_X | ST_TEXT | | `>` occured, previous characters match -- giving out the tag
 
-## Enclosing sequences (`awaited` values)
+### Enclosing sequences (`awaited` values)
 
-All possible enclosing sequences (`>` chopped):
+Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 
 | Name | Value | Description |
 |-|-|-|
@@ -78,20 +89,11 @@ All possible enclosing sequences (`>` chopped):
 | CL_SQ_1 | `]` | if `[` occured in ST_TAG state and CL_DEAFULT awaited|
 | CL_SQ_2 | `]]` | if `[` occured in ST_TAG state and CL_SQ_1 awaited |
 
-## Members
-
-| Name | Type | Description |
-|-|-|-|
-| bodyString | String | What's left unparsed |
-| state | int | Current state |
-| start | int | Start of the current lexeme in buffer |
-| awaited | Buffer | Enclosing sequence |
-
 ## Methods
 
 | Name, Params | Type | Description |
 |-|-|-|
-| append (chunk) | | append this chunk to the buffer |
+| append (chunk) | | append this chunk to the body |
 | slice () | String | find a lexem at `start`, move `start` and return the lexem found or null|
 | trim () | | replace the buffer with its slice from `start` |
 | indexOfLt () | int | indexOf ('<', this.start) |
