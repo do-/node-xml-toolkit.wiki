@@ -17,7 +17,8 @@ XMLLexerBodyBuffer is the temporary buffer for an [XMLLexer](XMLLexer) receiving
 | Name, Params | Type | Description |
 |-|-|-|
 | append (chunk) | | append this chunk to the body |
-| slice (from, to) | String | get the slice from `from` to `to`, empty string for BOM
+| sliceWithBOM (from, to) | String | get the slice from `from` to `to`
+| slice (from, to) | String | same as `sliceWithBOM`, but trims the byte order mark
 | size () | | number of bytes in `body` |
 | trim (start) | | replace the buffer with its slice from `start` |
 | indexOfLt (fromPos) | int | indexOf ('<', fromPos) |
