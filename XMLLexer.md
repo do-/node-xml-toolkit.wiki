@@ -98,6 +98,7 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 | publishTo (pos) | | `push` the `sliceTo` result in the output stream
 | parse () | | scan the body from `start`, publish lexemes found, move `start` after the last one|
 | trim () | | replace the buffer with its slice from `start`, reset `start` to `0` |
+| setState (state, awaited) | | set the `state` and `awaited` members|
 | indexOfLt () | int | indexOf ('<', this.start) |
 | indexOfGt (fromPos) | int | indexOf ('>', fromPos) |
 | charCodeAt (pos) | int | As in String |
