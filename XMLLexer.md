@@ -21,11 +21,10 @@ lexer.on  ('data', s => console.log (s))
 lexed.end ('<root>...</root>')
 
 ```
-
 # Options
 |Name|Default|Description|
 |-|-|-|
-|lexemeTypes|LX_SET_DATA|Bit mask of lexeme types|
+|maxLength |1 << 20 |Maximum lexeme length (in bytes or characters)|
 
 # Lexeme types
 XMLLexer splits the incoming stream into strings matching following patterns:
