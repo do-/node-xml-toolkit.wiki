@@ -99,7 +99,6 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 | parse () | | scan the body from `start`, publish lexemes found, move `start` after the last one|
 | trim () | | replace the buffer with its slice from `start`, reset `start` to `0` |
 | setState (state, awaited) | | set the `state` and `awaited` members|
-| setState (state, awaited) | | set the `state` and `awaited` members|
 | _write (chunk, encoding, callback) |  | `append` the incoming chunk, `parse` the body, then `trim` it and invoke `callback` |
 | _flush (callback) |  | publish the rest of the `body`, invoke `callback` |
 | indexOfGt (fromPos) | int | indexOf ('>', fromPos) |
