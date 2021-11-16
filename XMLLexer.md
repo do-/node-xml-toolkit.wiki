@@ -97,6 +97,6 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 | slice () | String | find a lexem at `start`, move `start` and return the lexem found or null|
 | trim () | | replace the buffer with its slice from `start` |
 | indexOfLt () | int | indexOf ('<', this.start) |
-| indexOfGt (fromPos) | int | indexOf ('<', fromPos) |
+| indexOfGt (fromPos) | int | indexOf ('>', fromPos) |
 | charCodeAt (pos) | int | As in String |
-| isClosed () | boolean | charCodeAt (pos) === '>', previous chars match awaited |
+| isClosing (pos) | boolean | do bytes preceding `pos` match `awaited` |
