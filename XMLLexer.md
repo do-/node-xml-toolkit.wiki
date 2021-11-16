@@ -94,13 +94,13 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 | Name, Params | Type | Description |
 |-|-|-|
 | append (chunk) | | append this chunk to the body |
+| setState (state, awaited) | | set the `state` and `awaited` members|
+| isClosing (pos) | boolean | do bytes preceding `pos` match `awaited` |
 | sliceTo (pos) | String | get the slice from `start` to `pos` an shift `start` after `pos`
 | publishTo (pos) | | `push` the `sliceTo` result in the output stream
 | parse () | | scan the body from `start`, publish lexemes found, move `start` after the last one|
-| trim () | | replace the buffer with its slice from `start`, reset `start` to `0` |
-| setState (state, awaited) | | set the `state` and `awaited` members|
-| _write (chunk, encoding, callback) |  | `append` the incoming chunk, `parse` the body, then `trim` it and invoke `callback` |
+| _transform (chunk, encoding, callback) |  | `append` the incoming chunk, `parse` the body, then `trim`, reset `start` to `0` it and invoke `callback` |
 | _flush (callback) |  | publish the rest of the `body`, invoke `callback` |
 | indexOfGt (fromPos) | int | indexOf ('>', fromPos) |
 | charCodeAt (pos) | int | As in String |
-| isClosing (pos) | boolean | do bytes preceding `pos` match `awaited` |
+| trim () | | replace the buffer with its slice from `start` |
