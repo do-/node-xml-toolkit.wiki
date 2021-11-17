@@ -12,7 +12,7 @@ const sax = XMLEventEmitter ({...options_2})
 
 await new Promise ((ok, fail) => {
 
-  sax.on ('StartElement', src => records.push (new Attributes (src).toObject ()))
+  sax.on ('StartElement', src => records.push (new Attributes (src).asObject ()))
   sax.on ('EndDocument', ok)
 
   getInputStreamFromSomewhere ().pipe (lex).pipe (sax)
