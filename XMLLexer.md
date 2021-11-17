@@ -1,5 +1,5 @@
 # Description
-XMLLexer is a lowest level XML parser. It only splits incoming text into fragments (lexemes):
+XMLLexer is a lowest level XML parser. Lower than SAX. It only splits incoming text into fragments (lexemes):
 * text nodes
 * pointy braces delimited tags of all kinds
   * including comments, processing instructions and all weird `<!` stuff inherited from SGML
