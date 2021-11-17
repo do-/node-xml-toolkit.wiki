@@ -2,12 +2,11 @@ XMLEventEmitter is a writable stream consuming XMLLexer output and emitting even
 
 |Name|Description|
 |-|-|
-|StartElement||
-|EndElement||
-|Characters||
-|EntityReference||
-|ProcessingInstruction||
-|Comment||
-|StartDocument||
-|EndDocument||
-|DTD||
+|StartDocument|`<?xml ...?>`, case insensitive: MAY NOT OCCUR AT ALL (if there is no prolog in the document)|
+|ProcessingInstruction|any other `<?...?>`|
+|Comment|`<!-- ... -->`|
+|DTD|`<!DOCTYPE ...>`|
+|StartElement|`<not-slash...>`|
+|Characters|`<[CDATA[...]]>` contents or text without pointy braces|
+|EndElement|`</...>`, also emitted after StartElement for a self enclosing tag|
+|EndDocument|The stream's `end` event echo|
