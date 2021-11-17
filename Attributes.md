@@ -13,9 +13,9 @@ The same set is presented as:
 
 const attr = new Attributes (`<img src='0.gif' alt="spacer">`)
 
-colsole.log (attr.asArray ())  //     [["src", "0.gif"], ["alt", "spacer"]]
-colsole.log (attr.asObject ()) //     { src  :  "0.gif",  alt  :  "spacer"}
-colsole.log (attr.asMap ())    // Map {'src' => '0.gif', 'alt' => 'spacer'}
+colsole.log (attr.asArray ())  //    [["src",   "0.gif"], ["alt",   "spacer"]]
+colsole.log (attr.asObject ()) //     {"src":   "0.gif",   "alt":   "spacer"}
+colsole.log (attr.asMap ())    // Map {'src' => '0.gif',   'alt' => 'spacer'}
 
 for (const [name, value] in attr) colsole.log ({name, value}) // Iterable interface
 ```
