@@ -1,6 +1,6 @@
 # Description
 
-`Attributes` is [iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_Generators) over key-value pairs.
+`Attributes` is a collection of key-value pairs corresponding to attibutes in an opening element tag or similar markup (processing instructions and so on).
 
 # Usage
 
@@ -8,8 +8,9 @@
 
 const attr = new Attributes (`<img src='0.gif' alt="spacer">`)
 
-colsole.log (attr.toObject ()) //     { src  :  "0.gif",  alt  :  "spacer"}
-colsole.log (attr.toMap ())    // Map {'src' => '0.gif', 'alt' => 'spacer'}
+colsole.log (attr.asArray ())  //     [["src", "0.gif"], ["alt", "spacer"]]
+colsole.log (attr.asObject ()) //     { src  :  "0.gif",  alt  :  "spacer"}
+colsole.log (attr.asMap ())    // Map {'src' => '0.gif', 'alt' => 'spacer'}
 
 for (const [k, v] in attr) //...
 
