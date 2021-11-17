@@ -22,3 +22,5 @@ for (const [name, value] in attr) colsole.log ({name, value}) // Iterable interf
 |asArray ()|Array of 2 elements Arrays representing name-value pairs. Fastest getter|
 |asObject ()|Object.fromEntries (asArray ())|
 |asMap ()|new Map (asArray ())|
+|*[Symbol.iterator]()|iterator over asArray ()|
+
