@@ -1,13 +1,13 @@
 # Description
-XMLLexer is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
-* from a [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
-* to an **object** mode stream **of strings** representing its lexemes,
-
-where by a lexeme we mean either 
-* a text node
-* or some pointy brackets delimited tag
+XMLLexer is a lowest level XML parser splitting incoming text into fragments (lexemes):
+* text nodes
+* pointy bracces delimited tags of all kinds
   * including comments, processing instructions and all weird `<!` stuff inherited from SGML
     * and, yes `<![CDATA[` belongs here.
+
+Technically it is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
+* from a [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
+* to an **object** mode stream **of strings** representing its lexemes,
 
 # Usage
 ```js
