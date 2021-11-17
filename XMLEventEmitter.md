@@ -30,7 +30,7 @@ await new Promise ((ok, fail) => {
 |Comment|`<!-- ... -->`|
 |DTD|`<!DOCTYPE ...>`|
 |StartElement|`<not-a-slash ...>`|
-|Characters|`<[CDATA[...]]>` contents or text without pointy braces|
+|Characters|`<![CDATA[...]]>` contents or text without pointy braces|
 |EndElement|`</...>`, also emitted after StartElement for a self enclosing tag|
 |EndDocument|The stream's `end` event echo|
 
