@@ -6,7 +6,7 @@ XMLEventEmitter is a writable stream consuming XMLLexer output and emitting even
 |ProcessingInstruction|any other `<?...?>`|
 |Comment|`<!-- ... -->`|
 |DTD|`<!DOCTYPE ...>`|
-|StartElement|`<not-slash...>`|
+|StartElement|`<not-a-slash ...>`|
 |Characters|`<[CDATA[...]]>` contents or text without pointy braces|
 |EndElement|`</...>`, also emitted after StartElement for a self enclosing tag|
 |EndDocument|The stream's `end` event echo|
