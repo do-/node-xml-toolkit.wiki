@@ -1,4 +1,4 @@
-XMLEventEmitter is a writable stream consuming XMLLexer output and emitting events from the following list (Loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)):
+XMLEventEmitter is a writable stream consuming [XMLLexer](XMLLexer)'s output and emitting events from the following list (Loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)):
 
 |Name|Description|
 |-|-|
@@ -10,3 +10,9 @@ XMLEventEmitter is a writable stream consuming XMLLexer output and emitting even
 |Characters|`<[CDATA[...]]>` contents or text without pointy braces|
 |EndElement|`</...>`, also emitted after StartElement for a self enclosing tag|
 |EndDocument|The stream's `end` event echo|
+
+Each event but `EndDocument` has one parameter. In most cases, this is the string representing the input lexeme, unmodified.
+
+For the `Characters` event, the `<[CDATA[...]]>` content is extracted.
+
+For empty strings, events are not triggered.
