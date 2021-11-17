@@ -13,6 +13,13 @@ where by a lexeme we mean either
 ```js
 const lexer = XMLLexer ({...options})
 
+someInputStream.pipe (lexer)
+for await (const tag of lexer) if (/* the tag is OK */) {
+  // do something with the tag
+}
+
+// or
+
 someInputStream.pipe (lexer).pipe (someObjectOutputStream)
 
 // or
