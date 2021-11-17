@@ -10,7 +10,15 @@ const records = []
 const lex = XMLLexer ({...options_1})
 const sax = XMLEventEmitter ({...options_2})
 
-sax.on ('StartElement', src => records.push (new Attributes (src).toObject ()))
+await new Promise ((ok, fail) => {
+
+  sax.on ('StartElement', src => records.push (new Attributes (src).toObject ()))
+  sax.on ('EndDocument', ok)
+
+  getInputStreamFromSomewhere ().pipe (lex).pipe (sax)
+
+})
+
 ```
 
 # Event types
