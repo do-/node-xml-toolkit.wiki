@@ -36,6 +36,6 @@ await new Promise ((ok, fail) => {
 
 Each event but `EndDocument` has one parameter. In most cases, this is the string representing the input lexeme, unmodified.
 
-For the `Characters` event, the `<[CDATA[...]]>` content is extracted.
+For the `Characters` event, the `<![CDATA[...]]>` content is extracted.
 
 For empty strings, events are not triggered.
