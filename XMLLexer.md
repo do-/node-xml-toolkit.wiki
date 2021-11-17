@@ -1,9 +1,13 @@
 # Description
-XMLLexer is a lowest level XML parser splitting incoming text into fragments (lexemes):
+XMLLexer is a lowest level XML parser. It only splits incoming text into fragments (lexemes):
 * text nodes
-* pointy bracces delimited tags of all kinds
+* pointy braces delimited tags of all kinds
   * including comments, processing instructions and all weird `<!` stuff inherited from SGML
-    * and, yes `<![CDATA[` belongs here.
+    * and, yes, `<![CDATA[` belongs here.
+
+In application code, XMLLexer can be used:
+* directly (what makes sense for huge XML files with primitive structure);
+* as data source for [XMLEventEmitter](XMLEventEmitter).
 
 Technically it is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * from a [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
