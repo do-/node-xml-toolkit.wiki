@@ -11,7 +11,7 @@ In application code, XMLLexer can be used:
 
 Technically it is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * from a [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
-* to an **object** mode stream **of strings** representing its lexemes,
+* to an **object** mode stream **of strings** (primitive ones, not wrapped).
 
 # Usage
 ```js
