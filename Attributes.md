@@ -2,6 +2,11 @@
 
 `Attributes` is a collection of key-value pairs corresponding to attibutes in an opening element tag or similar markup (processing instructions and so on).
 
+The same set is presented as:
+* a raw list of pairs;
+* an Object with attribute values set as properties;
+* a corresponding [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) (faster, conflict proof alternative to Object).
+
 # Usage
 
 ```js
