@@ -1,4 +1,19 @@
-XMLEventEmitter is a writable stream consuming [XMLLexer](XMLLexer)'s output and emitting events from the following list (Loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)):
+# Description
+
+XMLEventEmitter is a writable stream consuming [XMLLexer](XMLLexer)'s output and emitting events from a following list loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/) (see below).
+
+# Usage
+
+```js
+const records = []
+
+const lex = XMLLexer ({...options_1})
+const sax = XMLEventEmitter ({...options_2})
+
+sax.on ('StartElement', src => records.push (new Attributes (src).toObject ()))
+```
+
+# Event types
 
 |Name|Description|
 |-|-|
