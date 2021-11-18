@@ -8,7 +8,6 @@ The motive behind `node-xml-toolkit`, other than to practice in node.js, is to b
 * [Attributes](Attributes)
 * [XMLLexer](XMLLexer)
   * [XMLLexerBodyString](XMLLexerBodyString)
-  * [XMLLexerBodyBuffer](XMLLexerBodyBuffer)
 * [XMLEventEmitter](XMLEventEmitter)
 
 # References
