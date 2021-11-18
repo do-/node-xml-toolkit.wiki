@@ -57,7 +57,7 @@ XMLLexer splits the incoming stream into strings matching following patterns:
 
 | Name | Type | Description |
 |-|-|-|
-| body | XMLLexerBodyBuffer or XMLLexerBodyString | What's left unparsed |
+| body | string | What's left unparsed |
 | beforeBody | BigInt | Amount of chars or bytes left past current `body` contents |
 | state | int | Current state |
 | position | int | Last position analyzed for `[` in state `ST_TAG_X`|
@@ -107,7 +107,6 @@ Possible enclosing sequences (`>` chopped) are stored as Buffer instances:
 
 | Name, Params | Type | Description |
 |-|-|-|
-| append (chunk) | | append this chunk to the body |
 | setState (state, awaited) | | set the `state` and `awaited` members|
 | isClosing (pos) | boolean | do bytes preceding `pos` match `awaited` |
 | publishTo (pos) | | `push` the the slice from `start` to `pos` in the output stream, then `start` after `pos`
