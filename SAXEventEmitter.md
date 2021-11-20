@@ -23,25 +23,20 @@ await new Promise ((ok, fail) => {
 
 # Event types
 
-|Name|Description|
-|-|-|
-|StartDocument|`<?xml ...?>`, case insensitive: MAY NOT OCCUR AT ALL (if there is no prolog in the document)|
-|ProcessingInstruction|any other `<?...?>`|
-|Comment|`<!-- ... -->`|
-|DTD|`<!DOCTYPE ...>`|
-|StartElement|`<not-a-slash ...>`|
-|Characters|`<![CDATA[...]]>` contents or text without pointy braces|
-|EndElement|`</...>`, also emitted after StartElement for a self enclosing tag|
-|EndDocument|The stream's `end` event echo|
+|Event Name|Public Variable Name|Description|
+|-|-|-|
+|StartDocument|SAXEventEmitter.TYPE_START_DOCUMENT|`<?xml ...?>`, case insensitive: MAY NOT OCCUR AT ALL (if there is no prolog in the document)|
+|ProcessingInstruction|SAXEventEmitter.TYPE_PROCESSING_INSTRUCTION|any other `<?...?>`|
+|Comment|SAXEventEmitter.TYPE_COMMENT|`<!-- ... -->`|
+|DTD|SAXEventEmitter.TYPE_DTD|`<!DOCTYPE ...>`|
+|StartElement|SAXEventEmitter.TYPE_START_ELEMENT|`<not-a-slash ...>`|
+|Characters|SAXEventEmitter.TYPE_CHARACTERS|`<![CDATA[...]]>` contents or text without pointy braces|
+|EndElement|SAXEventEmitter.TYPE_END_ELEMENT|`</...>`, also emitted after StartElement for a self enclosing tag|
+|EndDocument|SAXEventEmitter.TYPE_END_DOCUMENT|The stream's `end` event echo|
 
-Each event but `EndDocument` has one parameter. In most cases, this is the string representing the input lexeme, unmodified.
-
-For the `Characters` event, the `<![CDATA[...]]>` content is extracted.
-
-For empty strings, events are not triggered.
-
-# Members
+The `EndDocument` event is invoked without parameters. For all other event types, two parameters are passed:
 
 |Name|Description|
 |-|-|
-|level|0 as start, increments with each `StartElement`, decrements with each `EndElement`
+|src|Raw XML fragment as a string, or internal content for `<![CDATA[...]]>` 
+|level|0 at start, +1 after each `StartElement`, -1 after each `EndElement`
