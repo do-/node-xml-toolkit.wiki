@@ -4,7 +4,7 @@ SAXEventEmitter is a writable stream consuming [XMLLexer](XMLLexer)'s output and
 
 SAXEventEmitter maintains the `level` field corresponding to the nesting depth of the last opened element:
 * `0` at start
-* `1` after `StartElement` for the document root unless it's self enclosing
+* `1` after `StartElement` for the document root, unless it's self enclosing
 * etc.
 
 # Usage
