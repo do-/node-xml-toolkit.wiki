@@ -8,7 +8,7 @@ XMLEventEmitter is a writable stream consuming [XMLLexer](XMLLexer)'s output and
 const records = []
 
 const lex = XMLLexer ({...options_1})
-const sax = XMLEventEmitter ({...options_2})
+const sax = SAXEventEmitter ({...options_2})
 
 await new Promise ((ok, fail) => {
 
@@ -39,3 +39,9 @@ Each event but `EndDocument` has one parameter. In most cases, this is the strin
 For the `Characters` event, the `<![CDATA[...]]>` content is extracted.
 
 For empty strings, events are not triggered.
+
+# Members
+
+|Name|Description|
+|-|-|
+|level|0 as start, increments with each `StartElement`, decrements with each `EndElement`
