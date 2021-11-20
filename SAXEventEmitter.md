@@ -39,4 +39,4 @@ The `EndDocument` event is invoked without parameters. For all other event types
 |Name|Description|
 |-|-|
 |src|Raw XML fragment as a string, or internal content for `<![CDATA[...]]>` 
-|level|0 at start, +1 after each `StartElement`, -1 after each `EndElement`
+|level|0 for first event, +1 after each `StartElement`, -1 after each `EndElement`
