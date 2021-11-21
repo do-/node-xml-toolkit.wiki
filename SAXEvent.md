@@ -27,14 +27,14 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
 
 This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/).
 
-|Event Name|Public Variable Name|Description|
-|-|-|-|
-|StartDocument|SAXEvent.TYPES.START_DOCUMENT|`<?xml ...?>`, case insensitive: MAY NOT OCCUR AT ALL (if there is no prolog in the document)|
-|ProcessingInstruction|SAXEvent.TYPES.PROCESSING_INSTRUCTION|any other `<?...?>`|
-|Comment|SAXEvent.TYPES.COMMENT|`<!-- ... -->`|
-|DTD|SAXEvent.TYPES.DTD|`<!DOCTYPE ...>`|
-|StartElement|SAXEvent.TYPES.START_ELEMENT|`<not-a-slash ...>`|
-|CDATA|SAXEvent.TYPES.CDATA|`<![CDATA[...]]>` |
-|EndElement|SAXEvent.TYPES.END_ELEMENT|`</...>`, also emitted after StartElement for a self enclosing tag|
-|Characters|SAXEvent.TYPES.CHARACTERS|text without pointy braces around it|
-|EndDocument|SAXEvent.TYPES.END_DOCUMENT|Never occurs as `SAXEvent.type`; included here to complete the [SAXEventEmitter](SAXEventEmitter) functionality|
+|Event Name|Public Variable Name|Description|Note|
+|-|-|-|-|
+|StartDocument|SAXEvent.TYPES.START_DOCUMENT|`<?xml ...?>`, case insensitive|In real world XML, MAY NOT OCCUR AT ALL|
+|ProcessingInstruction|SAXEvent.TYPES.PROCESSING_INSTRUCTION|any other `<?...?>`||
+|Comment|SAXEvent.TYPES.COMMENT|`<!-- ... -->`||
+|DTD|SAXEvent.TYPES.DTD|`<!DOCTYPE ...>`||
+|StartElement|SAXEvent.TYPES.START_ELEMENT|`<not-a-slash ...>`||
+|CDATA|SAXEvent.TYPES.CDATA|`<![CDATA[...]]>` |As `SAXEvent.type`, distinct from `SAXEvent.TYPES.CHARACTERS`|
+|EndElement|SAXEvent.TYPES.END_ELEMENT|`</...>`||
+|Characters|SAXEvent.TYPES.CHARACTERS|any text without pointy braces around it|
+|EndDocument|SAXEvent.TYPES.END_DOCUMENT|never occurs|Included here to complete the [SAXEventEmitter](SAXEventEmitter) functionality|
