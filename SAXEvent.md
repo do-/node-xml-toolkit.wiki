@@ -3,11 +3,12 @@ Instances of this class represent [SAX](http://www.saxproject.org/) (or [StAX](h
 They encapsulate distinct chunks of source XML text, normally given away by [XMLLexer](XMLLexer).
 
 # Usage
-
+```js
 const e = new SAXEvent (chunk)
 
 if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
   console.log (e.attributesMap)
+```
 
 # Event types
 
