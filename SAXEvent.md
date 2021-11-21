@@ -1,0 +1,16 @@
+# Event types
+
+This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/).
+
+|Event Name|Public Variable Name|Description|
+|-|-|-|
+|StartDocument|SAXEvent.TYPES.START_DOCUMENT|`<?xml ...?>`, case insensitive: MAY NOT OCCUR AT ALL (if there is no prolog in the document)|
+|ProcessingInstruction|SAXEvent.TYPES.PROCESSING_INSTRUCTION|any other `<?...?>`|
+|Comment|SAXEvent.TYPES.COMMENT|`<!-- ... -->`|
+|DTD|SAXEvent.TYPES.DTD|`<!DOCTYPE ...>`|
+|StartElement|SAXEvent.TYPES.ELEMENT|`<not-a-slash ...>`|
+|Characters|SAXEvent.TYPES.CHARACTERS|`<![CDATA[...]]>` contents or text without pointy braces|
+|EndElement|SAXEvent.TYPES.END_ELEMENT|`</...>`, also emitted after StartElement for a self enclosing tag|
+|EndDocument|SAXEvent.TYPES.END_DOCUMENT|The stream's `end` event echo|
+
+The `EndDocument` ...
