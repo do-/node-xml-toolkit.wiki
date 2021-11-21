@@ -6,17 +6,17 @@ They encapsulate distinct chunks of source XML text, normally given away by [XML
 ```js
 const e = new SAXEvent (chunk)
 
-if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
+if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosed)
   console.log (e.attributes)
 ```
 
-# Methods
+# Computed properties
 |Name, Parameters|Return Value|Description|
 |-|-|-|
-|get type|SAXEvent.TYPES.*|Getter for the event type|
-|get attributes|Map|Lazy getter for the Map of attributes|
-|get text|string|`src.slice (9, -3)` iif the first character is `<` (for `CDATA` it's the body text), `src` otherwise|
-|isSelfEnclosing ()|Boolean|`true` iif the penultimate character is `/`|
+|type|SAXEvent.TYPES.*|Getter for the event type|
+|attributes|Map|Lazy getter for the Map of attributes|
+|text|string|`src.slice (9, -3)` iif the first character is `<` (for `CDATA` it's the body text), `src` otherwise|
+|isSelfEnclosed|Boolean|`true` iif the penultimate character is `/`|
 
 # Members
 |Name|Type|Description|
