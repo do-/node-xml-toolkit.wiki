@@ -2,6 +2,13 @@ Instances of this class represent [SAX](http://www.saxproject.org/) (or [StAX](h
 
 They encapsulate distinct chunks of source XML text, normally given away by [XMLLexer](XMLLexer).
 
+# Usage
+
+const e = new SAXEvent (chunk)
+
+if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
+  console.log (e.attributesMap)
+
 # Event types
 
 This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/).
@@ -12,7 +19,7 @@ This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/j
 |ProcessingInstruction|SAXEvent.TYPES.PROCESSING_INSTRUCTION|any other `<?...?>`|
 |Comment|SAXEvent.TYPES.COMMENT|`<!-- ... -->`|
 |DTD|SAXEvent.TYPES.DTD|`<!DOCTYPE ...>`|
-|StartElement|SAXEvent.TYPES.ELEMENT|`<not-a-slash ...>`|
+|StartElement|SAXEvent.TYPES.START_ELEMENT|`<not-a-slash ...>`|
 |Characters|SAXEvent.TYPES.CHARACTERS|`<![CDATA[...]]>` contents or text without pointy braces|
 |EndElement|SAXEvent.TYPES.END_ELEMENT|`</...>`, also emitted after StartElement for a self enclosing tag|
 |EndDocument|SAXEvent.TYPES.END_DOCUMENT|Never occurs as `SAXEvent.type`; is included here to complete the [SAXEventEmitter](SAXEventEmitter) functionality|
