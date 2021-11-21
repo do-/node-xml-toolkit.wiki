@@ -2,7 +2,12 @@
 
 SAXEventEmitter is a writable stream consuming [XMLLexer](XMLLexer)'s output and emitting [SAXEvent](SAXEvent)s.
 
+In fact, it's not at all required for reading XML in [SAX](http://www.saxproject.org/) (or [StAX](https://www.oracle.com/java/technologies/jaxp-streaming-api.html)) compatible fashion. The application code can directly construct [SAXEvent](SAXEvent)s (see example at the corresponding page), which is faster.
 
+What SAXEventEmitter really does is:
+* [emit](https://nodejs.org/docs/latest/api/events.html#emitteremiteventname-args)ting the event instead of pushing it in th e stream buffer;
+* substituting `CDATA` events with `Characters` ones;
+* echoing `finish` as `EndDocument`.
 
 # Usage
 
@@ -14,7 +19,7 @@ const sax = SAXEventEmitter ({...options_2})
 
 await new Promise ((ok, fail) => {
 
-  sax.on ('StartElement', (src, level) => if (level === 1) records.push (new Attributes (src).asMap ()))
+  sax.on ('StartElement', e => if (e.isSelfEnclosing) records.push (new Attributes (src).asMap ()))
   sax.on ('EndDocument', ok)
 
   getInputStreamFromSomewhere ().pipe (lex).pipe (sax)
