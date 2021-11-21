@@ -1,6 +1,10 @@
 # Description
 
-SAXEventEmitter is a writable stream consuming [XMLLexer](XMLLexer)'s output and emitting [SAXEvent](SAXEvent)s.
+SAXEventEmitter is 
+* a [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams)
+  * and, hence, an [Event Emitter](https://nodejs.org/docs/latest/api/events.html#class-eventemitter)
+* consuming [XMLLexer](XMLLexer)'s output and 
+* emitting [SAXEvent](SAXEvent)s made from incoming lexemes.
 
 In fact, it's not at all required for reading XML in [SAX](http://www.saxproject.org/) (or [StAX](https://www.oracle.com/java/technologies/jaxp-streaming-api.html)) compatible fashion. The application code can directly construct [SAXEvent](SAXEvent)s (see example at the corresponding page), which is faster.
 
