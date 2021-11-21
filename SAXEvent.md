@@ -1,3 +1,7 @@
+Instances of this class represent S[t]AX style events.
+
+They encapsulate distinct chunks of source XML text, normally given away by [XMLLexer](XMLLexer).
+
 # Event types
 
 This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/).
