@@ -34,6 +34,7 @@ This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/j
 |Comment|SAXEvent.TYPES.COMMENT|`<!-- ... -->`|
 |DTD|SAXEvent.TYPES.DTD|`<!DOCTYPE ...>`|
 |StartElement|SAXEvent.TYPES.START_ELEMENT|`<not-a-slash ...>`|
-|Characters|SAXEvent.TYPES.CHARACTERS|`<![CDATA[...]]>` contents or text without pointy braces|
+|CDATA|SAXEvent.TYPES.CDATA|`<![CDATA[...]]>` |
 |EndElement|SAXEvent.TYPES.END_ELEMENT|`</...>`, also emitted after StartElement for a self enclosing tag|
-|EndDocument|SAXEvent.TYPES.END_DOCUMENT|Never occurs as `SAXEvent.type`; is included here to complete the [SAXEventEmitter](SAXEventEmitter) functionality|
+|Characters|SAXEvent.TYPES.CHARACTERS|text without pointy braces around it|
+|EndDocument|SAXEvent.TYPES.END_DOCUMENT|Never occurs as `SAXEvent.type`; included here to complete the [SAXEventEmitter](SAXEventEmitter) functionality|
