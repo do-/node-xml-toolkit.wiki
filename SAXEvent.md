@@ -7,8 +7,15 @@ They encapsulate distinct chunks of source XML text, normally given away by [XML
 const e = new SAXEvent (chunk)
 
 if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
-  console.log (e.attributesMap)
+  console.log (e.attributes)
 ```
+
+# Methods
+|Name, Parameters|Return Value|Description|
+|-|-|-|
+|get type|SAXEvent.TYPES.*|Lazy getter for the event type|
+|get attributes|Map|Lazy getter for the Map of attributes|
+|isSelfEnclosing ()|Boolean|`true` iif the penultimate character is `/`|
 
 # Event types
 
