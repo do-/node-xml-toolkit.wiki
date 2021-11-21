@@ -7,7 +7,7 @@ XMLLexer is a lowest level XML parser. Lower than SAX. It only splits incoming t
 
 In application code, XMLLexer can be used:
 * directly (what makes sense for huge XML files with primitive structure);
-* as data source for [XMLEventEmitter](XMLEventEmitter).
+* as data source for [SAXEventEmitter](SAXEventEmitter).
 
 Technically it is a [transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * from a [Readable](https://nodejs.org/docs/latest/api/stream.html#readable-streams) stream representing the content of an XML (HTML and so on) document;
