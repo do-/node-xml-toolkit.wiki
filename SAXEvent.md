@@ -11,12 +11,17 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosed)
 ```
 
 # Computed properties
-|Name, Parameters|Return Value|Description|
+|Name|Return Value|Description|
 |-|-|-|
 |type|SAXEvent.TYPES.*|Getter for the event type|
 |attributes|Map|Lazy getter for the Map of attributes|
 |text|string|`src.slice (9, -3)` iif the first character is `<` (for `CDATA` it's the body text), `src` otherwise|
 |isSelfEnclosed|Boolean|`true` iif the penultimate character is `/`|
+
+# Methods
+|Name, Parameters|Return Value|Description|
+|-|-|-|
+|writeAttributesToMap (map)||Fills in the provided `map` with `attributes` content. Doesn't attempt to clear it any way.|
 
 # Members
 |Name|Type|Description|
