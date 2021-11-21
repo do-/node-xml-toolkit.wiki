@@ -17,6 +17,11 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
 |get attributes|Map|Lazy getter for the Map of attributes|
 |isSelfEnclosing ()|Boolean|`true` iif the penultimate character is `/`|
 
+# Members
+|Name|Type|Description|
+|-|-|-|
+|src|string|The original string, unparsed|
+
 # Event types
 
 This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/).
