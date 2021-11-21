@@ -1,4 +1,4 @@
-Instances of this class represent S[t]AX style events.
+Instances of this class represent [SAX](http://www.saxproject.org/) (or [StAX](https://www.oracle.com/java/technologies/jaxp-streaming-api.html)) style events.
 
 They encapsulate distinct chunks of source XML text, normally given away by [XMLLexer](XMLLexer).
 
