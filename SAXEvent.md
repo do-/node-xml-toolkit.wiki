@@ -21,6 +21,7 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
 |Name|Type|Description|
 |-|-|-|
 |src|string|The original string, unparsed|
+|_afterName|int|For element tags, some position after the name, before the first attribute (if any)|
 
 # Event types
 
