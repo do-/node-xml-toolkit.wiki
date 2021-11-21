@@ -13,7 +13,7 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
 # Methods
 |Name, Parameters|Return Value|Description|
 |-|-|-|
-|get type|SAXEvent.TYPES.*|Lazy getter for the event type|
+|get type|SAXEvent.TYPES.*|Getter for the event type|
 |get attributes|Map|Lazy getter for the Map of attributes|
 |get text|string|CDATA body iif first character is `<`, `src` otherwise|
 |isSelfEnclosing ()|Boolean|`true` iif the penultimate character is `/`|
