@@ -11,6 +11,4 @@ This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/j
 |StartElement|SAXEvent.TYPES.ELEMENT|`<not-a-slash ...>`|
 |Characters|SAXEvent.TYPES.CHARACTERS|`<![CDATA[...]]>` contents or text without pointy braces|
 |EndElement|SAXEvent.TYPES.END_ELEMENT|`</...>`, also emitted after StartElement for a self enclosing tag|
-|EndDocument|SAXEvent.TYPES.END_DOCUMENT|The stream's `end` event echo|
-
-The `EndDocument` ...
+|EndDocument|SAXEvent.TYPES.END_DOCUMENT|Never occurs as `SAXEvent.type`; is included here to complete the [SAXEventEmitter](SAXEventEmitter) functionality|
