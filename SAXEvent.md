@@ -15,6 +15,7 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
 |-|-|-|
 |get type|SAXEvent.TYPES.*|Lazy getter for the event type|
 |get attributes|Map|Lazy getter for the Map of attributes|
+|get text|string|substring for CDATA, `src` otherwise|
 |isSelfEnclosing ()|Boolean|`true` iif the penultimate character is `/`|
 
 # Members
