@@ -15,7 +15,7 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosing)
 |-|-|-|
 |get type|SAXEvent.TYPES.*|Getter for the event type|
 |get attributes|Map|Lazy getter for the Map of attributes|
-|get text|string|`slice (9, -3)` iif first character is `<` (for `CDATA` it's the body text), `src` otherwise|
+|get text|string|`src.slice (9, -3)` iif the first character is `<` (for `CDATA` it's the body text), `src` otherwise|
 |isSelfEnclosing ()|Boolean|`true` iif the penultimate character is `/`|
 
 # Members
