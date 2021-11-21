@@ -28,7 +28,7 @@ const sax = SAXEventEmitter ({...options_2})
 
 await new Promise ((ok, fail) => {
 
-  sax.on ('StartElement', e => if (e.isSelfEnclosing) records.push (new Attributes (src).asMap ()))
+  sax.on ('StartElement', e => if (e.isSelfEnclosing) records.push (e.attributes))
   sax.on ('EndDocument', ok)
 
   getInputStreamFromSomewhere ().pipe (lex).pipe (sax)
