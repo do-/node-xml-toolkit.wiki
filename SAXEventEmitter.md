@@ -6,7 +6,7 @@ In fact, it's not at all required for reading XML in [SAX](http://www.saxproject
 
 What SAXEventEmitter really does is:
 * [emit](https://nodejs.org/docs/latest/api/events.html#emitteremiteventname-args)ting the event instead of pushing it in th e stream buffer;
-* substituting `CDATA` events with `Characters` ones;
+  * substituting `CDATA` events with `Characters` ones;
 * echoing `finish` as `EndDocument`.
 
 # Usage
