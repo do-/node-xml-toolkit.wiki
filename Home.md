@@ -7,7 +7,7 @@ The motive behind `node-xml-toolkit`, other than to practice in node.js, is to b
 # Components
 * [Attributes](Attributes)
 * [XMLLexer](XMLLexer)
-* [XMLEventEmitter](XMLEventEmitter)
+* [SAXEventEmitter](SAXEventEmitter)
 
 # References
 * [W3C XML specification](https://www.w3.org/TR/xml/)
