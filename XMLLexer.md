@@ -15,7 +15,7 @@ Technically it is a [transform](https://nodejs.org/docs/latest/api/stream.html#c
 
 # Usage
 ```js
-const lexer = XMLLexer ({...options})
+const lexer = new XMLLexer ({...options})
 
 someInputStream.pipe (lexer)
 for await (const tag of lexer) if (/* the tag is OK */) {
