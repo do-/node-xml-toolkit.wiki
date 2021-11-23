@@ -13,7 +13,8 @@ npm i xml-toolkit
 # Components
 * [XMLLexer](XMLLexer)
 * [SAXEvent](SAXEvent)
-* [SAXEventEmitter](SAXEventEmitter)
+* [XMLParser](XMLParser)
+  * [SAXEventEmitter](SAXEventEmitter)
 
 # References
 * [W3C XML specification](https://www.w3.org/TR/xml/)
