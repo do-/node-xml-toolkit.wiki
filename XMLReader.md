@@ -22,6 +22,6 @@ for await (const e of reader) {
 # Data transformation
 ## Event substitution
 
-* `Writable`'s `finish` event is echoed as `EndDocument`;
-* for self enclosed elements, `EndElement` is generated with the same `src` as `StartElement`;
+* on stream end, the `{type: 'EndDocument'}` fake event (not a [SAXEvent](SAXEvent) instance) is published;
+* for self enclosed elements, the `EndElement` event is generated with the special source `</>`;
 * `CDATA` events are converted into `Characters` ones.
