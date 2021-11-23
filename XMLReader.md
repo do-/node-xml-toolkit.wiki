@@ -32,4 +32,4 @@ for await (const e of reader) {
 ## Text aggregation
 Sequences of text/CDATA fragments are reported as atomic `Characters` events.
 
-To drop insignificant whitespace, use the `stripSpace` option.
+To drop insignificant whitespace, use the `stripSpace` option. When it's set to `true`, every aggregated text fragment is [`trim`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim)med down, empied lines are ignored completely. So, for example, `<foo/>\n\n<bar/>` yields no `Characters` at all, but for `a <![CDATA[cdata]]> section` spaces are left in place.
