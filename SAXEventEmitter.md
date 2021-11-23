@@ -1,6 +1,6 @@
 # Description
 
-SAXEventEmitter is a trivial [XMLReader](XMLReader) descendant that read its own output and [emit](https://nodejs.org/docs/latest/api/events.html#emitteremiteventname-args)s [SAXEvent](SAXEvent)s according to their `type`s.
+SAXEventEmitter is a trivial [XMLReader](XMLReader)'s descendant that read its own output and [emit](https://nodejs.org/docs/latest/api/events.html#emitteremiteventname-args)s [SAXEvent](SAXEvent)s according to their `type`s.
 
 The reason to implement this class is basically to honor the tradition of providing a multiplexing event emitter as a "SAX parser".
 
