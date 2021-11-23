@@ -12,15 +12,15 @@ Normally, allication developer is expected to not to inherit from `XMLReader`, b
 It's not a problem though to subclass it directly:
 
 ```js
-const {XMLReader} = require ('node-xml-toolkit')
+const {XMLLexer, XMLReader} = require ('node-xml-toolkit')
 
 const MyXMLReader = class extends XMLReader {
-
   publish (saxEvent) {
     console.log (saxEvent)
   }
-
 }
+
+someInputSream.pipe (new XMLLexer ()).pipe (new MyXMLReader ())
 ```
 # Data transformation
 
