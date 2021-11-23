@@ -19,6 +19,11 @@ for await (const e of reader) {
 }
 ```
 
+# Options
+|Name|Default|Description|
+|-|-|-|
+|stripSpace  | false | If `true`, text fragments are trimmed|
+
 # Data transformation
 ## Event substitution
 * on stream end, the `{type: 'EndDocument'}` fake event (not a [SAXEvent](SAXEvent) instance) is published;
@@ -27,4 +32,4 @@ for await (const e of reader) {
 ## Text aggregation
 Sequences of text/CDATA fragments are reported as atomic `Characters` events.
 
-To drop insignificant whitespace, use [XMLLexer](XMLLexer)'s `stripSpace` option.
+To drop insignificant whitespace, use the `stripSpace` option.
