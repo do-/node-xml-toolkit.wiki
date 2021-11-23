@@ -23,3 +23,9 @@ const MyXMLReader = class extends XMLReader {
 }
 ```
 # Data transformation
+
+## Event substitution
+
+* `Writable`'s `finish` event is echoed as `EndDocument`;
+* for self enclosed elements, `EndElement` is generated with the same `src` as `StartElement`;
+* `CDATA` are converted into `Characters` ones.
