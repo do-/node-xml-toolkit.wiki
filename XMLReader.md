@@ -10,7 +10,7 @@ XMLReader is
 ```js
 const {XMLLexer, XMLReader} = require ('node-xml-toolkit')
 
-const reader = new XMLReader ()
+const reader = new XMLReader ({...options})
 
 someInputSream.pipe (new XMLLexer ()).pipe (reader)
 
