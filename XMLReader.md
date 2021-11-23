@@ -28,4 +28,4 @@ someInputSream.pipe (new XMLLexer ()).pipe (new MyXMLReader ())
 
 * `Writable`'s `finish` event is echoed as `EndDocument`;
 * for self enclosed elements, `EndElement` is generated with the same `src` as `StartElement`;
-* `CDATA` are converted into `Characters` ones.
+* `CDATA` events are converted into `Characters` ones.
