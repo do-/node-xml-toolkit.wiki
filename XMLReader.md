@@ -23,6 +23,9 @@ for await (const e of reader) {
 |Name|Default|Description|
 |-|-|-|
 |stripSpace  | false | If `true`, text fragments are trimmed|
+|useEntities | true  | If `true`, the [EntityResolver](EntityResolver) is in use, otherwise `&...;` may occur in output|
+
+
 
 # Data transformation
 ## Event substitution
