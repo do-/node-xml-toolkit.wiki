@@ -7,3 +7,8 @@ Currently, only [5 predefined entities](https://www.w3.org/TR/xml/#sec-predefine
 | Name, Params | Type | Description |
 |-|-|-|
 | fix (string) | string | Replace all entity references with the corresponding values and return the resulting string |
+
+# Members
+| Name| Type | Description |
+|-|-|-|
+| m | Map | Entity definition cache: `'amp' => '&'` etc.|
