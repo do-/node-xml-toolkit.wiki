@@ -1,0 +1,1 @@
+EntityResolver is used by [XMLReader](XMLReader) for resolving [Character and Entity References](https://www.w3.org/TR/xml/#sec-references).
