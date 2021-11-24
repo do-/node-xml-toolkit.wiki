@@ -11,4 +11,4 @@ Currently, only [5 predefined entities](https://www.w3.org/TR/xml/#sec-predefine
 # Members
 | Name| Type | Description |
 |-|-|-|
-| m | Map | Entity definition cache: `'amp' => '&'` etc.|
+| body | Map | Entity definition cache: `'amp' => '&'` etc.|
