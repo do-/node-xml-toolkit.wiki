@@ -16,6 +16,7 @@ npm i xml-toolkit
 * [XMLReader](XMLReader)
   * [SAXEventEmitter](SAXEventEmitter)
 * [EntityResolver](EntityResolver)
+* [AttributesMap](AttributesMap)
 
 # References
 * [W3C XML specification](https://www.w3.org/TR/xml/)
