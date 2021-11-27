@@ -33,7 +33,7 @@ for await (const e of reader) {
 # Data transformation
 ## Event substitution
 * on stream end, the `{type: 'EndDocument'}` fake event (not a [SAXEvent](SAXEvent) instance) is published;
-* for self enclosed elements, the `EndElement` event is generated with the special source `</>`;
+* for self enclosed elements, the extra `EndElement` event is generated with the same source as `StartElement`;
 
 ## Text aggregation
 Sequences of text/CDATA fragments are reported as atomic `Characters` events.
