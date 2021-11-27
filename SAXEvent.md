@@ -14,6 +14,7 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosed)
 |Name|Return Value|Description|
 |-|-|-|
 |type|SAXEvent.TYPES.*|Getter for the event type|
+|name|string|For `StartElement` and `EndElement`, the raw element name (maybe with namespace prefix)|
 |attributes|Map|Lazy getter for the Map of attributes|
 |text|string|`src.slice (9, -3)` iif the first character is `<` (for `CDATA` it's the body text), `src` otherwise|
 |isSelfEnclosed|Boolean|`true` iif the penultimate character is `/`|
