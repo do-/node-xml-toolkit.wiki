@@ -4,8 +4,14 @@ This is **not** an attempt to implement the [W3C specification](https://www.w3.o
 
 Application code must not construct instances of this class directly. XMLReader (and, thus, [SAXEventEmitter](SAXEventEmitter)) produces XMLNodes instead of raw [SAXEvent](SAXEvent)s.
 
-# Properties
+# Members
 |Name|Type|Description|
 |-|-|-|
 |parent|XMLNode|Element node parent to this one, `null` for root element|
 |level|int|`0` for root element, `parent.level + 1` otherwise|
+
+# Computed Properties
+|Name|Type|Description|
+|-|-|-|
+|localName|string||
+|namespace URI|string||
