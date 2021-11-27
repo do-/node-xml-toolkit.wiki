@@ -11,12 +11,16 @@ npm i xml-toolkit
 ```
 
 # Components
-* [XMLLexer](XMLLexer)
-* [SAXEvent](SAXEvent)
-* [XMLReader](XMLReader)
-  * [SAXEventEmitter](SAXEventEmitter)
-* [EntityResolver](EntityResolver)
-* [AttributesMap](AttributesMap)
+* Stream readers:
+  * [XMLLexer](XMLLexer)
+  * [XMLReader](XMLReader)
+    * [SAXEventEmitter](SAXEventEmitter)
+* Helper objects
+  * [EntityResolver](EntityResolver)
+* XML Data objects
+  * [SAXEvent](SAXEvent)
+    * [XMLNode](XMLNode)
+  * [AttributesMap](AttributesMap)
 
 # References
 * [W3C XML specification](https://www.w3.org/TR/xml/)
