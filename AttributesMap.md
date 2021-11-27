@@ -1,1 +1,12 @@
 AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) descendant connected to [XMLReader](XMLReader) internals to process [attributes](https://www.w3.org/TR/xml/#NT-Attribute).
+
+# Constructor
+
+ const m = new AttributesMap (xmlReader)
+
+# Methods
+
+## `set`
+
+The [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is redefined so:
+* if `xmlReader.useEntities` is set on, the values are handled with [EntityResolver](EntityResolver) before being set.
