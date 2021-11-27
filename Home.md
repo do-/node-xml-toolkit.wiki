@@ -23,8 +23,10 @@ npm i xml-toolkit
   * [AttributesMap](AttributesMap)
 
 # References
-* [W3C XML specification](https://www.w3.org/TR/xml/)
-* [W3C DOM specification](https://www.w3.org/TR/WD-DOM/)
+* W3C specifications
+  * [XML](https://www.w3.org/TR/xml/)
+  * [DOM](https://www.w3.org/TR/WD-DOM/)
+  * [Namespaces in XML](https://www.w3.org/TR/xml-names/)
 * [The original SAX Project](http://www.saxproject.org/)
 * [StAX: JSR-000173 Streaming API for XML Specification 1.0](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)
 
