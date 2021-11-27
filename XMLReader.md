@@ -24,7 +24,7 @@ for await (const e of reader) {
 |-|-|-|
 |stripSpace  | false | If `true`, text fragments are trimmed|
 |useEntities | true  | If `true`, the [EntityResolver](EntityResolver) is in use, otherwise `&...;` may occur in output|
-|useNameSpaces | true  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
+|useNamespaces | true  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
 
 # Computed properties
 |Name|Type|Description|
