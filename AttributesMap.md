@@ -1,8 +1,10 @@
-AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) descendant connected to [XMLReader](XMLReader) internals to process [attributes](https://www.w3.org/TR/xml/#NT-Attribute).
+AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) descendant connected to [XMLReader](XMLReader) internals to process 
+* [attributes](https://www.w3.org/TR/xml/#NT-Attribute) and 
+* [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl).
 
 # Constructor
 ```js
- const a = new AttributesMap (xmlReader)
+ const a = new AttributesMap (xmlReader, nsMap = null)
 ```
 # Methods
 
