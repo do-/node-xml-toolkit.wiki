@@ -21,7 +21,7 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosed)
 # Methods
 |Name, Parameters|Return Value|Description|
 |-|-|-|
-|writeAttributesToMap (map)||Fills in the provided `map` with `attributes` content. Doesn't attempt to clear it any way.|
+|writeAttributesToMap (map)||Fills in the provided `map` with **raw** `attributes` content. To decode entities etc., use [AttributesMap](AttributesMap)|
 
 # Members
 |Name|Type|Description|
