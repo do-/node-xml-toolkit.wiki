@@ -13,6 +13,7 @@ Application code must not construct instances of this class directly. XMLReader 
 # Computed Properties
 |Name|Type|Description|
 |-|-|-|
+|namespacesMap|[NamespacesMap](NamespacesMap)|Set of [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl) for this node|
 |localName|string|XMLNode.getLocalName (this.name)|
 |namespaceURI|string|URI of the namespace of this node, or `null`|
 
