@@ -26,6 +26,7 @@ for await (const e of reader) {
 |useEntities | true  | If `true`, the [EntityResolver](EntityResolver) is in use, otherwise `&...;` may occur in output|
 |useNamespaces | true  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
 |filter | (xmlNode) => true  | If set, this function is called for each [XMLNode](XMLNode) before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Unless if returns a true value, the push is skipped. Think [Array.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)|
+|find | | Same as `filter`, but [`destroy`](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)s the stream after firt node published. Think [Array.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find)|
 
 # Computed properties
 |Name|Type|Description|
