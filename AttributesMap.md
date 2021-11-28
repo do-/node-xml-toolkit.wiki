@@ -14,6 +14,10 @@ The [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Glob
 * if `xmlReader.useEntities` is set on, the `value` are handled with [EntityResolver](EntityResolver) before being set;
 * if `nsMap` is not null and the `key` is `'xmlns'` or starts with `'xmlns:'`, the value is stored in `nsMap` instead of the current object.
 
+## `get (name[, namespaceURI])`
+
+If `namespaceURI` is set, `nsMap` is scanned for prefixes mapped to it, corresponding qualified names are constructed and used as lookup keys.
+
 ## `getLocalName (qName)`
 
 Returns the part of `qName` after `':'`, or the whole `qName` unless it contains `':'`. Proxy to [XMLNode](XMLNode).getLocalName (qName).
