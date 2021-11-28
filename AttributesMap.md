@@ -13,3 +13,7 @@ AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 The [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is redefined so:
 * if `xmlReader.useEntities` is set on, the `value` are handled with [EntityResolver](EntityResolver) before being set;
 * if `nsMap` is not null and the `key` is `'xmlns'` or starts with `'xmlns:'`, the value is stored in `nsMap` instead of the current object.
+
+## `getLocalName (qName)`
+
+Returns the part of `qName` after `':'`, or the whole `qName` unless it contains `':'`. Proxy to [XMLNode](XMLNode).getLocalName (qName).
