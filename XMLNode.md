@@ -14,4 +14,4 @@ Application code must not construct instances of this class directly. XMLReader 
 |Name|Type|Description|
 |-|-|-|
 |localName|string||
-|namespace URI|string||
+|namespaceURI|string||
