@@ -25,6 +25,7 @@ for await (const e of reader) {
 |stripSpace  | false | If `true`, text fragments are trimmed|
 |useEntities | true  | If `true`, the [EntityResolver](EntityResolver) is in use, otherwise `&...;` may occur in output|
 |useNamespaces | true  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
+|filter | (xmlNode) => true  | If set, this function is called for each [XMLNode](XMLNode) before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Unless if returns a true value, the push is skipped. Think [Array.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)|
 
 # Computed properties
 |Name|Type|Description|
