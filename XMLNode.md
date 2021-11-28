@@ -13,5 +13,10 @@ Application code must not construct instances of this class directly. XMLReader 
 # Computed Properties
 |Name|Type|Description|
 |-|-|-|
-|localName|string|Part of `name` after `:`, or the whole `name` unless it contains `:`.|
+|localName|string|XMLNode.getLocalName (this.name)|
 |namespaceURI|string|URI of the namespace of this node, or `null`|
+
+# Global functions
+|Name, parameters|Type|Description|
+|-|-|-|
+|XMLNode.getLocalName (name)|string|Part of `name` after `:`, or the whole `name` unless it contains `:`.|
