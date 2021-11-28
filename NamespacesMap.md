@@ -2,7 +2,7 @@ AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 # Constructor
 ```js
- const a = new NamespacesMap (xmlNode)
+ const n = new NamespacesMap (xmlNode)
 ```
 
 If xmlNode has a `parent`, copies the concent from its `namespacesMap`.
