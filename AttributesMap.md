@@ -17,3 +17,7 @@ The [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Glob
 ## `getLocalName (qName)`
 
 Returns the part of `qName` after `':'`, or the whole `qName` unless it contains `':'`. Proxy to [XMLNode](XMLNode).getLocalName (qName).
+
+## `getNamespaceURI (qName)`
+
+Returns the namespace URI for this [Qualified name](https://www.w3.org/TR/xml-names/#NT-QName). Proxy to [NamespacesMap](NamespacesMap).getNamespaceURI (qName).
