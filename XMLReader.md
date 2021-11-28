@@ -47,6 +47,12 @@ If `useEntities` option is set on (by default), `Characters` fragments are trans
 
 To drop insignificant whitespace, use the `stripSpace` option. When it's set to `true`, every aggregated text fragment is [`trim`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim)med down, emptied lines are ignored completely. So, for example, `<foo/>\n\n<bar/>` yields no `Characters` at all, but for `a <![CDATA[cdata]]> section` spaces are left in place.
 
-## Tree buildig
+## Nodes subtree collection
 
 By default, XMLReader works in a manner similar to SAX parsers, emitting atomic objects one by one. They are [XMLNode](XMLNode)s, not just [SAXEvent](SAXEvent)s, but, once again, by default each XMLNode is only aware of its `parent`, not `children`.
+
+To start collecting `children`, the application developer can explicitly mark the necessary set of nodes with the function passed as `collect` option. For example, for the complete DOM tree one can use
+
+```js
+collect: e => e.level === 0
+```
