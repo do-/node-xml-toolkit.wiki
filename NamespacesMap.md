@@ -10,4 +10,4 @@ If xmlNode has a `parent`, copies the concent from its `namespacesMap`.
 |Name|Type|Description|
 |-|-|-|
 |getNamespaceURI (qName, useDefault = false)|string|URI of the namespace for this [Qualified name](https://www.w3.org/TR/xml-names/#NT-QName)|
-|getQNames (localName, namespaceURI)|[string]|Construct all possible qualified names for the given pair|
+|getQNames (localName, namespaceURI)|* string|Iterates over all possible qualified names for the given pair|
