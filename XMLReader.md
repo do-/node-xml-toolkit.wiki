@@ -27,6 +27,7 @@ for await (const e of reader) {
 |useNamespaces | true  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
 |filter | (xmlNode) => true  | If set, this function is called for each [XMLNode](XMLNode) before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Unless if returns a true value, the push is skipped. Think [Array.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)|
 |find | | Same as `filter`, but [`destroy`](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)s the stream previously [`unpipe`](https://nodejs.org/docs/latest/api/stream.html#readableunpipedestination)ing itself from the source (if any) on first node published. Think [Array.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find).|
+|collect | (xmlNode) => false | If set, this function is called on each StartDocument except for self enclosed tags. If it returns true, the `children` array will be created for this node and all its subtree.|
 
 # Computed properties
 |Name|Type|Description|
@@ -45,3 +46,7 @@ Sequences of text/CDATA fragments are reported as atomic `Characters` events.
 If `useEntities` option is set on (by default), `Characters` fragments are transformed by [EntityResolver](EntityResolver) (CDATA never are).
 
 To drop insignificant whitespace, use the `stripSpace` option. When it's set to `true`, every aggregated text fragment is [`trim`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim)med down, emptied lines are ignored completely. So, for example, `<foo/>\n\n<bar/>` yields no `Characters` at all, but for `a <![CDATA[cdata]]> section` spaces are left in place.
+
+## Tree buildig
+
+By default, XMLReader works in a manner similar to SAX parsers, emitting atomic objects one by one. They are [XMLNode](XMLNode)s, not just [SAXEvent](SAXEvent)s, but, once again, by default each XMLNode is only aware of its `parent`, not `children`.
