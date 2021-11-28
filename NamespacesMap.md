@@ -4,5 +4,10 @@ AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 ```js
  const n = new NamespacesMap (xmlNode)
 ```
-
 If xmlNode has a `parent`, copies the concent from its `namespacesMap`.
+
+# Methods
+|Name|Type|Description|
+|-|-|-|
+|getNamespaceURI (qName)|string|URI of the namespace for this [Qualified name](https://www.w3.org/TR/xml-names/#NT-QName)|
+|getQName (localName, namespaceURI)|string|Construct the qualified name for the given pair|
