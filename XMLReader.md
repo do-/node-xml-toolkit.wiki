@@ -54,7 +54,7 @@ By default, XMLReader works in a manner similar to SAX parsers, emitting atomic 
 To start collecting `children`, the application developer can explicitly mark the necessary set of nodes with the function passed as `collect` option. For example, for the complete DOM tree one can use
 
 ```js
-collect: e => e.level === 0
+collect: e => true
 ```
 
 Each XMLNode conforming to the `collect` criterion will have the default `children = []`, and each XMLNode having it as `parent`:
