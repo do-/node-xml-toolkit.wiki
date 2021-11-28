@@ -21,6 +21,7 @@ npm i xml-toolkit
   * [SAXEvent](SAXEvent)
     * [XMLNode](XMLNode)
   * [AttributesMap](AttributesMap)
+  * [NamespacesMap](NamespacesMap)
 
 # References
 * W3C specifications
