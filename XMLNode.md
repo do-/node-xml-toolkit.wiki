@@ -13,5 +13,5 @@ Application code must not construct instances of this class directly. XMLReader 
 # Computed Properties
 |Name|Type|Description|
 |-|-|-|
-|localName|string||
-|namespaceURI|string||
+|localName|string|Part of `name` after `:`, or the whole `name` unless it contains `:`.|
+|namespaceURI|string|URI of the namespace of this node, or `null`|
