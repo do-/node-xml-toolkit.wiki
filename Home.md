@@ -14,7 +14,6 @@ npm i xml-toolkit
 * Stream readers:
   * [XMLLexer](XMLLexer)
   * [XMLReader](XMLReader)
-    * [SAXEventEmitter](SAXEventEmitter)
 * Helper objects
   * [EntityResolver](EntityResolver)
 * XML Data objects
