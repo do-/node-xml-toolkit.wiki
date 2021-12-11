@@ -1,0 +1,1 @@
+`MoxyLikeJsonEncoder` is a `map` option generator for [XMLReader](XMLReader).
