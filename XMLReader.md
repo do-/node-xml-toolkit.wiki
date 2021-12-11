@@ -2,9 +2,9 @@ XMLReader is
 * an object mode [Transform stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * consuming [XMLLexer](XMLLexer)'s output (distinct XML tags and text fragments),
 * transforming incoming strings into [XMLNode](XMLNode) objects,
-* adjusting data (see [Data transformation](#data-transformation) below),
-* putting `XMLNode`s to the output,
-* and [emit](https://nodejs.org/docs/latest-v10.x/api/events.html#events_emitter_emit_eventname_args)ting them as SAX events.
+* adjusting data (see [Data transformation](#data-transformation) below) and, finally:
+  * either pushing `XMLNode`s to the Readable's output,
+  * or [emit](https://nodejs.org/docs/latest-v10.x/api/events.html#events_emitter_emit_eventname_args)ting them as SAX events (if there is at least one subscriber).
 
 # Usage 
 
