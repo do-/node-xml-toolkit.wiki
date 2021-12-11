@@ -13,3 +13,104 @@ This is a function that, given a bag of options, returns a function to use as [X
 		map: MoxyLikeJsonEncoder ({})
 	})
 ```
+# Synopsis
+
+In short, any xml element
+
+```xml
+<parent attr1="val1" attr2="val2">
+  <singleChild>200</singleChild>
+  <multiChild k="v"/>
+  <multiChild>OK</multiChild>
+  <multiChild />
+</parent>
+```
+
+is transformed to a js Object
+
+```js
+{parent: // omitted with wrap: false option
+  {
+    attr1: "val1", 
+    attr2: "val2", 
+    singleChild: "200",
+    multiChild: [{k: "v", "OK", null}] 
+  }
+}
+```
+# Rules by node type
+
+## Top Element
+
+Elements not having any parents are represented by js objects with single key-value pair, where the key is the element name and the value is the js object representing its content:
+
+```
+<MyElement <!--...content...--> </MyElement>    ->    {MyElement: /* ...content...  */}
+```
+
+But, unless the `wrap` option is explicitly set to `true`, the top object is not present in the output, so only the content object goes downstream:
+
+```
+<MyElement <!--...content...--> </MyElement>    ->    /* ...content...  */
+```
+
+This is the default behavior because, in most cases, the top element name is a known costant, so copying it have no practical sense.
+
+## Attributes
+
+Element attributes are translated into the key-value pairs in his content object:
+
+```
+<MyElement id="1" />    ->    {MyElement: {id: "1"}} // wrap: true
+<MyElement id="1" />    ->                {id: "1"}  // default
+```
+
+Note that the value is string, not a number. More on this in the [Scalars](#Scalars) section.
+
+## Text
+
+Child text node of an element is translated to a string representing its content:
+
+```
+<MyElement>1970-01-01</MyElement>    ->    {MyElement: "1970-01-01"} // wrap: true
+<MyElement>1970-01-01</MyElement>    ->                "1970-01-01"  // default
+```
+
+XML elements with both text content and attibutes/child elements cannot be processed properly. This is noted in (Limitations)[Limitations] section.
+
+## Nested elements
+
+Each child element is treated the same way as the top one, except for it is always added as key-value pair in the content object representing its parent:
+
+```
+<MyElement><id>1</id></MyElement>    ->    {MyElement: {id: "1"}} // wrap: true
+<MyElement><id>1</id></MyElement>    ->                {id: "1"}  // default
+```
+
+So, for instance, child elements with text content give out same results as attributes.
+
+## Multiple values
+
+Sequence of nodes with the same name and same parent are translated into one key-value pair, where the key is their name and the value is the array of their content representations:
+
+```
+<MyElement> <id>1</id> <id>2</id> </MyElement>    ->    {MyElement: {id: ["1", "2"]}} // wrap: true
+<MyElement> <id>1</id> <id>2</id> </MyElement>    ->                {id: ["1", "2"]}  // default
+```
+
+Arrays are generated only for multiple homonymous children. There is no way to force the transformer to expose some single valued field as an array.
+
+# Notes
+## Scalars
+
+All leaf scalar values are:
+* either `null`;
+* either `String`s starting and ending with non-blank characters.
+
+No attempt is made to parse text content as `Number`, `Date`, `Boolean` etc.
+
+Each string is trimmed down and, if empty, replaced by `null`.
+
+## Names
+
+Local names are used, namespaces are ignored.
