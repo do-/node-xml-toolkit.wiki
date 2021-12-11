@@ -14,13 +14,15 @@ npm i xml-toolkit
 * Stream readers:
   * [XMLLexer](XMLLexer)
   * [XMLReader](XMLReader)
-* Helper objects
-  * [EntityResolver](EntityResolver)
+* Standalone transformers:
+  * [MoxyLikeJsonEncoder](MoxyLikeJsonEncoder)
 * XML Data objects
   * [SAXEvent](SAXEvent)
     * [XMLNode](XMLNode)
   * [AttributesMap](AttributesMap)
   * [NamespacesMap](NamespacesMap)
+* Helper objects
+  * [EntityResolver](EntityResolver)
 
 # References
 * W3C specifications
