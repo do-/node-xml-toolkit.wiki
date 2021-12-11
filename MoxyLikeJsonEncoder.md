@@ -3,17 +3,17 @@
 This is a function that, given a bag of options, returns a function to use as [XMLReader](XMLReader)'s `map` option.
 
 ```js
-	const sax = new XMLReader ({
-		stripSpace: true,
-		collect: e => true,
-		find: e => true
-			&& e.localName === 'MessagePrimaryContent'
-			&& e.type  === SAXEvent.TYPES.END_ELEMENT
-		,
-		map: MoxyLikeJsonEncoder ({
-//                wrap: true,
-                })
-	})
+const sax = new XMLReader ({
+  stripSpace: true,
+  collect: e => true,
+  find: e => true
+    && e.localName === 'MessagePrimaryContent'
+    && e.type  === SAXEvent.TYPES.END_ELEMENT
+    ,
+    map: MoxyLikeJsonEncoder ({
+//    wrap: true,
+    })
+})
 ```
 
 # Synopsis
