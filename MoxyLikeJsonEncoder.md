@@ -15,6 +15,10 @@ const sax = new XMLReader ({
     })
 })
 ```
+# Options
+|Name|Default|Description|
+|-|-|-|
+|wrap | false | If `true`, top object with element name as key is generated|
 
 # Synopsis
 
