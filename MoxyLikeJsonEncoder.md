@@ -10,7 +10,9 @@ This is a function that, given a bag of options, returns a function to use as [X
 			&& e.localName === 'MessagePrimaryContent'
 			&& e.type  === SAXEvent.TYPES.END_ELEMENT
 		,
-		map: MoxyLikeJsonEncoder ({})
+		map: MoxyLikeJsonEncoder ({
+//                wrap: true,
+                })
 	})
 ```
 
