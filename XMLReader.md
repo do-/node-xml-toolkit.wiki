@@ -2,8 +2,10 @@ XMLReader is
 * an object mode [Transform stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform)
 * consuming [XMLLexer](XMLLexer)'s output (distinct XML tags and text fragments),
 * transforming incoming strings into [XMLNode](XMLNode) objects,
-* adjusting data (see [Data transformation](#data-transformation) below) and, finally:
-  * either pushing `XMLNode`s to the Readable's output,
+* adjusting data (see [Data transformation](#data-transformation) below) 
+* optionally transforming it in place with the provided `map` function,
+* and, finally:
+  * either pushing results to the Readable's output,
   * or [emit](https://nodejs.org/docs/latest-v10.x/api/events.html#events_emitter_emit_eventname_args)ting them as SAX events (if there is at least one subscriber).
 
 # Usage 
@@ -29,7 +31,7 @@ for await (const e of reader) {
 |filter | (xmlNode) => true  | If set, this function is called for each [XMLNode](XMLNode) before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Unless if returns a true value, the push is skipped. Think [Array.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)|
 |find | | Same as `filter`, but [`destroy`](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)s the stream previously [`unpipe`](https://nodejs.org/docs/latest/api/stream.html#readableunpipedestination)ing itself from the source (if any) on first node published. Think [Array.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find).|
 |collect | (xmlNode) => false | If set, this function is called on each StartDocument except for self enclosed tags. If it returns true, the `children` array will be created for this node and all its subtree.|
-
+|map | (xmlNode) => any  | If set, this function is called for each [XMLNode](XMLNode) transforming it in place before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Think [Array.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)|
 # Computed properties
 |Name|Type|Description|
 |-|-|-|
