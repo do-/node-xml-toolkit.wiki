@@ -2,7 +2,7 @@
 
 This is a function that, given a bag of options, returns a function to use as [XMLReader](XMLReader)'s `map` option.
 
-````js
+```js
 	const sax = new XMLReader ({
 		stripSpace: true,
 		collect: e => true,
@@ -13,6 +13,7 @@ This is a function that, given a bag of options, returns a function to use as [X
 		map: MoxyLikeJsonEncoder ({})
 	})
 ```
+
 # Synopsis
 
 In short, any xml element
