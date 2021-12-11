@@ -1,4 +1,4 @@
-As of moment of writing this line, `node-xml-toolkit` is merely a hobby project idea.
+As of moment of writing this line, `node-xml-toolkit` is merely a hobby module, yet it's used in a couple of real world projects.
 
 There already is a plethora of XML parsers for node.js, the author is well aware of this fact.
 
