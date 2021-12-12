@@ -7,6 +7,7 @@ Application code must not construct instances of this class directly. XMLReader 
 # Members
 |Name|Type|Description|
 |-|-|-|
+|src|string|XML source of the opening tag, from `<` to `>`|
 |parent|XMLNode|Element node parent to this one, `null` for root element|
 |level|int|`0` for root element, `parent.level + 1` otherwise|
 |children|null or [XMLNode]|Array of XMLNodes, for which this one is the `parent`|
@@ -20,7 +21,7 @@ Application code must not construct instances of this class directly. XMLReader 
 |namespaceURI|string|URI of the namespace of this node, or `null`|
 |attributes|[AttributesMap](AttributesMap)|Attributes of this node|
 |namespacesMap|[NamespacesMap](NamespacesMap)|Set of [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl) for this node|
-|isSelfEnclosed|Boolean|`true` iif the penultimate character is `/`|
+|isSelfEnclosed|Boolean|`true` iif the `src`'s penultimate character is `/`|
 
 # Global functions
 |Name, parameters|Type|Description|
