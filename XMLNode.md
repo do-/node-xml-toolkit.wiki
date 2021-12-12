@@ -21,8 +21,11 @@ Application code must not construct instances of this class directly. XMLReader 
 |namespaceURI|string|URI of the namespace of this node, or `null`|
 |attributes|`null` or [AttributesMap](AttributesMap)|Attributes of this node|
 |namespacesMap|[NamespacesMap](NamespacesMap)|Set of [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl) for this node|
-|isSelfEnclosed|Boolean|`true` iif the `src`'s penultimate character is `/`|
 |xml|string|Same as `src`, except for `EndElement`: empty string for self enclosing tags, `</${name}>` otherwise|
+|isSelfEnclosed|Boolean|`true` iif the `src`'s penultimate character is `/`|
+|isStartElement|Boolean|`type === 'StartElement'`|
+|isEndElement|Boolean|`type === 'EndElement'`|
+|isCharacters|Boolean|`type === 'Characters'`|
 
 # Global functions
 |Name, parameters|Type|Description|
