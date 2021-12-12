@@ -11,11 +11,9 @@ XMLReader is
 # Usage 
 
 ```js
-const {XMLLexer, XMLReader} = require ('node-xml-toolkit')
+const {XMLReader} = require ('node-xml-toolkit')
 
-const reader = new XMLReader ({...options})
-
-someInputSream.pipe (new XMLLexer ()).pipe (reader)
+const reader = new XMLReader ({...options}).process (someInputSream)
 
 for await (const e of reader) {
   console.log (e)
@@ -47,6 +45,8 @@ Create an [XMLLexer](XMLLexer) with `lexerOptions`, [pipe](https://nodejs.org/do
 |-|-|-|
 | src | Buffer, String or Readable | XML to parse |
 | lexerOptions | Object | See [XMLLexer#options](XMLLexer#options) |
+
+Return value: the XMLReader object (for chaining).
 
 # Data transformation
 ## Event substitution
