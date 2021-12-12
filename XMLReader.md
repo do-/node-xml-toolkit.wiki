@@ -30,7 +30,6 @@ const theNode = await reader.findFirst () // `null` unless found
 |useNamespaces | true  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
 |filter | (xmlNode) => true  | If set, this function is called for each [XMLNode](XMLNode) before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Unless if returns a true value, the push is skipped. Think [Array.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)|
 |filterElements  | | Same as `filter`, but adds the condition `type='EndElement'`, so filtering only element nodes with `children` already parsed. Can be set as a string instead of function: in that case, acts like a filter on `localname`|
-|find | | Same as `filter`, but [`destroy`](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)s the stream previously [`unpipe`](https://nodejs.org/docs/latest/api/stream.html#readableunpipedestination)ing itself from the source (if any) on first node published. Think [Array.find](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find).|
 |collect | (xmlNode) => false | If set, this function is called on each StartDocument except for self enclosed tags. If it returns true, the `children` array will be created for this node and all its subtree. When `filterElements` is set, omitted `collect` is assumed have the same value.|
 |map | (xmlNode) => any  | If set, this function is called for each [XMLNode](XMLNode) transforming it in place before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Think [Array.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)|
 # Computed properties
@@ -55,7 +54,7 @@ Return value: the XMLReader object (for chaining).
 
 On the first XMLNode occured, returns it, destroying the stream.
 
-Returns `null` if end of XML (`EndDocument` event) reached without finding any node according to options. Using this method makes sense only with `filter` or `find` options set.
+Returns `null` if end of XML (`EndDocument` event) reached without finding any node according to options. Using this method makes sense only with `filterElements` or `filter` options set.
 
 Throws an error if some [SAX event type](SAXEvent#event-types) listener was set.
 
