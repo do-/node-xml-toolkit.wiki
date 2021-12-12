@@ -39,9 +39,14 @@ for await (const e of reader) {
 |isSAX | Boolean | `true` iif there is at least one subscriber for some [SAXEvent](SAXEvent) type. In that case, SAX events are emitted instead of Readable's `data` events.|
 
 # Methods
+## `process (src [, lexerOptions])`
+
+Create an [XMLLexer](XMLLexer) with `lexerOptions`, [pipe](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options) it to this XMLReader and parse the provided `src`.
+
 | Name, Params | Type | Description |
 |-|-|-|
-| process (src, lexerOptions = {}) | | Create an [XMLLexer](XMLLexer) with `lexerOptions`, [pipe](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options) it to this XMLReader and parse the provided `src`|
+| src | Buffer, String or Readable | XML to parse |
+| lexerOptions | Object | See [XMLLexer#options](XMLLexer#options) |
 
 # Data transformation
 ## Event substitution
