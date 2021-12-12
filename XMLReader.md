@@ -19,7 +19,7 @@ const reader = new XMLReader ({...options}).process (readableStreamOrStringOrBuf
 for await (const e of reader) console.log (e)
 
 // getting just one node:
-const theNode = reader.findFirst () // `null` unless found
+const theNode = await reader.findFirst () // `null` unless found
 ```
 
 # Options
@@ -52,9 +52,9 @@ Return value: the XMLReader object (for chaining).
 
 ## `async findFirst ()`
 
-Returns the first XMLNode occured , or `null` if end of stream reached.
+On the first XMLNode occured, returns it, destroying the stream.
 
-Using this method makes sense only with `filter` or `find` options set.
+Returns `null` if end of stream reached without finding any node according to options. Using this method makes sense only with `filter` or `find` options set.
 
 Throws an error if some [SAX event type](SAXEvent#event-types) listener was set.
 
