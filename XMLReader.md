@@ -54,9 +54,11 @@ Return value: the XMLReader object (for chaining).
 
 On the first XMLNode occured, returns it, destroying the stream.
 
-Returns `null` if end of XML (`EndDocument` event) reached without finding any node according to options. Using this method makes sense only with `filterElements` or `filter` options set.
+Using this method makes sense mostly with `filterElements` or `filter` options set. Without that, will return `StartElement` for the document root, with attributes, but without any children.
 
-Throws an error if some [SAX event type](SAXEvent#event-types) listener was set.
+Returns `null` if end of XML (`EndDocument` event) reached without any node found.
+
+Throws an error if some [SAX event type](SAXEvent#event-types) listener was set prior to calling `findFirst`.
 
 # Data transformation
 ## Event substitution
