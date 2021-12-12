@@ -62,8 +62,8 @@ Throws an error if some [SAX event type](SAXEvent#event-types) listener was set 
 
 # Data transformation
 ## Event substitution
-* on stream end, the `{type: 'EndDocument'}` fake event (plain Object, not a [SAXEvent](SAXEvent) instance) is published;
-* for `EndElement` tags, same [XMLNode](XMLNode) is published as for `StartElement`, with altered `type` field;
+* on stream end, the 'EndDocument' event with empty line as `src` and `xml` is published;
+* for `EndElement` tags, a copy of `StartElement` [XMLNode](XMLNode), with same attributes, but altered `type` field;
   * for self enclosed elements, too, [XMLNode](XMLNode)s are published twice: as `StartElement` and as `EndElement`.
 
 ## Text aggregation
