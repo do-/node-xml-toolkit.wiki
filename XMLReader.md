@@ -48,6 +48,12 @@ Create an [XMLLexer](XMLLexer) with `lexerOptions`, [pipe](https://nodejs.org/do
 
 Return value: the XMLReader object (for chaining).
 
+## `async findFirst ()`
+
+Returns the first XMLNode occured , or `null` if end of stream reached.
+
+Using this method makes sense only with `filter` or `find` options set.
+
 # Data transformation
 ## Event substitution
 * on stream end, the `{type: 'EndDocument'}` fake event (plain Object, not a [SAXEvent](SAXEvent) instance) is published;
