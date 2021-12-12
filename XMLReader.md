@@ -13,7 +13,7 @@ XMLReader is
 ```js
 const {XMLReader} = require ('node-xml-toolkit')
 
-const reader = new XMLReader ({...options}).process (someInputSream)
+const reader = new XMLReader ({...options}).process (readableStreamOrStringOrBuffer)
 
 for await (const e of reader) {
   console.log (e)
