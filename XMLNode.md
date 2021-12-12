@@ -17,6 +17,12 @@ Application code must not construct instances of this class directly. XMLReader 
 |namespacesMap|[NamespacesMap](NamespacesMap)|Set of [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl) for this node|
 |localName|string|XMLNode.getLocalName (this.name)|
 |namespaceURI|string|URI of the namespace of this node, or `null`|
+|<td colspan=2>Inherited from SAXEvent:
+|type|SAXEvent.TYPES.*|Getter for the event type|
+|name|string|For `StartElement` and `EndElement`, the raw element name (maybe with namespace prefix)|
+|attributes|Map|Lazy getter for the Map of attributes|
+|text|string|`src.slice (9, -3)` iif the first character is `<` (for `CDATA` it's the body text), `src` otherwise|
+|isSelfEnclosed|Boolean|`true` iif the penultimate character is `/`|
 
 # Global functions
 |Name, parameters|Type|Description|
