@@ -15,7 +15,7 @@ Application code must not construct instances of this class directly. XMLReader 
 |Name|Type|Description|
 |-|-|-|
 |type|SAXEvent.TYPES.*|`StartElement` or `EndElement`. XMLReader emits both, `children` may be available on `EndElement`|
-|name|string|Raw element name (maybe with namespace prefix)|
+|name|string|Raw element name (maybe with a namespace prefix)|
 |localName|string|local name (same as `name` unless a namespace is set)|
 |namespaceURI|string|URI of the namespace of this node, or `null`|
 |attributes|Map|[AttributesMap](AttributesMap)|
