@@ -41,7 +41,7 @@ for await (const e of reader) {
 # Methods
 | Name, Params | Type | Description |
 |-|-|-|
-| process (src) | | Create an [XMLLexer](XMLLexer), [pipe](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options) it to this XMLReader and parse the provided `src`|
+| process (src, lexerOptions = {}) | | Create an [XMLLexer](XMLLexer) with `lexerOptions`, [pipe](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options) it to this XMLReader and parse the provided `src`|
 
 # Data transformation
 ## Event substitution
