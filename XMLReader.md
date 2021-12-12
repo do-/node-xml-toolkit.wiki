@@ -38,6 +38,11 @@ for await (const e of reader) {
 |fixText | string => string | if `useEntities` is set on, [EntityResolver](EntityResolver)'s main method exposed; identity transformation otherwise |
 |isSAX | Boolean | `true` iif there is at least one subscriber for some [SAXEvent](SAXEvent) type. In that case, SAX events are emitted instead of Readable's `data` events.|
 
+# Methods
+| Name, Params | Type | Description |
+|-|-|-|
+| process (src) | | Create an [XMLLexer](XMLLexer), [pipe](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options) it to this XMLReader and parse the provided `src`|
+
 # Data transformation
 ## Event substitution
 * on stream end, the `{type: 'EndDocument'}` fake event (plain Object, not a [SAXEvent](SAXEvent) instance) is published;
