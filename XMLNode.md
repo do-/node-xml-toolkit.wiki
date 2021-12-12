@@ -14,14 +14,12 @@ Application code must not construct instances of this class directly. XMLReader 
 # Computed Properties
 |Name|Type|Description|
 |-|-|-|
-|namespacesMap|[NamespacesMap](NamespacesMap)|Set of [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl) for this node|
+|type|SAXEvent.TYPES.*|`StartElement` or `EndElement`. XMLReader emits both, `children` may be available on `EndElement`|
+|name|string|Raw element name (maybe with namespace prefix)|
 |localName|string|XMLNode.getLocalName (this.name)|
 |namespaceURI|string|URI of the namespace of this node, or `null`|
-|<td colspan=2>Inherited from SAXEvent:
-|type|SAXEvent.TYPES.*|Getter for the event type|
-|name|string|For `StartElement` and `EndElement`, the raw element name (maybe with namespace prefix)|
-|attributes|Map|Lazy getter for the Map of attributes|
-|text|string|`src.slice (9, -3)` iif the first character is `<` (for `CDATA` it's the body text), `src` otherwise|
+|attributes|Map|[AttributesMap](AttributesMap)|
+|namespacesMap|[NamespacesMap](NamespacesMap)|Set of [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl) for this node|
 |isSelfEnclosed|Boolean|`true` iif the penultimate character is `/`|
 
 # Global functions
