@@ -56,6 +56,8 @@ Returns the first XMLNode occured , or `null` if end of stream reached.
 
 Using this method makes sense only with `filter` or `find` options set.
 
+Throws an error if some [SAX event type](SAXEvent#event-types) listener was set.
+
 # Data transformation
 ## Event substitution
 * on stream end, the `{type: 'EndDocument'}` fake event (plain Object, not a [SAXEvent](SAXEvent) instance) is published;
