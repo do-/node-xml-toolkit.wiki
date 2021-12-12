@@ -10,7 +10,7 @@ Application code must not construct instances of this class directly. XMLReader 
 |src|string|XML source of the opening tag, from `<` to `>`|
 |parent|XMLNode|Element node parent to this one, `null` for root element|
 |level|int|`0` for root element, `parent.level + 1` otherwise|
-|children|null or [XMLNode]|Array of XMLNodes, for which this one is the `parent`|
+|children|`null` or [XMLNode]|Array of XMLNodes, for which this one is the `parent`|
 
 # Computed Properties
 |Name|Type|Description|
@@ -19,7 +19,7 @@ Application code must not construct instances of this class directly. XMLReader 
 |name|string|Raw element name (maybe with a namespace prefix)|
 |localName|string|local name (same as `name` unless a namespace is set)|
 |namespaceURI|string|URI of the namespace of this node, or `null`|
-|attributes|[AttributesMap](AttributesMap)|Attributes of this node|
+|attributes|`null` or [AttributesMap](AttributesMap)|Attributes of this node|
 |namespacesMap|[NamespacesMap](NamespacesMap)|Set of [namespace declarations](https://www.w3.org/TR/xml-names/#dt-NSDecl) for this node|
 |isSelfEnclosed|Boolean|`true` iif the `src`'s penultimate character is `/`|
 
