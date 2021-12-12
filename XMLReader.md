@@ -15,9 +15,11 @@ const {XMLReader} = require ('node-xml-toolkit')
 
 const reader = new XMLReader ({...options}).process (readableStreamOrStringOrBuffer)
 
-for await (const e of reader) {
-  console.log (e)
-}
+// scanning through the content:
+for await (const e of reader) console.log (e)
+
+// getting just one node:
+const theNode = reader.findFirst () // `null` unless found
 ```
 
 # Options
