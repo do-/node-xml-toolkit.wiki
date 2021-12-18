@@ -83,7 +83,23 @@ Child text node of an element is translated to a string representing its content
 <MyElement>1970-01-01</MyElement>    ->                "1970-01-01"  // default
 ```
 
-XML elements with both text content and attibutes/child elements cannot be processed properly. This is noted in (Limitations)[Limitations] section.
+XML elements with both text content and attibutes/child elements cannot be processed properly.
+
+## Null values
+
+Zero length strings are converted to `null` values (as in Oracle Database).
+
+```
+<MyElement id="" />    ->    {MyElement: {id: null}} // wrap: true
+<MyElement id="" />    ->                {id: null}} // default
+```
+
+For an element without a single child node (attribute, text or nested element), the content is `null`:
+
+```
+<MyElement></MyElement>, or <MyElement/>  ->    {MyElement: null} // wrap: true
+<MyElement></MyElement>, or <MyElement/>  ->                null  // default
+```
 
 ## Nested elements
 
