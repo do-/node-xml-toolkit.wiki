@@ -1,4 +1,4 @@
-`MoxyLikeJsonEncoder` is an [XMLNode](XMLNode) to JSON compatible Object transformer acting in a manner similar to [MOXy](https://www.eclipse.org/eclipselink/#moxy).
+`MoxyLikeJsonEncoder` is an [XMLNode](XMLNode) to JSON compatible Object transformer acting in a manner similar (but not not completely equal) to [MOXy](https://www.eclipse.org/eclipselink/#moxy)'s one.
 
 This is a function that, given a bag of options, returns a function to use as [XMLReader](XMLReader)'s `map` option.
 
@@ -87,7 +87,7 @@ XML elements with both text content and attibutes/child elements cannot be proce
 
 ## Null values
 
-Zero length strings are converted to `null` values (as in Oracle Database).
+Zero length strings are converted to `null` values (as in Oracle Database). For attributes, this is done by [AttributesMap](AttributesMap).set:
 
 ```
 <MyElement id="" />    ->    {MyElement: {id: null}} // wrap: true
