@@ -11,7 +11,7 @@ AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 ## `set (key, value)`
 
 The [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is redefined so:
-* if `xmlReader.useEntities` is set on, the `value` are handled with [EntityResolver](EntityResolver) before being set;
+* if `xmlReader.useEntities` is set on, the `value` is handled with [EntityResolver](EntityResolver) before being set;
 * if `nsMap` is not null and the `key` is `'xmlns'` or starts with `'xmlns:'`, the value is stored in `nsMap` instead of the current object.
 
 ## `get (name[, namespaceURI])`
