@@ -138,6 +138,8 @@ No attempt is made to parse text content as `Number`, `Date`, `Boolean` etc.
 
 Each string is trimmed down and, if empty, replaced by `null`.
 
-## Names
+## Name mapping
 
-Local names are used, namespaces are ignored.
+By default, local names are used for both elements and attributes, namespaces are ignored.
+
+This behaviour can be altered by setting the `getName` option.
