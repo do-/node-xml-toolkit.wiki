@@ -100,7 +100,7 @@ Each child element is treated the same way as the top one, except for it is alwa
 
 So, for instance, child elements with text content give out same results as attributes.
 
-## Multiple values
+### Multiple values
 
 Sequence of nodes with the same name and same parent are translated into one key-value pair, where the key is their name and the value is the array of their content representations:
 
