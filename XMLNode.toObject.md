@@ -1,4 +1,4 @@
-`XMLNode.toObject` is a tool for transforming [XMLNode](XMLNode)s to plain ([JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) ready javaScript Objects.
+`XMLNode.toObject` is a tool for transforming [XMLNode](XMLNode)s to plain, [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) ready javaScript Objects.
 
 Technically, this is a function generator: a function that, given a bag of options, returns a function (to be used as [XMLReader](XMLReader)'s `map` option).
 
