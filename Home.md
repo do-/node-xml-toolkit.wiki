@@ -15,7 +15,7 @@ npm i xml-toolkit
   * [XMLLexer](XMLLexer)
   * [XMLReader](XMLReader)
 * Standalone transformers:
-  * [MoxyLikeJsonEncoder](MoxyLikeJsonEncoder)
+  * [XMLNode.toObject](XMLNode.toObject) (aka MoxyLikeJsonEncoder)
 * XML Data objects
   * [SAXEvent](SAXEvent)
     * [XMLNode](XMLNode)
