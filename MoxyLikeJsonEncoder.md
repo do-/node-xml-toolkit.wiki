@@ -165,3 +165,23 @@ getName: (localName, namespaceURI) => '{' + namespaceURI + '}') + localName.toLo
    }
 }
 ```
+
+## Result mapping
+
+The `map` option makes it possible to apply some transfortation to each resulting object. Consider an example (this time, `wrap` is off):
+
+```
+<MyElement id="1" label="Sample" /> -> {id: "1", label: "Sample"}
+```
+
+Having set
+
+```
+map: o => ({...o, is_deleted: false}),
+```
+
+we'll obtain 
+
+```
+<MyElement id="1" label="Sample" /> -> {id: "1", label: "Sample", is_deleted: false}
+```
