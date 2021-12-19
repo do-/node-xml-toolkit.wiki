@@ -12,6 +12,7 @@ const sax = new XMLReader ({
     ,
     map: MoxyLikeJsonEncoder ({
 //    wrap: true,
+//     map: e => ({id: e.Id, label: e.Name}),
     })
 })
 ```
@@ -19,6 +20,7 @@ const sax = new XMLReader ({
 |Name|Default|Description|
 |-|-|-|
 |wrap | false | If `true`, top object with element name as key is generated|
+|map |   | If set, is applied to the resulting object (think Array.map)|
 
 # Synopsis
 
