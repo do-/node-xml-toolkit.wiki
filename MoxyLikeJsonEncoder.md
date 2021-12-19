@@ -143,15 +143,25 @@ For an element without a single child node (attribute, text or nested element), 
 By default, local names are used for both elements and attributes, namespaces are ignored (in this section, we assume `wrap` option to be set on):
 
 ```
-<x:MyElement x:ID="1" xmlns:x="uri://..." /> -> {MyElement: {ID: "1"}}
+<x:MyElement x:ID="1" xmlns:x="uri://..." /> -> 
+{
+  MyElement: {
+    ID: "1"
+  }
+}
 ```
 
-This behaviour can be altered by setting the `getName` option. For example:
+This behaviour can be altered with the `getName` option. For example:
 
 ```
 ...
 getName: (localName, namespaceURI) => '{' + namespaceURI + '}') + localName.toLowerCase (),
 ...
 
-<x:MyElement x:ID="1" xmlns:x="uri://..." /> -> {"{uri://...}myelement": {"{uri://...}id": "1"}}
+<x:MyElement x:ID="1" xmlns:x="uri://..." /> -> 
+{
+  "{uri://...}myelement": {
+    "{uri://...}id": "1"
+   }
+}
 ```
