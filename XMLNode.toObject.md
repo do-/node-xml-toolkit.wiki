@@ -5,6 +5,8 @@ Its functionality is based on (but differs from) [MOXy](https://www.eclipse.org/
 This is a function generator: a function that, given a bag of options, returns a function.
 
 ```js
+const {XMLReader, XMLNode} = require ('xml-toolkit')
+
 const sax = new XMLReader ({
   stripSpace: true,
   collect: e => true,
