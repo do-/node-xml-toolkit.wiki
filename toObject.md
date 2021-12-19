@@ -6,11 +6,8 @@ This is a function that, given a bag of options, returns a function to use as [X
 const sax = new XMLReader ({
   stripSpace: true,
   collect: e => true,
-  find: e => true
-    && e.localName === 'MessagePrimaryContent'
-    && e.type  === SAXEvent.TYPES.END_ELEMENT
-    ,
-    map: toObject ({
+  filterElements: e => e.localName === 'MessagePrimaryContent',
+  map: toObject ({
 //      wrap: true,
 //   getName: (localName, namespaceURI) => localName.toLowerCase ()
 //       map: e => ({id: e.Id, label: e.Name}),
