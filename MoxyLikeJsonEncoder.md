@@ -11,10 +11,9 @@ const sax = new XMLReader ({
     && e.type  === SAXEvent.TYPES.END_ELEMENT
     ,
     map: MoxyLikeJsonEncoder ({
-//             wrap: true,
-//      getNodeName: e => e.localName.toLowerCase ()
-// getAttributeName: (name, map) => `{${map.getNamespaceURI (name)}}${map.getLocalName (name)}`
-//              map: e => ({id: e.Id, label: e.Name}),
+//      wrap: true,
+//   getName: (localName, namespaceURI) => localName.toLowerCase ()
+//       map: e => ({id: e.Id, label: e.Name}),
     })
 })
 ```
@@ -22,8 +21,7 @@ const sax = new XMLReader ({
 |Name|Default|Description|
 |-|-|-|
 |wrap | false | If `true`, top object with element name as key is generated|
-|getNodeName| e => e.localName | XMLNode to property name transforming function|
-|getAttributeName| (name, map) => name | attribute to property name transforming function|
+|getName| (localName, namespaceURI) => localName | XML name to property name transforming function|
 |map |   | If set, is applied to the resulting object (think Array.map)|
 
 # Synopsis
