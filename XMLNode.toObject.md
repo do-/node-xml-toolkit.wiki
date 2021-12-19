@@ -2,9 +2,7 @@
 
 Technically, this is a function generator: a function that, given a bag of options, returns a function (to be used as [XMLReader](XMLReader)'s `map` option).
 
-Its functionality is based on (but differs from) [MOXy](https://www.eclipse.org/eclipselink/#moxy)'s one.
-
-Though exposed as [XMLNode](XMLNode)'s global method for code readability reasons, it's a separate module that may be `require`d directly by his historical name `MoxyLikeJsonEncoder`.
+Though exposed as [XMLNode](XMLNode)'s global method for code readability reasons, it's a separate module that may be `require`d directly by his historical name `MoxyLikeJsonEncoder` reflecting the fact that the basic functionality is modelled after [MOXy](https://www.eclipse.org/eclipselink/#moxy)'s one.
 
 ```js
 const {XMLReader, XMLNode} = require ('xml-toolkit')
