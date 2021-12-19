@@ -89,22 +89,6 @@ Child text node of an element is translated to a string representing its content
 
 XML elements with both text content and attibutes/child elements cannot be processed properly.
 
-## Null values
-
-Zero length strings are converted to `null` values (as in Oracle Database). For attributes, this is done by [AttributesMap](AttributesMap).set:
-
-```
-<MyElement id="" />    ->    {MyElement: {id: null}} // wrap: true
-<MyElement id="" />    ->                {id: null}} // default
-```
-
-For an element without a single child node (attribute, text or nested element), the content is `null`:
-
-```
-<MyElement></MyElement>, or <MyElement/>  ->    {MyElement: null} // wrap: true
-<MyElement></MyElement>, or <MyElement/>  ->                null  // default
-```
-
 ## Nested elements
 
 Each child element is treated the same way as the top one, except for it is always added as key-value pair in the content object representing its parent:
@@ -137,6 +121,22 @@ All leaf scalar values are:
 No attempt is made to parse text content as `Number`, `Date`, `Boolean` etc.
 
 Each string is trimmed down and, if empty, replaced by `null`.
+
+### Null values
+
+Zero length strings are converted to `null` values (as in Oracle Database). For attributes, this is done by [AttributesMap](AttributesMap).set:
+
+```
+<MyElement id="" />    ->    {MyElement: {id: null}} // wrap: true
+<MyElement id="" />    ->                {id: null}} // default
+```
+
+For an element without a single child node (attribute, text or nested element), the content is `null`:
+
+```
+<MyElement></MyElement>, or <MyElement/>  ->    {MyElement: null} // wrap: true
+<MyElement></MyElement>, or <MyElement/>  ->                null  // default
+```
 
 ## Name mapping
 
