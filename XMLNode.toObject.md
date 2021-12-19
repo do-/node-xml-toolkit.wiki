@@ -1,4 +1,4 @@
-`toObject` is a tool for transforming [XMLNode](XMLNode)s to plain (JSON compatible) javaScript Objects: mainly, as [XMLReader](XMLReader)'s `map` option.
+`XMLNode.toObject` is a tool for transforming [XMLNode](XMLNode)s to plain (JSON compatible) javaScript Objects: mainly, as [XMLReader](XMLReader)'s `map` option.
 
 Its functionality is based on (but differs from) [MOXy](https://www.eclipse.org/eclipselink/#moxy)'s one.
 
@@ -9,7 +9,7 @@ const sax = new XMLReader ({
   stripSpace: true,
   collect: e => true,
   filterElements: e => e.localName === 'MessagePrimaryContent',
-  map: toObject ({
+  map: XMLNode.toObject ({
 //      wrap: true,
 //   getName: (localName, namespaceURI) => localName.toLowerCase ()
 //       map: e => ({id: e.Id, label: e.Name}),
