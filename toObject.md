@@ -1,4 +1,4 @@
-`MoxyLikeJsonEncoder` is an [XMLNode](XMLNode) to JSON compatible Object transformer acting in a manner similar (but not not completely equal) to [MOXy](https://www.eclipse.org/eclipselink/#moxy)'s one.
+`toObject` is an [XMLNode](XMLNode) to JSON compatible Object transformer acting in a manner similar (but not not completely equal) to [MOXy](https://www.eclipse.org/eclipselink/#moxy)'s one.
 
 This is a function that, given a bag of options, returns a function to use as [XMLReader](XMLReader)'s `map` option.
 
@@ -10,7 +10,7 @@ const sax = new XMLReader ({
     && e.localName === 'MessagePrimaryContent'
     && e.type  === SAXEvent.TYPES.END_ELEMENT
     ,
-    map: MoxyLikeJsonEncoder ({
+    map: toObject ({
 //      wrap: true,
 //   getName: (localName, namespaceURI) => localName.toLowerCase ()
 //       map: e => ({id: e.Id, label: e.Name}),
