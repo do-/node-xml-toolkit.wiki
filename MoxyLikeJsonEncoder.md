@@ -140,6 +140,18 @@ For an element without a single child node (attribute, text or nested element), 
 
 ## Name mapping
 
-By default, local names are used for both elements and attributes, namespaces are ignored.
+By default, local names are used for both elements and attributes, namespaces are ignored. 
 
-This behaviour can be altered by setting the `getName` option.
+```
+<x:MyElement x:ID="1" xmlns:x="uri://..." /> -> {MyElement: {ID: "1"}}
+```
+
+This behaviour can be altered by setting the `getName` option. For example:
+
+```
+  ...
+  getName: (localName, namespaceURI) => '{' + namespaceURI + '}') + localName.toLowerCase (),
+  ...
+
+  <x:MyElement x:ID="1" xmlns:x="uri://..." /> -> {"{uri://...}myelement": {"{uri://...}id": "1"}}
+```
