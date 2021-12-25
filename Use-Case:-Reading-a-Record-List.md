@@ -118,6 +118,8 @@ lex.on ('data', s => {
 xmlSource.pipe (lex)
 ```
 
+This technique lets skip creating some objects and thus outperform a bit [saxophone](https://github.com/matteodelabre/saxophone) (the fastest streaming xml parser for node.js known to author) when reading multi-gigabyte files.
+
 ## What are type mapping rules?
 
 Simple: all XML content is presented as primitive js strings except for empty strings that are mapped to `null`. See [XMLNode.toObject](XMLNode.toObject) for details.
