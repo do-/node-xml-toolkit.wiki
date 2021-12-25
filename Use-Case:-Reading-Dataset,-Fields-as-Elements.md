@@ -1,6 +1,6 @@
 # Input
 Consider the following XML:
-```
+```xml
 <root>
   <row>
     <Id>1</Id>
