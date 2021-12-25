@@ -122,13 +122,42 @@ This technique lets us skip creating some objects and thus outperform a bit [sax
 
 The POJO creation is not shown here because that would probably be a wrong step on the way to the maximum productivity: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)s are faster, this is why `SAXEvent` provides attributes in this form.
 
-## What are type mapping rules?
+## What are type mapping rules for field values?
 
 Simple: all XML content is presented as primitive js strings except for empty strings that are mapped to `null`. See [XMLNode.toObject](XMLNode.toObject) for details.
  
 In most cases, that works fine for further load to database in ETL scenarios.
 
 If you need `Number`s, `Date`s etc, transform the output (see above).
+
+## Is it mandatory to fix the node name looked for as `filterElements`?
+
+No, but it's a simple option, effective in most cases.
+
+Recordsets in the form of XML like
+```xml
+<root>
+  <Plant>
+    <Id>0</Id>
+    <Name>Oats</Name>
+  </Plant>
+  <Animal>
+    <Id>A</Id>
+    <Name>Ortolan</Name>
+  </Animal>
+</root>
+```
+are pretty rare. But one can want to have one procedure to read different flat XML documents, with differently named, but similarly arranged nodes.
+
+The `filterElements` option, other than a string (corresponding to element's local name) can be any function mapping [XMLNode](XMLNode) to Boolean.
+
+For example, by setting 
+```js
+filterElements: e => e.level === 1,
+```
+we'll obtain all root element's children, whatever their names are.
+
+Tuning up `filterElements`, one can obtain most of XPath filter functionality available for a streaming parser.
 
 ## Is XMLNode.toObject mandatory as `map` option?
 
