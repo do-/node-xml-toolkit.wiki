@@ -11,7 +11,7 @@ npm i xml-toolkit
 ```
 
 # Using
-* [Reading a Record List](Use-Case:-Reading-a-Record-List)
+* [Reading a Record List](https://github.com/do-/node-xml-toolkit/wiki/Use-Case:-Reading-a-Record-List)
 
 # Components
 * Stream readers:
