@@ -54,9 +54,11 @@ map: XMLNode.toObject ({
 
 we'll obtain `{id: "1", name: "John Doe"}` instead of `{Id: "1", Name: "John Doe"}`.
 
-## How to adjust records content?
+## How to adjust output records content?
 
-With [XMLNode.toObject](XMLNode.toObject)'s `map` option. For example, by setting
+In general, this is what Transform streams are for.
+
+But in simple cases, using [XMLNode.toObject](XMLNode.toObject)'s `map` option is more handy. For example, by setting
 
 ```
 map: XMLNode.toObject ({
