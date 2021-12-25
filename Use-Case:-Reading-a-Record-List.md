@@ -101,6 +101,23 @@ However, for a flat namespaceless attribute-only XML like this, there is a faste
 
 ### Using XMLLexer
 
+Without any child elements in use, one don't have to build any fragment of DOM tree at all. Attribute only XML is very similar to CSV consisting of lines delimited with some char sequences. In this case, low level [XMLLexer](XMLLexer) and [SAXEvent](SAXEvent) can be used instead of `XMLReader` and `XMLNode`:
+
+```js
+const {XMLLexer, SAXEvent} = require ('xml-toolkit')
+
+const lex = new XMLLexer ()
+
+lex.on ('data', s => {
+  const e = new SAXEvent (data); if (!e.isSelfEnclosed) return
+  const {attributes} = e
+  // ...do whathever with attributes
+  //      it's a Map, not a plain Object
+})
+
+xmlSource.pipe (lex)
+```
+
 ## What are type mapping rules?
 
 Simple: all XML content is presented as primitive js strings except for empty strings that are mapped to `null`. See [XMLNode.toObject](XMLNode.toObject) for details.
