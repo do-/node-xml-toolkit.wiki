@@ -6,7 +6,7 @@ Consider the following XML:
     <Id>1</Id>
     <Name>John Doe</Name>
   </Record>
-  <!-- ... millions of rows ...-->
+  <!-- ... millions of records, same structure ...-->
 </Data>
 ```
 # Problem
