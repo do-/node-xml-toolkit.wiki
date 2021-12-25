@@ -73,3 +73,11 @@ we'll add the record counter named `ord`:
 {Id: "989", Name: "Mary Sue", ord: 2},`
 ...
 ```
+
+## What are type mapping rules?
+
+Simple: all XML content is presented as primitive js strings except for empty strings that are mapped to `null`.
+
+In most cases, that works fine for further load to database in ETL scenarios.
+
+If you need `Number`s, `Date`s etc, transform the output (see above).
