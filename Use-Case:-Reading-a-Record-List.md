@@ -43,7 +43,7 @@ Here:
 # Q&A
 ## How to alter field names?
 
-Use [XMLNode.toObject](XMLNode.toObject)'s `getName` option. For example, by setting
+With [XMLNode.toObject](XMLNode.toObject)'s `getName` option. For example, by setting
 
 ```
 map: XMLNode.toObject ({
@@ -53,3 +53,16 @@ map: XMLNode.toObject ({
 ```
 
 we'll obtain `{id: "1", name: "John Doe"}` instead of `{Id: "1", Name: "John Doe"}`.
+
+## How to adjust records content?
+
+With [XMLNode.toObject](XMLNode.toObject)'s `map` option. For example, by setting
+
+```
+map: XMLNode.toObject ({
+  map: r => {...r, ord: ++ord}
+  //...
+},
+```
+
+we'll add the record counter named `ord`.
