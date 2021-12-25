@@ -1,16 +1,16 @@
 # Input
 Consider the following XML:
 ```xml
-<root>
-  <row>
+<Data>
+  <Record>
     <Id>1</Id>
     <Name>John Doe</Name>
-  </row>
+  </Record>
   <!-- ... millions of rows ...-->
-</root>
+</Data>
 ```
 # Problem
-The main goal is to transfrorm a readable stream representing the input xml into a stream of objects like
+The main goal is to transfrorm `xmlSource`, a readable utf8 bytes stream representing the input xml, into `records`: a stream of objects like
 ```js
 //...
 {
@@ -18,4 +18,18 @@ The main goal is to transfrorm a readable stream representing the input xml into
   Name: "John Doe",
 }
 //...
+```
+# Basic Solution
+```js
+const {XMLReader, XMLNode} = require ('xml-toolkit')
+
+const records = new XMLReader ({
+
+  filterElements : 'Record', 
+
+  map            : XMLNode.toObject ()
+
+}).process (xmlSource)
+
+// await someLoader.load (records)
 ```
