@@ -92,3 +92,9 @@ Simple: all XML content is presented as primitive js strings except for empty st
 In most cases, that works fine for further load to database in ETL scenarios.
 
 If you need `Number`s, `Date`s etc, transform the output (see above).
+
+## Is XMLNode.toObject mandatory as `map` option?
+
+Not at all, but it's designed to cover most of real life application needs.
+
+Without any `map` set, the stream will provide parsed content in form of [XMLNode](XMLNode) instances instead of plain js objects. Application developer is welcome to explore technical details and to build custom mappers.
