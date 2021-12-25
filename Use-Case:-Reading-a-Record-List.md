@@ -135,3 +135,13 @@ If you need `Number`s, `Date`s etc, transform the output (see above).
 Not at all, but it's designed to cover most of real life application needs.
 
 Without any `map` set, the stream will provide parsed content in form of [XMLNode](XMLNode) instances instead of plain js objects. Application developer is welcome to explore technical details and to build custom mappers.
+
+## Is utf-8 the only supported encoding?
+
+If you have XML presented as a binary readable stream compatible with the standard [StringDecoder](https://nodejs.org/docs/latest/api/string_decoder.html), you can set its encoding as `process` parameter (effectively, an [XMLLexer](XMLLexer) option):
+```
+.process (xmlSource, {
+  encoding: 'latin1',
+})
+```
+For any other encoding, one must preprocess the source with something like [iconv-lite](https://github.com/ashtuchkin/iconv-lite). THis is not an `xml-toolkit`'s job.
