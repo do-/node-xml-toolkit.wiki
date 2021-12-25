@@ -1,4 +1,3 @@
-__TOC__
 # Input
 Consider the following XML:
 ```xml
@@ -68,4 +67,9 @@ map: XMLNode.toObject ({
 },
 ```
 
-we'll add the record counter named `ord`.
+we'll add the record counter named `ord`:
+```js
+{Id: "1", Name: "John Doe", ord: 1}`
+{Id: "989", Name: "Mary Sue", ord: 2}`
+...
+```
