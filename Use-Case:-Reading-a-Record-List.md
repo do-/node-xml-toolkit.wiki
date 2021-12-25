@@ -118,7 +118,9 @@ lex.on ('data', s => {
 xmlSource.pipe (lex)
 ```
 
-This technique lets skip creating some objects and thus outperform a bit [saxophone](https://github.com/matteodelabre/saxophone) (the fastest streaming xml parser for node.js known to author) when reading multi-gigabyte files.
+This technique lets us skip creating some objects and thus outperform a bit [saxophone](https://github.com/matteodelabre/saxophone) (the fastest streaming xml parser for node.js known to author so far) when reading multi-gigabyte files.
+
+The POJO creation is not shown here because that would probably be a wrong step on the way to the maximum productivity: [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)s are faster, this is why `SAXEvent` provides attributes in this form.
 
 ## What are type mapping rules?
 
