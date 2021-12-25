@@ -27,7 +27,7 @@ const records = new XMLReader ({
 
   filterElements : 'Record', 
 
-  map            : XMLNode.toObject ()
+  map            : XMLNode.toObject ({})
 
 }).process (xmlSource)
 
