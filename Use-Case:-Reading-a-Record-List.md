@@ -76,8 +76,8 @@ we'll add the record counter named `ord`:
 
 ## What are type mapping rules?
 
-Simple: all XML content is presented as primitive js strings except for empty strings that are mapped to `null`.
-
+Simple: all XML content is presented as primitive js strings except for empty strings that are mapped to `null`. See [XMLNode.toObject](XMLNode.toObject) for details.
+ 
 In most cases, that works fine for further load to database in ETL scenarios.
 
 If you need `Number`s, `Date`s etc, transform the output (see above).
