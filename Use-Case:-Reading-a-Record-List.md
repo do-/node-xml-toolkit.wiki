@@ -40,4 +40,16 @@ Here:
   * and the `map` option requiring the [XMLNode.toObject](XMLNode.toObject) transformation;
 * the `process` method implicitly creates an [XMLLexer](XMLLexer) instance, performs all the necessary piping and produces the desired object mode readable stream.
 
-# Variations
+# Q&A
+## How to alter field names?
+
+Use [XMLNode.toObject](XMLNode.toObject)'s `getName` option. For example, by setting
+
+```
+map: XMLNode.toObject ({
+  getName: s => s.toLowerCase (),
+  //...
+},
+```
+
+we'll obtain `{id: "1", name: "John Doe"}` instead of `{Id: "1", Name: "John Doe"}`.
