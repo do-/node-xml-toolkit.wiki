@@ -10,6 +10,9 @@ The motive behind `node-xml-toolkit`, other than to practice in node.js, is to b
 npm i xml-toolkit
 ```
 
+# Using
+* [Reading a Record List](Use-Case:-Reading-a-Record-List)
+
 # Components
 * Stream readers:
   * [XMLLexer](XMLLexer)
