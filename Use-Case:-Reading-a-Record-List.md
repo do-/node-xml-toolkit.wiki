@@ -144,4 +144,4 @@ If you have XML presented as a binary readable stream compatible with the standa
   encoding: 'latin1',
 })
 ```
-For any other encoding, one must preprocess the source with something like [iconv-lite](https://github.com/ashtuchkin/iconv-lite). THis is not an `xml-toolkit`'s job.
+For any other encoding, the source is to be preprocessed with something like [iconv-lite](https://github.com/ashtuchkin/iconv-lite). This is not an `xml-toolkit`'s task.
