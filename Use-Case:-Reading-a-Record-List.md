@@ -45,7 +45,7 @@ Here:
 
 With [XMLNode.toObject](XMLNode.toObject)'s `getName` option. For example, by setting
 
-```
+```js
 map: XMLNode.toObject ({
   getName: s => s.toLowerCase (),
   //...
@@ -53,6 +53,17 @@ map: XMLNode.toObject ({
 ```
 
 we'll obtain `{id: "1", name: "John Doe"}` instead of `{Id: "1", Name: "John Doe"}`.
+
+### Are XML namespaces supported?
+
+Yes, but not by default. To calculate js object property names from XML local name and namespace uri, use the 2-argument `getName`, for example:
+
+```js
+map: XMLNode.toObject ({
+  getName: (localName, namespaceURI) => `{${namespaceURI}}${localName}`,
+  //...
+},
+```
 
 ## How to adjust output records content?
 
