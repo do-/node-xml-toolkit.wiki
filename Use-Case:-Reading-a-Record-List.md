@@ -80,10 +80,26 @@ map: XMLNode.toObject ({
 
 we'll add the record counter named `ord`:
 ```js
-{Id: "1",   Name: "John Doe", ord: 1},`
-{Id: "989", Name: "Mary Sue", ord: 2},`
+{Id: "1",   Name: "John Doe", ord: 1},
+{Id: "989", Name: "Mary Sue", ord: 2},
 ...
 ```
+
+## What if record fields are presented as attributes, not nested elements?
+
+The input
+
+```xml
+<Data>
+  <Record Id="1" Name="John Doe" />
+  <!-- ... and so on ...-->
+</Data>
+```
+can be processed with literally same code as shown [above](#Basic-Solution) with the same result: [XMLNode.toObject](XMLNode.toObject) treats attributes and unique children equally.
+
+However, for a flat namespaceless attribute-only XML like this, there is a faster parsing method described in the next subsection.
+
+### Using XMLLexer
 
 ## What are type mapping rules?
 
