@@ -69,7 +69,7 @@ map: XMLNode.toObject ({
 
 we'll add the record counter named `ord`:
 ```js
-{Id: "1", Name: "John Doe", ord: 1}`
-{Id: "989", Name: "Mary Sue", ord: 2}`
+{Id: "1",   Name: "John Doe", ord: 1},`
+{Id: "989", Name: "Mary Sue", ord: 2},`
 ...
 ```
