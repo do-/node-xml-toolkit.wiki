@@ -1,3 +1,4 @@
+__TOC__
 # Input
 Consider the following XML:
 ```xml
