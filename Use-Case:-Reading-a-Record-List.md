@@ -67,7 +67,7 @@ map: XMLNode.toObject ({
 
 ## How to adjust output records content?
 
-In general, this is what Transform streams are for.
+In general, this is what [transform stream](https://nodejs.org/docs/latest/api/stream.html#implementing-a-transform-stream)s are for.
 
 But in simple cases, using [XMLNode.toObject](XMLNode.toObject)'s `map` option is more handy. For example, by setting
 
