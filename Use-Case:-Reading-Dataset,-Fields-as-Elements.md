@@ -33,3 +33,9 @@ const records = new XMLReader ({
 
 // await someLoader.load (records)
 ```
+## Explanation
+Here: 
+* an [XMLReader](XMLReader) is created;
+  * with the `filterElements` that tells him to only handle `Record` elements;
+  * and the `map` option requiring the [XMLNode.toObject](XMLNode.toObject) transformation;
+* the `process` method implicitly creates an [XMLLexer](XMLLexer) instance, performs all the necessary piping and produces the desired object mode readable stream.
