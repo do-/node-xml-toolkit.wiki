@@ -140,7 +140,13 @@ In most cases, that works fine for further load to database in ETL scenarios.
 
 If you need `Number`s, `Date`s etc, transform the output (see above).
 
-## Is it mandatory to fix the node name looked for as `filterElements`?
+## Is the `filterElements` option mandatory?
+
+In this use case (reading a flat record list as a stream), yes, it's mandatory.
+
+And the **root element must not comply** to this filter condition: otherwise, the full document tree will be constructed, that may lead to memory exhaustion.
+
+### Is it mandatory to fix the node name looked for as `filterElements`?
 
 No, but it's a simple option, effective in most cases.
 
