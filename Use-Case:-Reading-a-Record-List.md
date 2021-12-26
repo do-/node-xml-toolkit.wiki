@@ -146,26 +146,11 @@ In this use case (reading a flat record list as a stream), yes, it's mandatory.
 
 And the **root element must not comply** to this filter condition: otherwise, the full document tree will be constructed, that may lead to memory exhaustion.
 
-### Is it mandatory to fix the node name looked for as `filterElements`?
+### Is it possible to `filterElements` on other things that element's local name?
 
-No, but it's a simple option, effective in most cases.
+Yes.
 
-Recordsets in the form of XML like
-```xml
-<root>
-  <Plant>
-    <Id>0</Id>
-    <Name>Oats</Name>
-  </Plant>
-  <Animal>
-    <Id>A</Id>
-    <Name>Ortolan</Name>
-  </Animal>
-</root>
-```
-are pretty rare. But one can want to have one procedure to read different flat XML documents, with differently named, but similarly arranged nodes.
-
-The `filterElements` option, other than a string (corresponding to element's local name) can be any function mapping [XMLNode](XMLNode) to Boolean.
+The `filterElements` option can be any function mapping [XMLNode](XMLNode) to Boolean.
 
 For example, by setting 
 ```js
@@ -173,7 +158,7 @@ filterElements: e => e.level === 1,
 ```
 we'll obtain all root element's children, whatever their names are.
 
-Tuning up `filterElements`, one can obtain most of XPath filter functionality available for a streaming parser.
+By tuning up `filterElements`, one can obtain most of XPath filter functionality available for a streaming parser.
 
 ## Is XMLNode.toObject mandatory as `map` option?
 
