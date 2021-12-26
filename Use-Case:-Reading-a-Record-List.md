@@ -160,11 +160,11 @@ we'll obtain all root element's children, whatever their names are.
 
 By tuning up `filterElements`, one can obtain most of XPath filter functionality available for a streaming parser.
 
-## Is XMLNode.toObject mandatory as `map` option?
+## Is the `map` option mandatory?
 
-Not at all, but it's designed to cover most of real life application needs.
+No, it's not. Though, setting it to `XMLNode.toObject (...)` should be useful in most cases. 
 
-Without any `map` set, the stream will provide parsed content in form of [XMLNode](XMLNode) instances instead of plain js objects. Application developer is welcome to explore technical details and to build custom mappers.
+Without any `map` set, the stream will provide parsed content in form of [XMLNode](XMLNode) instances instead of plain js objects. Application developers are free to explore inner details and to build custom mappers.
 
 ## Is utf-8 the only supported encoding?
 
