@@ -24,14 +24,24 @@ The main goal is to transfrorm `xmlSource`, a readable utf8 bytes stream represe
 const {XMLReader, XMLNode} = require ('xml-toolkit')
 
 const records = new XMLReader ({
-
   filterElements : 'Record', 
-
   map            : XMLNode.toObject ({})
-
 }).process (xmlSource)
 
+// ...then:
+// for await (const record of records) { //...
+
+// ...or
 // await someLoader.load (records)
+
+// ...or
+// records.on ('error', e => console.log (e))
+// records.pipe (nextStream)
+
+// ...or
+// records.on ('error', e => console.log (e))
+// records.on ('data', record => doSomethingWith (record))
+
 ```
 ## Explanation
 Here: 
