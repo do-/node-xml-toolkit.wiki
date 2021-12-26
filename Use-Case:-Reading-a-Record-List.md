@@ -29,10 +29,10 @@ const records = new XMLReader ({
 }).process (xmlSource)
 
 // ...then:
-// for await (const record of records) { //...
+// await someLoader.load (records)
 
 // ...or
-// await someLoader.load (records)
+// for await (const record of records) { //...
 
 // ...or
 // records.on ('error', e => console.log (e))
