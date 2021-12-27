@@ -166,7 +166,11 @@ No, it's not. Though, setting it to `XMLNode.toObject (...)` should be useful in
 
 Without any `map` set, the stream will provide parsed content in form of [XMLNode](XMLNode) instances instead of plain js objects. Application developers are free to explore inner details and to build custom mappers.
 
-## Is utf-8 the only supported encoding?
+## I have a limited length XML presented as a string. How to parse it?
+
+Just supply the string as the `xmlSource` parameter.
+
+## Is utf-8 the only supported encoding for streams?
 
 If you have XML presented as a binary readable stream compatible with the standard [StringDecoder](https://nodejs.org/docs/latest/api/string_decoder.html), you can set its encoding as `process` parameter (effectively, an [XMLLexer](XMLLexer) option):
 ```
