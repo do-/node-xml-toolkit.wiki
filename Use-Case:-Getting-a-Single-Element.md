@@ -127,3 +127,11 @@ and to process all the characters read from the XML source on his own.
 [XMLNode.toObject](XMLNode.toObject) cannot properly handle such data structures (specific for documentation and other loosely structured, not database bound, XML).
 
 Without a `map` option set, the result will be an [XMLNode](XMLNode) instance. All the parsed content is available from there. See the correnponding docs for more details on the API.
+
+## What if the XML source is so large it doesn't fit in memory?
+
+To find a small piece of a huge XML, one can specify a readable stream instead of a string as `xmlSource`. The process will stop right after finding the element, and all the resources will be released immediately.
+
+If the desired element is missing, the source will be scanned completely, but with only a minimal memory buffer in use.
+
+But when the root element is required, XMLReader has no other option than to build the complete document tree.
