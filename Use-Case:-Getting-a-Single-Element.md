@@ -106,6 +106,7 @@ But the application developer is always free to explicitly set
 
 ```js
 stripSpace: false,
+filterElements: // ...
 ```
 
-and process all the characters read from the XML source on his own.
+and to process all the characters read from the XML source on his own.
