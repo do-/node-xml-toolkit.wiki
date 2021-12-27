@@ -172,6 +172,8 @@ Just supply the string as the `xmlSource` parameter.
 
 ## Is utf-8 the only supported encoding for streams?
 
+Not the only, but the choice is limited by node.js native support.
+
 If you have XML presented as a binary readable stream compatible with the standard [StringDecoder](https://nodejs.org/docs/latest/api/string_decoder.html), you can set its encoding as `process` parameter (effectively, an [XMLLexer](XMLLexer) option):
 ```
 .process (xmlSource, {
