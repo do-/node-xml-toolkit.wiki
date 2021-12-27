@@ -1,5 +1,5 @@
 # Input
-Consider the following XML:
+Consider the following XML given as a string named `xmlSource`:
 ```xml
 <?xml version="1.0"?><SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
   <SOAP-ENV:Header/>
@@ -14,7 +14,7 @@ Consider the following XML:
 
 # Problem
 
-Find the first `SenderProvidedRequestData` element and get it as a js Object
+Find the first `SenderProvidedRequestData` element and get it as a js Object of the following structure:
 
 ```js
 {SenderProvidedRequestData: {
@@ -26,4 +26,13 @@ Find the first `SenderProvidedRequestData` element and get it as a js Object
     }
   }
 }}
+```
+# Basic Solution
+```js
+const {XMLReader, XMLNode} = require ('xml-toolkit')
+
+const data = await new XMLReader ({
+  filterElements : 'SenderProvidedRequestData', 
+  map            : XMLNode.toObject ({})
+}).process (xmlSource).findFirst ()
 ```
