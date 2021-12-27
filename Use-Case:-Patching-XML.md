@@ -15,3 +15,13 @@ Consider the following XML given as a string named `xmlSource`:
 # Problem
 
 The goal is to obtain the XML text representing the same document with `OriginalMessageId`'s content replaced with a given `id`.
+
+# Solution 
+
+```js
+let xml = ''; for await (const node of new XMLReader ().process (xml)) s += 
+    node.isCharacters && node.parent.localName === 'OriginalMessageId' ? id : 
+    node.xml
+```
+
+# Explanation
