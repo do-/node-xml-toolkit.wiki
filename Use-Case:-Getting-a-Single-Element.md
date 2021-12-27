@@ -11,3 +11,19 @@ Consider the following XML:
           <ExportDebtRequestsRequest>
             <!-- ... and so on ... -->
 ```
+
+# Problem
+
+Find the first `SenderProvidedRequestData` element and get it as a js Object
+
+```js
+{SenderProvidedRequestData: {
+  Id: "Ue7e71ce1-7ce3-4ca5-a689-1a8f2edbb1af",
+  MessageID: "3931cda8-3245-11ec-b0bc-000c293433a0",
+  MessagePrimaryContent: {
+    ExportDebtRequestsRequest: {
+      // and so on
+    }
+  }
+}}
+```
