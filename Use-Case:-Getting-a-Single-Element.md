@@ -36,3 +36,10 @@ const data = await new XMLReader ({
   map            : XMLNode.toObject ({})
 }).process (xmlSource).findFirst ()
 ```
+## Explanation
+Here: 
+* an [XMLReader](XMLReader) is created;
+  * with the `filterElements` that tells him to ignore anything before the first `SenderProvidedRequestData` element occurs
+  * and the `map` option requiring the [XMLNode.toObject](XMLNode.toObject) transformation;
+* the `process` method implicitly creates an [XMLLexer](XMLLexer) instance, performs all the necessary piping;
+* the `findFirst` asynchronous method waits for the first result, then frees all the resources used and returns the result.
