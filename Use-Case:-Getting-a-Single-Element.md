@@ -44,6 +44,16 @@ Here:
 * the `process` method implicitly creates an [XMLLexer](XMLLexer) instance, performs all the necessary piping;
 * the `findFirst` asynchronous method waits for the first result, then frees all the resources used and returns the result.
 # Q&A
+## Are namespace references lost from the output?
+By default, yes (which is a standard practice with XML to JSON mapping).
+
+But they are easy to reveal by using custom `getName` for [XMLNode.toObject](XMLNode.toObject). For example:
+```js
+map: XMLNode.toObject ({
+  getName: (localName, namespaceURI) => `{${namespaceURI}}${localName}`,
+  //...
+},
+```
 ## How to specify the XML namespace sought for?
 
 By supplying `filterElements` in the form of a function mapping [XMLNode](XMLNode) to Boolean: 
