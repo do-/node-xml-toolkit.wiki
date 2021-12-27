@@ -12,6 +12,7 @@ npm i xml-toolkit
 
 # Using
 * [Reading a Record List](https://github.com/do-/node-xml-toolkit/wiki/Use-Case:-Reading-a-Record-List)
+* [Getting a Single Element](https://github.com/do-/node-xml-toolkit/wiki/Use-Case:-Getting-a-Single-Element)
 
 # Components
 * Stream readers:
