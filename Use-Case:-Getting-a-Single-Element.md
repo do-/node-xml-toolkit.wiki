@@ -84,3 +84,25 @@ const id = await new XMLReader ({
 ```
 
 If the string is empty (zero length), `null` will be returned, as if the element is missing.
+
+## Why do some whitespace characters are lost?
+
+Using `filterElements` implicitly sets on the `stripSpace` option, that causes [trim](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/Trim)ming of all (merged) text nodes.
+
+For example:
+
+```xml
+<MessageID>
+  3931cda8-3245-11ec-b0bc-000c293433a0
+</MessageID>
+```
+
+will be translated to `'3931cda8-3245-11ec-b0bc-000c293433a0'`, not `'\n\t3931cda8-3245-11ec-b0bc-000c293433a0\n'`. Usually, this is the desired behavior.
+
+The application developer is though always free to explicitly set
+
+```js
+stripSpace: false,
+```
+
+and process all the characters read from the XML source on his own.
