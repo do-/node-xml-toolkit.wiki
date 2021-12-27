@@ -17,7 +17,7 @@ Consider the following XML given as a string named `xmlSource`:
 Find the first `SenderProvidedRequestData` element and get it as a js Object of the following structure:
 
 ```js
-{SenderProvidedRequestData: {
+{
   Id: "Ue7e71ce1-7ce3-4ca5-a689-1a8f2edbb1af",
   MessageID: "3931cda8-3245-11ec-b0bc-000c293433a0",
   MessagePrimaryContent: {
@@ -25,7 +25,7 @@ Find the first `SenderProvidedRequestData` element and get it as a js Object of 
       // and so on
     }
   }
-}}
+}
 ```
 # Basic Solution
 ```js
@@ -61,3 +61,16 @@ Same as above: by specifying all necessary conditions as the `filterElements` fu
 ## What if the desired element is missing?
 
 The result will be `null`.
+
+## What if the element have no attributes nor children?
+
+The result will be a string representing its text content. For instance, in the example above
+
+```js
+const id = await new XMLReader ({
+  filterElements : 'MessageID', 
+  map            : XMLNode.toObject ({})
+}).process (xmlSource).findFirst () // will be '3931cda8-3245-11ec-b0bc-000c293433a0'
+```
+
+If the string is empty (zero length), `null` will be returned, as if the element is missing.
