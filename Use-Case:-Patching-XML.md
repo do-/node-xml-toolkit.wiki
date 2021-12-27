@@ -19,9 +19,17 @@ The goal is to obtain the XML text representing the same document with `Original
 # Solution 
 
 ```js
-let xml = ''; for await (const node of new XMLReader ().process (xml)) s += 
+let xmlResult = ''; for await (const node of new XMLReader ().process (xmlSource)) xmlResult += 
     node.isCharacters && node.parent.localName === 'OriginalMessageId' ? id : 
     node.xml
 ```
 
 # Explanation
+
+First, an [XMLReader](XMLReader) instance is created. This is a SAX style parser.
+
+The `.process (xmlSource)` call returns the same object, but emitting the sequence of [XMLNode](XMLNode)s (in xml-toolkit, it's a [SAXEvent](SAXEvent)'s  subclass) representing the input XML document.
+
+`XMLReader` is an object mode Readable stream, of `XMLNode`s.
+
+In particular, they are available to read with a `for await` loop, as every Readable stream represents an asynchronous iterator.
