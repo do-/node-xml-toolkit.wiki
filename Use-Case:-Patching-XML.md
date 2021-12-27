@@ -19,6 +19,8 @@ The goal is to obtain the XML text representing the same document with `Original
 # Solution 
 
 ```js
+const {XMLReader} = require ('xml-toolkit')
+
 let xmlResult = ''; for await (const node of new XMLReader ().process (xmlSource)) xmlResult += 
     node.isCharacters && node.parent.localName === 'OriginalMessageId' ? id : 
     node.xml
