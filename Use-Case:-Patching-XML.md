@@ -36,4 +36,7 @@ In particular, they are available to read with a `for await` loop, as every Read
 
 Each `XMLNode` has an `xml` field: the string representing that node. So, by concatenating all `.xml`s we'll reconstruct the input XML text.
 
-The last step to solve the problem is to substitute the `.xml` value of one text node with the arbitary value.
+The last step to solve the problem is to substitute the `.xml` value of one text node with the arbitary value. The node to replace is detected with:
+* `.isCharacters` field (same as `.type === 'Characters'`, but less error prone);
+* `.parent` reference (pointing to the enclosing `XMLNode`)
+  * the latter's `.localName`.
