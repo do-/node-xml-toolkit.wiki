@@ -43,3 +43,21 @@ Here:
   * and the `map` option requiring the [XMLNode.toObject](XMLNode.toObject) transformation;
 * the `process` method implicitly creates an [XMLLexer](XMLLexer) instance, performs all the necessary piping;
 * the `findFirst` asynchronous method waits for the first result, then frees all the resources used and returns the result.
+# Q&A
+## How to specify the XML namespace sought for?
+
+By supplying `filterElements` in the form of a function mapping [XMLNode](XMLNode) to Boolean: 
+
+```js
+filterElements: e =>
+  e.localName    === 'SenderProvidedRequestData' &&
+  e.namespaceURI === 'urn://some-schema'
+```
+
+## How to search for attribute values, parent element etc?
+
+Same as above: by specifying all necessary conditions as the `filterElements` function. See [XMLNode](XMLNode) page for more details on its properties.
+
+## What if the desired element is missing?
+
+The result will be `null`.
