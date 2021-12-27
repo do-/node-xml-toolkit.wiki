@@ -32,7 +32,7 @@ const records = new XMLReader ({
 // await someLoader.load (records)
 
 // ...or
-// for await (const record of records) { //...
+// for await (const record of records) { // pull parser mode
 
 // ...or
 // records.on ('error', e => console.log (e))
