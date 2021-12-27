@@ -93,12 +93,12 @@ For example:
 
 ```xml
 <Poem>
-  Onion juice in the eyes
-  Is the reason she cries.  
+Onion juice in the eyes
+Is the reason she cries.  
 </Poem>
 ```
 [(source)](https://www.poemhunter.com/poem/my-shortest-poem-ever/)
-will be translated to `'Onion juice in the eyes\nIs the reason she cries.'`, not `'\n\tOnion juice in the eyes\nIs the reason she cries.\n'` 
+will be translated to `'Onion juice in the eyes\nIs the reason she cries.'`, not `'\nOnion juice in the eyes\nIs the reason she cries.\n'` 
 
 Note: the inner line feed is guaranteed to be preserved. Usually, this is the desired behavior.
 
