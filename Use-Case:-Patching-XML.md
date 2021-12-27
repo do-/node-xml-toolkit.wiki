@@ -28,8 +28,12 @@ let xmlResult = ''; for await (const node of new XMLReader ().process (xmlSource
 
 First, an [XMLReader](XMLReader) instance is created. This is a SAX style parser.
 
-The `.process (xmlSource)` call returns the same object, but emitting the sequence of [XMLNode](XMLNode)s (in xml-toolkit, it's a [SAXEvent](SAXEvent)'s  subclass) representing the input XML document.
+The `.process (xmlSource)` call returns the same object, but emitting the sequence of [XMLNode](XMLNode)s (in xml-toolkit, it's a [SAXEvent](SAXEvent)'s  subclass) representing parts of the input XML document.
 
 `XMLReader` is an object mode Readable stream, of `XMLNode`s.
 
-In particular, they are available to read with a `for await` loop, as every Readable stream represents an asynchronous iterator.
+In particular, they are available to read with a `for await` loop, as every Readable stream provides an asynchronous iterator.
+
+Each `XMLNode` has an `xml` field: the string representing that node. So, by concatenating all `.xml`s we'll reconstruct the input XML text.
+
+The last step to solve the problem is to substitute the `.xml` value of one text node with the arbitary value.
