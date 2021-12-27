@@ -64,9 +64,20 @@ filterElements: e =>
   e.namespaceURI === 'urn://some-schema'
 ```
 
-## How to search for attribute values, parent element etc?
+## How to find an element by its attribute values, parent element properties etc?
 
 Same as above: by specifying all necessary conditions as the `filterElements` function. See [XMLNode](XMLNode) page for more details on its properties.
+
+## Is `filterElements` needed to get the root document element?
+
+Yes, it's necessary anyway.
+
+Without `filterElements`, the first object emitted by XMLReader will be about the `<?xml version="1.0"?>` prolog, not an element at all. If the prololog is missing, it will be the root element, but without any inner content (corresponding to `StartElement` event instead of `EndElement`).
+
+To get the root element without mentioning its name, one can use
+```js
+filterElements: e => e.level === 0
+```
 
 ## What if the desired element is missing?
 
