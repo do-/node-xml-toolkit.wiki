@@ -1,1 +1,1 @@
-1
+`XMLSchema` is a class representing a set of [XML Schema](https://www.w3.org/XML/Schema) objects belonging to a single target namespace.
