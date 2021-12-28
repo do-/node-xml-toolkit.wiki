@@ -76,6 +76,10 @@ let xmlResult = ''; for await (const node of new XMLReader ().process (xmlSource
   * [XML](https://www.w3.org/TR/xml/)
   * [DOM](https://www.w3.org/TR/WD-DOM/)
   * [Namespaces in XML](https://www.w3.org/TR/xml-names/)
+  * XML Schema Definition Language
+    * [Part 1: Structures](https://www.w3.org/TR/xmlschema11-1/)
+    * [Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
+
 * [The original SAX Project](http://www.saxproject.org/)
 * [StAX: JSR-000173 Streaming API for XML Specification 1.0](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)
 
