@@ -4,11 +4,25 @@ It'a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Glo
 
 Currently, its main purpose is to provide the `stringify` method.
 
-# `stringify`
+# Method
+## `stringify`
 
 This method does exactly the opposite to [XMLNode.toObject](XMLNode.toObject) but somewhat analogous to `JSON.stringify`: it serializes a plain object to XML according to the schema[ta] loaded.
 
+The input object must consist of exactly one entry with the key corresponding to the local name of some complex type: 
 
+```js
+
+const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
+
+const xml = xs.stringify ({
+  MySoapRequest: {
+    id: 1,
+    amount: 1000,
+    //...
+  }
+})
+```
 
 # Some Details
 
