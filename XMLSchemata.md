@@ -4,7 +4,7 @@ It'a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Glo
 
 Currently, its main purpose is to provide the `stringify` method.
 
-# Method
+# Methods
 ## `stringify`
 
 This method does exactly the opposite to [XMLNode.toObject](XMLNode.toObject) but somewhat analogous to `JSON.stringify`: it serializes a plain object to XML according to the schema[ta] loaded.
