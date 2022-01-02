@@ -73,6 +73,7 @@ let xmlResult = ''; for await (const node of new XMLReader ().process (xmlSource
   * [XMLSchemata](XMLSchemata) (several XMLSchema instances, indexed)
 * Helper objects
   * [EntityResolver](EntityResolver)
+  * [NamespacePrefixesMap](NamespacePrefixesMap)
 
 # References
 * W3C specifications
