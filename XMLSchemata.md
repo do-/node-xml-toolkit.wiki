@@ -2,9 +2,19 @@
 
 It'a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) of target namespace URIs to corresponding [XMLSchema](XMLSchema) objects, with some additional fields and methods.
 
-Currently, its main purpose is to provide the `stringify` method.
+Currently, its main purpose is to provide the `createMarshaller` and `stringify` methods.
 
 # Methods
+
+## `createMarshaller`
+
+```js
+const m = createMarshaller (localName, namespaceURI)
+const xml = m.stringify (data)
+```
+
+This method creates an instance of [XMLMarshaller](XMLMarshaller) corresponding to the complex type with the mentioned `localName` and `namespaceURI`. That object is ready to serialize data to XML according to that schema fragment.
+
 ## `stringify`
 
 This method does exactly the opposite to [XMLNode.toObject](XMLNode.toObject) but somewhat analogous to `JSON.stringify`: it serializes a plain object to XML according to the schema[ta] loaded.
@@ -26,7 +36,7 @@ const xml = xs.stringify ({
 
 Actually, the serialization is done by [XMLMarshaller](XMLMarshaller) -- see the corresponding page for details, e. g. on current limitations.
 
-`XMLSchemata`'s `stringify` method is only a convenience wrapper method creating a temporary `XMLMarshaller` guessing the schema by the root element name (if possible) and using it.
+`XMLSchemata`'s `stringify` method is only a convenience wrapper method creating a temporary `XMLMarshaller` guessing (if possible) the schema by the root element name and using it.
 
 # Some Details
 
