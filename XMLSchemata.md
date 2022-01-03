@@ -9,7 +9,10 @@ Currently, its main purpose is to provide the `createMarshaller` and `stringify`
 ## `createMarshaller`
 
 ```js
+const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
+
 const m = createMarshaller (localName, namespaceURI)
+
 const xml = m.stringify (data)
 ```
 
