@@ -7,3 +7,10 @@ const m = createMarshaller (localName, namespaceURI)
 
 const xml = m.stringify (data)
 ```
+# Limitations
+
+No validation of any kind is implemented (and may not ever be at all).
+
+Attributes are not yet supported, data fields are mapped to child elements only.
+
+`xsi:nil` is not yet supported, all `null`s are represented by missing elements.
