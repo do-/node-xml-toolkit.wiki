@@ -11,9 +11,10 @@ const xml = m.stringify (data)
 
 No validation of any kind is implemented (and may not ever be at all).
 
-Attributes are not yet supported, data fields are mapped to child elements only.
+No polymorphism is available to date: no `choice` nor `xsi:type`.
 
 `xsi:nil` is not yet supported, all `null`s are represented by missing elements. `minOccurs` and `nillable` are ignored.
 
-No polymorphism is available to date: no `choice` nor `xsi:type`.
+Attributes are not yet supported, data fields are mapped to child elements only.
 
+Scalar data are written as is, no check
