@@ -24,6 +24,10 @@ const xml = xs.stringify ({
 })
 ```
 
+Actually, the serialization is done by [XMLMarshaller](XMLMarshaller) -- see the corresponding page for details, e. g. on current limitations.
+
+`XMLSchemata`'s `stringify` method is only a convenience wrapper method creating a temporary `XMLMarshaller` guessing the schema by the root element name (if possible) and using it.
+
 # Some Details
 
 The `[Symbol ('_index')]` field contains the map of all named schema objects to Sets of corresponding target namespaces. Normally, each of such sets must contain only one element. In this case, it's possible to unambiguously detect the schema by only a local element name (like `MyVerySpecialRequestType`). 
