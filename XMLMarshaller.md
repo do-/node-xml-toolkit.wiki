@@ -13,8 +13,8 @@ const xml = m.stringify (data)
   * No validation of any kind
   * No `xsi:type` polymorphism
 * Minor performance issues not to be fixed shortly:
-  * Each element has separate opening and closing tag, self enclosing is not used;
-  * Namespace prefixes are always prepended, `...FormDefault="unqualified"` are ignored.
+  * Namespace prefixes are always prepended, `...FormDefault="unqualified"` are ignored.  
+  * Elements with zero length content have explicit closing tags, self enclosing is not used;
 * Pesky things
   * `choice` is implemented as an alias to `sequence`: the application code must supply data for only one branch 
 * TODO:
