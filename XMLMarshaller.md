@@ -9,11 +9,14 @@ const xml = m.stringify (data)
 ```
 # Limitations
 
-* No validation of any kind is implemented (and may not ever be at all).
-* No polymorphism (`xsi:type`) is supported.
-* `choice` is considered an alias to `sequence`: it's the developer's responsibility to supply data for only one branch of each `choice`;
-  * by the way: `all` is treated equally, but it seems to be OK.
-* `xsi:nil` is not supported, all `null`, `undefined` and non existing values are represented by missing elements. `minOccurs` and `nillable` are ignored.
-* All scalar data are written just `asString`, no format is checked for `date`, `decimal` etc.
-
-Last items have higher TODO priority.
+* Probably forever:
+  * No validation of any kind
+  * No `xsi:type` polymorphism
+* Minor performance issues not to be fixed shortly:
+  * Each element has separate opening and closing tag, self enclosing is not used;
+  * Namespace prefixes are always prepended, `...FormDefault="unqualified"` are ignored.
+* Pesky things
+  * `choice` is implemented as an alias to `sequence`: the application code must supply data for only one branch 
+* TODO:
+  * `xsi:nil` is not supported, all `null`, `undefined` and non existing values are represented by missing elements. `minOccurs` and `nillable` are ignored.
+  * All scalar data are written just `asString`, no format is checked for `date`, `decimal` etc.
