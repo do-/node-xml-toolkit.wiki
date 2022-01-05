@@ -15,7 +15,8 @@ const xml = m.stringify (data)
   * No `xsi:type` polymorphism
 * Minor performance issues not to be fixed shortly:
   * Namespace prefixes are always prepended, `...FormDefault="unqualified"` are ignored.  
-  * Elements with zero length content have explicit closing tags, self enclosing is not used;
+  * Elements with zero length content have explicit closing tags, self enclosing is not used.
+  * `"` are escaped as `&quot;` not only in attribute values, but in text nodes too.
 * Pesky things
   * `choice` is implemented as an alias to `sequence`: if data are supplied for two or more branches of one `choice`, the result will be invalid.
   * `xsi:nil` is not supported, all `null`, `undefined` and non existing values are represented by missing elements. `minOccurs` and `nillable` are ignored.
