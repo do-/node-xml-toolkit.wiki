@@ -10,7 +10,8 @@ const xml = m.stringify (data)
 # Limitations
 
 * Probably forever:
-  * No validation of any kind
+  * Virtually no validation of any kind
+    * except for edge cases like a `true` value for a `dateTime` field: then, XMLMarshaller will throw an error
   * No `xsi:type` polymorphism
 * Minor performance issues not to be fixed shortly:
   * Namespace prefixes are always prepended, `...FormDefault="unqualified"` are ignored.  
