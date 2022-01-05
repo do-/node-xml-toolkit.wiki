@@ -53,3 +53,9 @@ Here:
 Unfortunately, no: `xml-toolkit` support only a limited subset of w3c specifications. It should cover most real life data centric cases though.
 
 See the [Limitations](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#limitations) section for details.
+
+## What if the root element (local) name is not unique in schema?
+
+It's always possible to create an [XMLMarshaller](XMLMarshaller) explicitly, using the necessary namespace URI.
+
+`XMLSchemata`'s `stringify` is only a top level wrapper.
