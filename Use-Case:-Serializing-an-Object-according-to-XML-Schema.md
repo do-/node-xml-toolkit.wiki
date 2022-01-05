@@ -56,6 +56,14 @@ It should cover most real life data centric cases though.
 
 See the [Limitations](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#limitations) section for details.
 
+## So what does `stringify` do exactly?
+
+It writes right tags and attributes with right (prefixed) names and fills them up with escaped content taken from `data`.
+
+The invalid XML may occur as a result of incorrectly prepared `data`: `choice` ambiguities, `maxOccurs` overflows, `key` violations etc.
+
+Currently, the application code must too take care of all numbers, dates, etc. formats.
+
 ## What if the root element (local) name is not unique in schema?
 
 It's always possible to create an [XMLMarshaller](XMLMarshaller) explicitly, using the necessary namespace URI.
