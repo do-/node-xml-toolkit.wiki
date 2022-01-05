@@ -12,4 +12,4 @@ Consider an XML Schema with a fragment
         <xs:sequence>
           <xs:element name="request-data" type="tns:ExportDebtRequestType" maxOccurs="unbounded">
           <!-- ... and so on ... -->
-```xml
+```
