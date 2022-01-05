@@ -14,7 +14,7 @@ Consider an XML Schema with a fragment
           <!-- ... and so on ... -->
 ```
 
-and a plain object
+and a plain js data `Object`
 
 ```js
 {ExportDebtRequestsResponse: {	
@@ -23,3 +23,7 @@ and a plain object
   }
 }
 ```
+
+# Problem
+
+The goal is to obtain the valid XML text representing the data object according to the schema definition.
