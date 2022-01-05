@@ -64,11 +64,11 @@ See the [Limitations](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller
 
 ## So what does `stringify` do exactly?
 
-It writes right tags and attributes with right (prefixed) names and fills them up with escaped content taken from `data`.
+It writes right tags and attributes with right qualified names and fills them up with content taken from `data`.
 
+Scalar values are transformed according to `simpleType`s and some `restriction`s: i. e. numbers in `decimal` fields with `fractionDigits` set are serialized with [toFixed](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed). See the [corresponding section](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#type-conversions) for details.
+ 
 The invalid XML may occur as a result of incorrectly prepared `data`: `choice` ambiguities, `maxOccurs` overflows, `key` violations etc.
-
-Currently, the application code must too take care of all numbers, dates, etc. formats.
 
 ## What if the root element (local) name is not unique in schema?
 
