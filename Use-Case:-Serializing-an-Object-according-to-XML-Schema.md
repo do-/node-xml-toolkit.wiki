@@ -70,7 +70,15 @@ Scalar values are transformed according to `simpleType`s and some `restriction`s
  
 The invalid XML may occur as a result of incorrectly prepared `data`: `choice` ambiguities, `maxOccurs` overflows, `key` violations etc.
 
-## What if the root element (local) name is not unique in schema?
+## What does "-ta" mean in "schemata"?
+
+This the Greek plural ending. The word _"schemata"_ is plural for _"schema"_, in Greek and in English.
+
+In `xml-toolkit`:
+* [XMLSchema](XMLSchema) represents a single target namespace;
+* [XMLSchemata](XMLSchemata) is a map of namespace URIs to the corresponding instances of `XMLSchema`.
+
+## What if the root element local name is present in multiple namespaces?
 
 It's always possible to create an [XMLMarshaller](XMLMarshaller) explicitly, using the necessary namespace URI.
 
