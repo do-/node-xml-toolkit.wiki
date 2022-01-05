@@ -13,3 +13,13 @@ Consider an XML Schema with a fragment
           <xs:element name="request-data" type="tns:ExportDebtRequestType" maxOccurs="unbounded">
           <!-- ... and so on ... -->
 ```
+
+and a plain object
+
+```js
+{ExportDebtRequestsResponse: {	
+  "request-data": {
+   // ...
+  }
+}
+```
