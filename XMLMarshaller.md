@@ -18,5 +18,3 @@ const xml = m.stringify (data)
 * Pesky things
   * `choice` is implemented as an alias to `sequence`: if data are supplied for two or more branches of one `choice`, the result will be invalid.
   * `xsi:nil` is not supported, all `null`, `undefined` and non existing values are represented by missing elements. `minOccurs` and `nillable` are ignored.
-* TODO:
-  * All scalar data are written just `asString`, no format is checked for `date`, `decimal` etc.
