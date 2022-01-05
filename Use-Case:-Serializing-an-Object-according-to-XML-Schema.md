@@ -61,3 +61,11 @@ See the [Limitations](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller
 It's always possible to create an [XMLMarshaller](XMLMarshaller) explicitly, using the necessary namespace URI.
 
 `XMLSchemata`'s `stringify` is only a top level wrapper.
+
+## What if the schema definition is split by multiple sources?
+As it is mentioned in [limitations](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#limitations):
+* `xs:import`s are supported
+  * but for relative links only
+* `xs:include`s are not yet.
+
+The locally linked set of offline files is essential for run time usage anyway: external http references are not to use at run time in production.
