@@ -34,6 +34,12 @@ The goal is to obtain the valid XML text representing the `data` object accordin
   const xs = await XMLSchemata.fromFile ('xs.xsd')
 
   const xml = xs.stringify (data)
+
+/* result:
+<ns0:ExportDebtRequestsResponse xmlns:ns0="urn:...">
+  <ns0:request-data>
+    <!-- ... and so on ... -->
+*/
 ```
 
 ## Explanation
