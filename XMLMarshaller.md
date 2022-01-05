@@ -14,7 +14,7 @@ const xml = m.stringify (data)
 Additionally, it takes some care about type conversions for scalar values (see the next section).
 
 ## Type conversions
-* `boolean` values are always written as `0` or `1`; a mapping is predefined for strings `'0'/'1'`, `'false'/'true'`, `'N'/'Y'`, other values are subject to standard `toBoolean`;
+* `boolean` values are always written as `false` or `true`; a mapping is predefined for strings `'0'/'1'`, `'false'/'true'`, `'N'/'Y'`, other values are subject to standard `toBoolean`;
 * if a Number or a BigInt is supplied for a `date` or `dateTime` field, it's used as an argument for the `Date` constructor (number of milliseconds since 1970-01-01);
 * for a `date` field, any string of length 10 is passed through unchecked (it's expected to de in `YYYY-MM-DD` format, be careful), otherwise the `Date` object is constructed and (re)serialized;
 * for `integer` and all its descendants, a BigInt or (for `int` and shorter types) a Number is created, checked and then serialized;
@@ -35,5 +35,4 @@ Additionally, it takes some care about type conversions for scalar values (see t
   * `"` are escaped as `&quot;` not only in attribute values, but in text nodes too.
 * Pesky things
   * `choice` is implemented as an alias to `sequence`: if data are supplied for two or more branches of one `choice`, the result will be invalid.
-  * `xsi:nil` is not supported, all `null`, `undefined` and non existing values are represented by missing elements. `minOccurs` and `nillable` are ignored.
   * `hexBinary` and `base64Binary` encoding should be supported for `Buffer` values.
