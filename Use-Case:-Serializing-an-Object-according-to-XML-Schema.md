@@ -31,9 +31,9 @@ The goal is to obtain the valid XML text representing the `data` object accordin
 # Basic Solution
 
 ```js
-  const xs = await XMLSchemata.fromFile ('xs.xsd')
+const xs = await XMLSchemata.fromFile ('xs.xsd')
 
-  const xml = xs.stringify (data)
+const xml = xs.stringify (data)
 
 /* result:
 <ns0:ExportDebtRequestsResponse xmlns:ns0="urn:...">
