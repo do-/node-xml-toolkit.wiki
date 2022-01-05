@@ -35,3 +35,13 @@ The goal is to obtain the valid XML text representing the `data` object accordin
 
   const xml = xs.stringify (data)
 ```
+
+## Explanation
+
+Here:
+
+* an [XMLSchemata](XMLSchemata) instance is created by loading the given file;
+* its `stringify` method does the job by:
+  * looking up the schema element by the root object key (`ExportDebtRequestsResponse`)
+  * creating a temporary [XMLMarshaller](XMLMarshaller)
+  * invoking its `stringify` method that actually concatenates the XML string.
