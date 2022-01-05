@@ -7,6 +7,10 @@ const m = createMarshaller (localName, namespaceURI)
 
 const xml = m.stringify (data)
 ```
+# Description
+
+`XMLMarshaller` can be considered a JSON to XML converter: it does the exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
+
 # Limitations
 
 * Probably forever:
