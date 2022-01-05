@@ -27,6 +27,7 @@ Additionally, it takes some care about type conversions for scalar values (see t
 * Probably forever:
   * Virtually no validation of any kind
     * except for edge cases like a `true` value for a `dateTime` field: then, XMLMarshaller will throw an error
+    * and, maybe, later, for exotic scalar types like [gDay](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#gDay))
   * No `xsi:type` polymorphism
 * Minor performance issues not to be fixed shortly:
   * Namespace prefixes are always prepended, `...FormDefault="unqualified"` are ignored.  
@@ -35,3 +36,4 @@ Additionally, it takes some care about type conversions for scalar values (see t
 * Pesky things
   * `choice` is implemented as an alias to `sequence`: if data are supplied for two or more branches of one `choice`, the result will be invalid.
   * `xsi:nil` is not supported, all `null`, `undefined` and non existing values are represented by missing elements. `minOccurs` and `nillable` are ignored.
+  * `hexBinary` and `base64Binary` encoding should be supported for `Buffer` values.
