@@ -11,6 +11,12 @@ const xml = m.stringify (data)
 
 `XMLMarshaller` can be considered a JSON to XML converter: it does the exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
 
+Additionally, it takes some care about type conversions for scalar values:
+* if a Number or a BigInt is supplied for a `date` or `dateTime` field, it's used as an argument for the `Date` constructor (number of milliseconds since 1970-01-01);
+* for a `date` field, any string of length 10 is passed through unchecked (it's expected to de in `YYYY-MM-DD` format, be careful), otherwise the `Date` object is constructed and (re)serialized;
+* for `integer` and all its descendants, a BigInt or (for `int` and shorter types) a Number is created, checked and then serialized;
+* for `float` and `double`, a Number is created with `parseFloat`, then serialized;
+
 # Limitations
 
 * Probably forever:
