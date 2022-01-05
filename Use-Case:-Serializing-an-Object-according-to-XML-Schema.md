@@ -50,7 +50,9 @@ Here:
 
 ## Is the output guaranteed to be valid?
 
-Unfortunately, no: `xml-toolkit` support only a limited subset of w3c specifications. It should cover most real life data centric cases though.
+Unfortunately, no: `xml-toolkit` supports only a limited subset of w3c specifications. 
+
+It should cover most real life data centric cases though.
 
 See the [Limitations](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#limitations) section for details.
 
