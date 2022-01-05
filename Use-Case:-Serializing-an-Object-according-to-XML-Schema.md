@@ -1,6 +1,6 @@
 # Input
 
-Consider an XML Schema with a fragment
+Consider a file `xs.xsd` containing an XML Schema with a fragment
 
 ```xml
   <xs:element name="ExportDebtRequestsResponse">
@@ -14,10 +14,10 @@ Consider an XML Schema with a fragment
           <!-- ... and so on ... -->
 ```
 
-and a plain js data `Object`
+and a plain js `Object`
 
 ```js
-{ExportDebtRequestsResponse: {	
+const data = {ExportDebtRequestsResponse: {	
   "request-data": {
    // ...
   }
@@ -26,4 +26,12 @@ and a plain js data `Object`
 
 # Problem
 
-The goal is to obtain the valid XML text representing the data object according to the schema definition.
+The goal is to obtain the valid XML text representing the `data` object according to the schema definition.
+
+# Basic Solution
+
+```js
+  const xs = await XMLSchemata.fromFile ('xs.xsd')
+
+  const xml = xs.stringify (data)
+```
