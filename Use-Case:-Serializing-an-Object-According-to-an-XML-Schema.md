@@ -31,6 +31,8 @@ The goal is to obtain the valid XML text representing the `data` object accordin
 # Basic Solution
 
 ```js
+const {XMLSchemata} = require ('xml-toolkit')
+
 const xs = await XMLSchemata.fromFile ('xs.xsd')
 
 const xml = xs.stringify (data)
