@@ -5,7 +5,7 @@ const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
 
 const m = xs.createMarshaller (localName, namespaceURI)
 
-const xml = m.stringify (data)
+const xml = m.stringify (data /*, alternativeLocalName*/)
 ```
 # Description
 
