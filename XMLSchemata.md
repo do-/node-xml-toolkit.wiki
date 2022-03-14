@@ -25,7 +25,7 @@ This asynchronous method loads XML schemata starting with the provided file and 
 ```js
 const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
 
-const m = createMarshaller (localName, namespaceURI)
+const m = xs.createMarshaller (localName, namespaceURI)
 
 const xml = m.stringify (data)
 ```
