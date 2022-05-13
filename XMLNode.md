@@ -27,6 +27,22 @@ Application code must not construct instances of this class directly. XMLReader 
 |isEndElement|Boolean|`type === 'EndElement'`|
 |isCharacters|Boolean|`type === 'Characters'`|
 
+# Methods
+## `detach`
+
+```js
+const o = n.detach ()
+
+// <a href="#"> -> {
+//  localName: 'a', 
+//  namespaceURI: null, 
+//  attributes: {href: '#'}, 
+//  children: []
+//}
+```
+
+For an element or text node (but not comment, PI, DTD etc.), returns the JSON compatible javaScript value fully representing the node (e. g. allowing its proper serialization) and completely detached from the parser internals
+
 # Global functions
 |Name, parameters|Type|Description|
 |-|-|-|
