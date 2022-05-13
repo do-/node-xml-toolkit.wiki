@@ -41,7 +41,18 @@ const o = n.detach ()
 //}
 ```
 
-For an element or text node (but not comment, PI, DTD etc.), returns the JSON compatible javaScript value fully representing the node (e. g. allowing its proper serialization) and completely detached from the parser internals
+For an element or text node (but not comment, PI, DTD etc.), returns the JSON compatible javaScript value fully representing the node (e. g. allowing its proper serialization) and completely detached from any parser internals.
+
+Text and CDATA fragments are represented as plain strings.
+
+Elements are represented as Object instances with following properties:
+
+|Name|Type|Description|
+|-|-|-|
+|localName|string|local name (same as `name` unless a namespace is set)|
+|namespaceURI|string|URI of the namespace of this node, or `null`|
+|attributes|Object|plain Object (not a Map) containing the node's attributes key-value pairs|
+|children|Array|Array of `detach` results for the node's children, in source order|
 
 # Global functions
 |Name, parameters|Type|Description|
