@@ -43,6 +43,8 @@ const o = n.detach ()
 
 For an element or text node (but not comment, PI, DTD etc.), returns the JSON compatible javaScript value fully representing the node (e. g. allowing its proper serialization) and completely detached from any parser internals.
 
+It's somewhat similar to [XMLNode.toObject](XMLNode.toObject), but, by contrast, keeps the document order information and, therefore, may be used to serialize the XML back or perform other DOM related tasks.
+
 Text and CDATA fragments are represented as plain strings.
 
 Elements are represented as Object instances with following properties:
