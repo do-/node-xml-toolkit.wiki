@@ -54,6 +54,8 @@ Elements are represented as Object instances with following properties:
 |attributes|Object|plain Object (not a Map) containing the node's attributes key-value pairs|
 |children|Array|Array of `detach` results for the node's children, in source order|
 
+Both `attributes` and `children` may be empty but never `null` or `undefined`.
+
 # Global functions
 |Name, parameters|Type|Description|
 |-|-|-|
