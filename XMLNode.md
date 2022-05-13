@@ -33,11 +33,11 @@ Application code must not construct instances of this class directly. XMLReader 
 ```js
 const o = n.detach ()
 
-// <a href="#"> -> {
+// <a href="#">Top</a> -> {
 //  localName: 'a', 
 //  namespaceURI: null, 
 //  attributes: {href: '#'}, 
-//  children: []
+//  children: ["Top"]
 //}
 ```
 
