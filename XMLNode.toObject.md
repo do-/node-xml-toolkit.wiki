@@ -1,5 +1,7 @@
 `XMLNode.toObject` is a tool for transforming [XMLNode](XMLNode)s to plain, [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) ready javaScript Objects.
 
+It's somewhat similar to XMLNode's [[detach|XMLNode#detach]] method, but, in contrast, merges attributes with child nodes and may alter the original document node order, which is convenient for many data processing scenarios, but is unacceptable for general document transformation tasks.
+
 Technically, this is a function generator: a function that, given a bag of options, returns a function (to be used as [XMLReader](XMLReader)'s `map` option).
 
 Though exposed as [XMLNode](XMLNode)'s global method for code readability reasons, it's a separate module that may be `require`d directly by his historical name `MoxyLikeJsonEncoder` reflecting the fact that the basic functionality is modelled after [MOXy](https://www.eclipse.org/eclipselink/#moxy)'s one.
