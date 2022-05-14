@@ -5,7 +5,16 @@ Unlike [NamespacesMap](NamespacesMap) it maps namespace URIs to generated prefix
 # Constructor
 
 ```js
+const NamespacePrefixesMap = require ('node-xml-toolkit/lib/NamespacePrefixesMap.js')
 let ns = new NamespacePrefixesMap (myXMLSchemata)
 ```
 
 Generates prefixes for all namespaces in a given [XMLSchemata](XMLSchemata).
+
+# Methods
+## `QName`
+
+```js
+let qName = ns.QName (localName, namespaceURI)
+```
+
