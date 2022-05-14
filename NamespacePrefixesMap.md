@@ -16,5 +16,12 @@ Generates prefixes for all namespaces in a given [XMLSchemata](XMLSchemata).
 
 ```js
 let qName = ns.QName (localName, namespaceURI)
+  // 'DATA', null -> 'DATA'
+  // 'date', 'http://www.w3.org/2001/XMLSchema' -> 'ns123:date'
 ```
 
+Given a `localName` and `namespaceURI`, returns the qualified name good for appending to XML text.
+
+For null `namespaceURI`, returns the `localName`.
+
+For `namespaceURI` absent from the original [XMLSchemata](XMLSchemata), throws an assertion error.
