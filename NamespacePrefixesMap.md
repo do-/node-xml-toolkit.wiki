@@ -25,3 +25,14 @@ Given a `localName` and `namespaceURI`, returns the qualified name good for appe
 For null `namespaceURI`, returns the `localName`.
 
 For `namespaceURI` absent from the original [XMLSchemata](XMLSchemata), throws an assertion error.
+
+## `toString`
+
+```js
+let xml = '<' + qName + ns + '>'
+  // <ns0:myTag xmlns:ns0="..." xmlns:ns1="..." ...>
+```
+
+Returns the string of pseudo attributes representing the actual map and good for interpolating in an opening XML tag. 
+
+Each item is prefixed with a space, including the first one.
