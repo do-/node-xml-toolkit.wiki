@@ -11,7 +11,7 @@ XMLReader is
 # Usage 
 
 ```js
-const {XMLReader} = require ('node-xml-toolkit')
+const {XMLReader} = require ('xml-toolkit')
 
 const reader = new XMLReader ({...options}).process (readableStreamOrStringOrBuffer)
 
