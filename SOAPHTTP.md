@@ -16,3 +16,8 @@ const {method, headers, body} = rq.build ().gzip ().http
 
 http.request (endpointURL, {method, headers, body})
 ```
+
+# Members
+|Name|Type|Description|
+|-|-|-|
+|soap|Object|{Header, Body}|
