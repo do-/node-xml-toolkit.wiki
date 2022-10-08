@@ -21,6 +21,7 @@ http.request (endpointURL, {method, headers, body})
 ```js
 new SOAPHTTP (version) // either '1.1' or '1.2'
 ```
+Inter alia, sets the `http.headers ['Content-type']` according to the version in use.
 
 # Members
 |Name|Type|Description|
@@ -28,3 +29,11 @@ new SOAPHTTP (version) // either '1.1' or '1.2'
 |charset|String|`utf-8` by default, to be inserted both in `Content-Type` HTTP header and the XML prolog|
 |soap|Object|`{Header, Body}`, both consisting of `{attributes: '', content: ''}`. These strings are to be set to construct the message|
 |http|Object|`{method: 'POST', headers, body}`: as to be passed to [the standard http agent](https://nodejs.org/docs/latest/api/http.html#httprequesturl-options-callback) + the `body` to send|
+
+# Methods
+## `build`
+```js
+const {http: {method, headers, body}} = rq.build ()
+```
+
+Assembles the `http.body` and appends the `charset` to `http.headers ['Content-type']`.
