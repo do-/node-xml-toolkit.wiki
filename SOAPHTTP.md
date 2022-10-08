@@ -1,0 +1,1 @@
+`SOAPHTTP` is a tool for composing SOAP envelopes and converting them to HTTP messages given ready SOAP headers and body.
