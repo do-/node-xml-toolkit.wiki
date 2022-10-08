@@ -18,6 +18,7 @@ const {method, headers, body} = rq.build ().gzip ().http
 // <soap:Envelope xmlns:soap="...">
 // <soap:Header><wsse:Security xmlns:wsse=...  ></soap:Header>
 // <soap:Body Id="${someRandomUUID}"><MyRequest><id>1</id></MyRequest></soap:Body>
+// </soap:Envelope>
 
 http.request (endpointURL, {method, headers, body})
 ```
