@@ -17,3 +17,24 @@ const {method, headers, body} = soap.http ({RequestElementNameOfTheirs: {amount:
 const rq = http.request (endpointURL, {method, headers})
 rq.write (body)
 ```
+
+# Static Methods
+## `fromFile`
+```js
+const soap = await SOAP11.fromFile (wsdlFilePath)
+```
+This asynchronous function parses the same WSDL twice:
+* to construct the [[XMLSchemata]] instance
+* to build the object tree to look up for `SOAPAction` values.
+# Instance Methods
+## `http`
+```js
+const {method, headers, body} = soap.http (requestDataObject)
+```
+The given `requestDataObject` is first serialized [[XMLSchemata]].
+
+Then, a [[SOAPHTTP]] is constructed to enclose it in a SOAP 1.1 envelope.
+
+Additionally, the WSDL tree is scanned based on the `requestDataObject`'s only root property name to be found as some message part element local name. If the binding contains an operation using this message, the corresponding `SOAPAction` is set as an HTTP header.
+
+Finally, the `{method, headers, body}` object is given out.
