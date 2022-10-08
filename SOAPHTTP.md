@@ -14,11 +14,12 @@ rq.soap.Body.content    = '<MyRequest><id>1</id></MyRequest>'
 		
 const {method, headers, body} = rq.build ().gzip ().http
 
-// body == `<?xml version="1.0" encoding="utf-8"?>
+// body ==
+// `<?xml version="1.0" encoding="utf-8"?>
 // <soap:Envelope xmlns:soap="...">
-// <soap:Header><wsse:Security xmlns:wsse=...  ></soap:Header>
-// <soap:Body Id="${someRandomUUID}"><MyRequest><id>1</id></MyRequest></soap:Body>
-// </soap:Envelope>
+//   <soap:Header><wsse:Security xmlns:wsse=...  ></soap:Header>
+//   <soap:Body Id="${someRandomUUID}"><MyRequest><id>1</id></MyRequest></soap:Body>
+// </soap:Envelope>`
 
 http.request (endpointURL, {method, headers, body})
 ```
