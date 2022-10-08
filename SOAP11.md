@@ -5,3 +5,24 @@ This is not a complete WS client as it hasn't ability to actually send messages 
 What `SOAP11` do exactly is:
 * composing the SOAP XML text (basically serializing data objects with [[XMLMarshaller]] according to the XML Schema)
 * setting the HTTP headers, including the one named `SOAPAction`.
+
+```js
+const http = require ('http')
+const {SOAP11} = require ('xml-toolkit')
+
+const soap = await SOAP11.fromFile ('their.wsdl')
+
+
+soap.http ({RequestElementNameOfTheirs})
+
+
+const {method, headers, body} = rq.build ().gzip ().http
+
+// body ==
+// `<?xml version="1.0" encoding="utf-8"?>
+// <soap:Envelope xmlns:soap="...">
+//   <soap:Header><wsse:Security xmlns:wsse=...  ></soap:Header>
+//   <soap:Body Id="${someRandomUUID}"><MyRequest><id>1</id></MyRequest></soap:Body>
+// </soap:Envelope>`
+
+http.request (endpointURL, {method, headers, body})
