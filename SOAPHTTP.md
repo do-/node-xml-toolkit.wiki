@@ -25,4 +25,5 @@ new SOAPHTTP (version) // either '1.1' or '1.2'
 # Members
 |Name|Type|Description|
 |-|-|-|
+|charset|String|`utf-8` by default, to be inserted both in `Content-Type` HTTP header and the XML prolog|
 |soap|Object|`{Header, Body}`, both consisting of `{attributes: '', content: ''}`. These strings are to be set to construct the message|
