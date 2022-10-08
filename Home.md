@@ -93,6 +93,7 @@ const xml = xs.stringify (data)
   * [XMLSchemata](XMLSchemata) (several XMLSchema instances, indexed)
   * [XMLMarshaller](XMLMarshaller)
 * SOAP related
+  * [SOAP11](SOAP11) (wsdl interpreter)
   * [SOAPHTTP](SOAPHTTP) (request builder)
 * Helper objects
   * [EntityResolver](EntityResolver)
