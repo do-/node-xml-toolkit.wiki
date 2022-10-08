@@ -12,17 +12,7 @@ const {SOAP11} = require ('xml-toolkit')
 
 const soap = await SOAP11.fromFile ('their.wsdl')
 
-
-soap.http ({RequestElementNameOfTheirs})
-
-
-const {method, headers, body} = rq.build ().gzip ().http
-
-// body ==
-// `<?xml version="1.0" encoding="utf-8"?>
-// <soap:Envelope xmlns:soap="...">
-//   <soap:Header><wsse:Security xmlns:wsse=...  ></soap:Header>
-//   <soap:Body Id="${someRandomUUID}"><MyRequest><id>1</id></MyRequest></soap:Body>
-// </soap:Envelope>`
+const {method, headers, body} = soap.http ({RequestElementNameOfTheirs: {amount: '0.01'}})
 
 http.request (endpointURL, {method, headers, body})
+```
