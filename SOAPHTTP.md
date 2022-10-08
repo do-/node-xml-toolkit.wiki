@@ -17,7 +17,12 @@ const {method, headers, body} = rq.build ().gzip ().http
 http.request (endpointURL, {method, headers, body})
 ```
 
+# Constructor
+```js
+new SOAPHTTP (version) // either '1.1' or '1.2'
+```
+
 # Members
 |Name|Type|Description|
 |-|-|-|
-|soap|Object|{Header, Body}|
+|soap|Object|`{Header, Body}`, both consisting of `{attributes: '', content: ''}`. These strings are to be set to construct the message|
