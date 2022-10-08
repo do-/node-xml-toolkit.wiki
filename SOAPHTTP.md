@@ -21,7 +21,8 @@ const {method, headers, body} = rq.build ().gzip ().http
 //   <soap:Body Id="${someRandomUUID}"><MyRequest><id>1</id></MyRequest></soap:Body>
 // </soap:Envelope>`
 
-http.request (endpointURL, {method, headers, body})
+const rq = http.request (endpointURL, {method, headers})
+rq.write (body)
 ```
 
 # Constructor
