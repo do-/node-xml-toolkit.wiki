@@ -42,5 +42,12 @@ Inter alia, sets the `http.headers ['Content-type']` according to the version in
 ```js
 const {http: {method, headers, body}} = rq.build ()
 ```
+Assembles the `http.body` and appends the `charset` to `http.headers ['Content-Type']`. 
 
-Assembles the `http.body` and appends the `charset` to `http.headers ['Content-type']`.
+The `charset` may be altered, but `http.body` is still a native `String` and it's the user responsibility to convert it properly.
+
+## `gzip`
+```js
+const {http: {method, headers, body}} = rq.gzip (options)
+```
+Compresses the `http.body` replacing it with the resulting `Buffer` and sets `http.headers ['Content-Encoding']` and `http.headers ['Content-Length']`.
