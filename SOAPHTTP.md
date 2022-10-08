@@ -1,4 +1,4 @@
-`SOAPHTTP` is a tool for composing SOAP envelopes and converting them to HTTP messages given ready SOAP headers and body.
+`SOAPHTTP` is a tool for composing SOAP envelopes and converting them into HTTP messages given ready SOAP headers and body.
 
 ```js
 const http = require ('http')
