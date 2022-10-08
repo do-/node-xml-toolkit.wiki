@@ -14,5 +14,6 @@ const soap = await SOAP11.fromFile ('their.wsdl')
 
 const {method, headers, body} = soap.http ({RequestElementNameOfTheirs: {amount: '0.01'}})
 
-http.request (endpointURL, {method, headers, body})
+const rq = http.request (endpointURL, {method, headers})
+rq.write (body)
 ```
