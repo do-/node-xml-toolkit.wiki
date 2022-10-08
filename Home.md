@@ -92,6 +92,8 @@ const xml = xs.stringify (data)
   * [XMLSchema](XMLSchema) (for a single target namespace)
   * [XMLSchemata](XMLSchemata) (several XMLSchema instances, indexed)
   * [XMLMarshaller](XMLMarshaller)
+* SOAP related
+  * [SOAPHTTP](SOAPHTTP) (request builder)
 * Helper objects
   * [EntityResolver](EntityResolver)
   * [NamespacePrefixesMap](NamespacePrefixesMap)
