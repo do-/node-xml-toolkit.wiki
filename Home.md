@@ -76,6 +76,19 @@ const xml = xs.stringify (data)
     <!-- ... and so on ... -->
 */
 ```
+* Invoking a [SOAP 1.1](SOAP11) Web Service
+
+```js
+const http = require ('http')
+const {SOAP11} = require ('xml-toolkit')
+
+const soap = await SOAP11.fromFile ('their.wsdl')
+
+const {method, headers, body} = soap.http ({RequestElementNameOfTheirs: {amount: '0.01'}})
+
+const rq = http.request (endpointURL, {method, headers})
+rq.write (body)
+```
 
 # Components
 * Stream readers:
