@@ -38,3 +38,9 @@ Then, a [[SOAPHTTP]] is constructed to enclose it in a SOAP 1.1 envelope.
 Additionally, the WSDL tree is scanned based on the `requestDataObject`'s only root property name to be found as some message part element local name. If the binding contains an operation using this message, the corresponding `SOAPAction` is set as an HTTP header.
 
 Finally, the `{method, headers, body}` object is returned.
+
+# Limitations
+
+All WSDL/XSD objects are looked up by local names; namespaces are ignored.
+
+In most real world cases, this causes no problem as local names of elements, messages and operations are usually unique.
