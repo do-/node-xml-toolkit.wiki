@@ -4,7 +4,7 @@ AttributesMap is a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 # Constructor
 ```js
- const a = new AttributesMap (xmlReader, nsMap = null)
+ const a = new AttributesMap (entityResolver = null, nsMap = null)
 ```
 # Methods
 
