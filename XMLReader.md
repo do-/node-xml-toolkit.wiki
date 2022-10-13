@@ -35,7 +35,6 @@ const theNode = await reader.findFirst () // `null` unless found
 # Computed properties
 |Name|Type|Description|
 |-|-|-|
-|fixText | string => string | if `useEntities` is set on, [EntityResolver](EntityResolver)'s main method exposed; identity transformation otherwise |
 |isSAX | Boolean | `true` iif there is at least one subscriber for some [SAXEvent](SAXEvent) type. In that case, SAX events are emitted instead of Readable's `data` events.|
 
 # Methods
