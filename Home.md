@@ -92,10 +92,10 @@ rq.write (body)
 
 # Components
 * XML parsers:
-  ** Asynchronous (stream readers):
+  * Asynchronous (stream readers):
     * [XMLLexer](XMLLexer)
     * [XMLReader](XMLReader)
-  ** Synchronous:
+  * Synchronous:
     * [XMLIterator](XMLIterator)
 * Standalone transformers:
   * [XMLNode.toObject](XMLNode.toObject) (aka MoxyLikeJsonEncoder)
