@@ -23,9 +23,9 @@ For self enclosed tags, a pair of objects (StartElement / EndElement) is emitted
 
 `XMLLexer` and `XMLIterator` and are both low level XML parsers splitting pointy bracket delimited text to syntactically atomic tokens. But:
 
-|Name|Proto|Source|Pro|Contra|
+|Name|Proto|XML Source|Pro|Contra|
 |-|-|-|-|-|
-|`XMLLexer`|`Transform`|`Readable`| limited memory footprint with any XML size | asynchronous by nature |
+|`XMLLexer`|[`Transform`](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamtransform)|[`Readable`](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams)| limited memory footprint with any XML size | asynchronous by nature |
 |`XMLIterator`|`Iterable`|`String`|can be used in synchronous environment: e. g. in object constructors| limited size XML only |
 
 So, `XMLLexer` vs. `XMLIterator` is basically like [fs.createReadStream](https://nodejs.org/dist/latest/docs/api/fs.html#fscreatereadstreampath-options) vs. [fs.readFileSync](https://nodejs.org/dist/latest/docs/api/fs.html#fsreadfilesyncpath-options).
