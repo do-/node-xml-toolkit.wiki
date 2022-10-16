@@ -1,4 +1,4 @@
-XMLNode is the [SAXEvent](SAXEvent) descendant connected to [XMLReader](XMLReader) internals.
+XMLNode is the [SAXEvent](SAXEvent) descendant connected to some parser internals.
 
 This is **not** an attempt to implement the [W3C specification](https://www.w3.org/TR/WD-DOM/level-one-core.html#ID-1950641247) directly. XMLNode instances may or may not be parts of more complex structures similar to DOM Document.
 
