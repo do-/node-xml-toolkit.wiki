@@ -1,0 +1,1 @@
+`XMLIterator` is a low level synchronous XML parser.
