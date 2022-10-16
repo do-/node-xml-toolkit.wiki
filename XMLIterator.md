@@ -14,3 +14,7 @@ For self enclosed tags, a pair of objects (StartElement / EndElement) is emitted
     if (node.isStartElement && node.localName === 'user') 
       return node.attributes.get ('id')  
 ```
+# Options
+|Name|Default|Description|
+|-|-|-|
+|entityResolver | [EntityResolver](EntityResolver) | to be used with generated [XMLNode](XMLNode)s|
