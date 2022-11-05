@@ -18,14 +18,13 @@ const rq = http.request (endpointURL, {method, headers})
 rq.write (body)
 ```
 
-# Static Methods
-## `fromFile`
+# Constructor
+
 ```js
-const soap = await SOAP11.fromFile (wsdlFilePath)
+const soap = new SOAP11 (wsdlFilePath)
 ```
-This asynchronous function parses the same WSDL twice:
-* to construct the [[XMLSchemata]] instance
-* to build the object tree to look up for `SOAPAction` values.
+This parses the given WSDL file (and its `import`s recursively), builds the corresponding [[XMLSchemata]] and scans document trees for `definitions`.
+
 # Instance Methods
 ## `http`
 ```js
