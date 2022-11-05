@@ -2,7 +2,9 @@
 
 `XMLIterator` is a low level synchronous XML parser implemented as an ECMAScript [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols).
 
-It takes a [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) containing a whole XML document and parses it giving out a sequence of [XMLNode](XMLNode) instances.
+It takes a [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) containing a whole XML document and parses it giving out a sequence of [XMLNode](XMLNode). 
+
+Nodes come isolated: `parent` and `children` fields are all `null`. It's up to API user to build hierarchy as he needs (or just use [XMLParser](XMLParser) to get the complete document tree).
 
 For self enclosed tags, a pair of objects (StartElement / EndElement) is emitted.
 
@@ -36,7 +38,7 @@ So, `XMLLexer` vs. `XMLIterator` is basically like [fs.createReadStream](https:/
 
 |Name|Proto|Pro|Contra|
 |-|-|-|-|
-|`XMLIterator`|[`Iterable`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol)|...| ... |
+|`XMLIterator`|[`Iterable`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol)| scans XML tag by tag, allows early completion| doesn't build hierarchy |
 |`XMLParser`| none | ... | ... |
 
 In fact, `XMLParser` is built on top of `XMLIterator`.
