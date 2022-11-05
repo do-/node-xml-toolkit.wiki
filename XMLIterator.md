@@ -39,6 +39,6 @@ So, `XMLLexer` vs. `XMLIterator` is basically like [fs.createReadStream](https:/
 |Name|Proto|Pro|Contra|
 |-|-|-|-|
 |`XMLIterator`|[`Iterable`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol)| scans XML tag by tag, allows early completion| doesn't build hierarchy |
-|`XMLParser`| none | ... | ... |
+|`XMLParser`| none | simple | always allocates the complete document tree in memory |
 
 In fact, `XMLParser` is built on top of `XMLIterator`.
