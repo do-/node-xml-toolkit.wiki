@@ -1,4 +1,4 @@
-XMLParser is ...
+`XMLParser` is a... synchronous XML parser.
 
 # Usage 
 
