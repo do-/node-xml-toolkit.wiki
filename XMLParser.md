@@ -50,3 +50,14 @@ Sequences of text/CDATA fragments are concatenated together to atomic `Character
 If `useEntities` option is set on (by default), `Characters` fragments are transformed by [EntityResolver](EntityResolver) (CDATA never are).
 
 To drop insignificant whitespace, use the `stripSpace` option. When it's set to `true`, every aggregated text fragment is [`trim`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim)med down, emptied lines are ignored completely. So, for example, `<foo/>\n\n<bar/>` yields no `Characters` at all, but for `a <![CDATA[cdata]]> section` spaces are left in place.
+
+# Comparison to `XMLIterator`
+
+`XMLParser` and `XMLIterator` and are both synchronous XML parsers reading a complete `String`. But:
+
+|Name|Proto|Pro|Contra|
+|-|-|-|-|
+|`XMLIterator`|[`Iterable`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol)| scans XML tag by tag, allows early completion| doesn't build hierarchy |
+|`XMLParser`| none | simple | always allocates the complete document tree in memory |
+
+In fact, `XMLParser` is built on top of `XMLIterator`.
