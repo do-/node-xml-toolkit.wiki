@@ -96,7 +96,8 @@ rq.write (body)
     * [XMLLexer](XMLLexer)
     * [XMLReader](XMLReader)
   * Synchronous:
-    * [XMLIterator](XMLIterator)
+    * [XMLIterator](XMLIterator) (sequence of isolated [XMLNode](XMLNode)s)
+    * [XMLParser](XMLParser) (root [XMLNode](XMLNode) with all children)
 * Standalone transformers:
   * [XMLNode.toObject](XMLNode.toObject) (aka MoxyLikeJsonEncoder)
 * XML Data objects
