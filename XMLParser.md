@@ -1,6 +1,8 @@
 `XMLParser` is a... synchronous XML parser.
 
-It takes the source XML text in the form of a String (that must be loaded etirely) and gives out an [XMLNode](XMLNode) instance representing  its root (aka document) node with all hierarchy filled in.
+It takes the source XML text in the form of a String (that must be loaded entirely) and gives out an [XMLNode](XMLNode) instance representing  its root (aka document) node with all hierarchy filled in.
+
+Elements and text/CDATA nodes are present in the output, all other (comments, prolog/processing instructions and exotic stuff like DTD) are ignored.
 
 # Usage 
 
