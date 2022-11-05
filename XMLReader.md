@@ -96,7 +96,7 @@ Each XMLNode conforming to the `collect` criterion will have the default `childr
 
 Complete `children` content is available at `EndElemnt` event.
 
-# Comparison to `XMLReader`
+# Comparison to `XMLParser`
 
 `XMLParser` and `XMLReader` and are both high level XML parsers producing [XMLNode](XMLNode)s. But:
 
