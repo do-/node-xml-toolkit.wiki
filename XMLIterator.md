@@ -4,7 +4,7 @@
 
 It takes a [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) containing a whole XML document and parses it giving out a sequence of [XMLNode](XMLNode). 
 
-Nodes come isolated: `parent` and `children` fields are all `null`. It's up to API users to build hierarchies (or just to use [XMLParser](XMLParser) to get the complete document tree).
+Nodes come isolated: `parent` and `children` fields are all `null`. It's up to API users to build hierarchies when necessary (or just to use [XMLParser](XMLParser) to get the complete document tree).
 
 For self enclosed tags, a pair of objects (StartElement / EndElement) is emitted.
 
