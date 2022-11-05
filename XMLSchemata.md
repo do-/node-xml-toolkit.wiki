@@ -22,7 +22,7 @@ This loads XML schemata starting with the provided file and then hierarchically 
 ## `createMarshaller`
 
 ```js
-const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
+const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
 
 const m = xs.createMarshaller (localName, namespaceURI)
 
@@ -39,7 +39,7 @@ The input object must consist of exactly one entry with the key corresponding to
 
 ```js
 
-const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
+const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
 
 const xml = xs.stringify ({
   MySoapRequest: {
