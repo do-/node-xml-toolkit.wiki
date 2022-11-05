@@ -13,9 +13,11 @@ const {XMLParser} = require ('xml-toolkit')
 const xml    = fs.readFileSync ('doc.xml')
 const parser = new XMLParser  ({...options})
 
-const doc = parser.process (xml)
+const document = parser.process (xml)
 
-console.log (doc.attributes)
+for (const element of document.detach ().children) {
+  console.log (element.attributes)
+}
 
 ```
 
