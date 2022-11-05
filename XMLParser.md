@@ -22,7 +22,6 @@ const document = parser.process (xml)
 for (const element of document.detach ().children) {
   console.log (element.attributes)
 }
-
 ```
 
 # Options
