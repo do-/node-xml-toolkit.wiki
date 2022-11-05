@@ -36,7 +36,7 @@ So, `XMLLexer` vs. `XMLIterator` is basically like [fs.createReadStream](https:/
 
 |Name|Proto|Pro|Contra|
 |-|-|-|-|
-|`XMLParser`| none | ... | ... |
 |`XMLIterator`|[`Iterable`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol)|...| ... |
+|`XMLParser`| none | ... | ... |
 
-So, `XMLLexer` vs. `XMLIterator` is basically like [fs.createReadStream](https://nodejs.org/dist/latest/docs/api/fs.html#fscreatereadstreampath-options) vs. [fs.readFileSync](https://nodejs.org/dist/latest/docs/api/fs.html#fsreadfilesyncpath-options).
+In fact, `XMLParser` is built on top of `XMLIterator`.
