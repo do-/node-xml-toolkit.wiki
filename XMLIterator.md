@@ -35,7 +35,7 @@ So, `XMLLexer` vs. `XMLIterator` is basically like [fs.createReadStream](https:/
 `XMLParser` and `XMLIterator` and are both synchronous XML parsers reading a complete `String`. But:
 
 |Name|Proto|Pro|Contra|
-|-|-|-|-|-|
+|-|-|-|-|
 |`XMLParser`| none | ... | ... |
 |`XMLIterator`|[`Iterable`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol)|...| ... |
 
