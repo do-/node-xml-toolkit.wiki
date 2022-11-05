@@ -68,7 +68,7 @@ In fact, `XMLParser` is built on top of `XMLIterator`.
 
 |Name|Proto|XML Source|Pro|Contra|
 |-|-|-|-|-|
-|`XMLReader`|[`Transform`](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamtransform)|[`Readable`](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams)| limited memory footprint with any XML size (unless the complete document tree is built)| asynchronous by nature |
+|`XMLReader`|[`Transform`](https://nodejs.org/dist/latest/docs/api/stream.html#class-streamtransform)|[`Readable`](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams)| allows to scan huge XML with limited memory footprint| asynchronous by nature |
 |`XMLParser`|none|`String`|can be used in synchronous contexts, e. g. in object constructors|limited size XML only|
 
 So, `XMLReader` vs. `XMLParser` is basically like [fs.createReadStream](https://nodejs.org/dist/latest/docs/api/fs.html#fscreatereadstreampath-options) vs. [fs.readFileSync](https://nodejs.org/dist/latest/docs/api/fs.html#fsreadfilesyncpath-options).
