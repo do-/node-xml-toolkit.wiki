@@ -4,14 +4,13 @@ It'a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Glo
 
 Currently, its main purpose is to provide the `createMarshaller` and `stringify` methods.
 
-# Static Methods
-## `fromFile`
+# Constructor
 
 ```js
-const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
+const xs = new XMLSchemata ('wsdl_related_stuff.xsd') // or some.wsdl
 ```
 
-This asynchronous method loads XML schemata starting with the provided file and then hierarchically by `import` elements.
+This loads XML schemata starting with the provided file and then hierarchically by `import` elements.
 
 ### Limitations
 
