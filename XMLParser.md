@@ -5,7 +5,7 @@ It takes the source XML text in the form of a String (that must be loaded entire
 Elements and text/CDATA nodes are present in the output, all other (comments, prolog/processing instructions and exotic stuff like DTD) are ignored.
 
 In application code, it may be convenient not to use raw [XMLNode](XMLNode), but somehow normalize it with:
-* the `detach` instance method (as shown in the example below)
+* the `detach` instance method (as shown in the example below) or
 * the [XMLNode.toObject](XMLNode.toObject) standalone transformer.
 
 # Usage 
