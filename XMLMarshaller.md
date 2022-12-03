@@ -11,7 +11,7 @@ const xml = m.stringify (data /*, alternativeLocalName*/)
 
 `XMLMarshaller` can be considered a JSON to XML converter: it does the almost exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
 
-A special object with `null` key is provided for dealing with `any` and `anyAttribute` types. 
+A special object with `null` key is provided for dealing with `any` and `anyAttribute` types used in schemas like [SOAP 1.1](https://schemas.xmlsoap.org/soap/envelope/) that allow XML fragments of totally unknown structure.
 
 ```js
 xs.stringify ({
