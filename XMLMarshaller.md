@@ -18,8 +18,8 @@ xs.stringify ({
   Envelope: {
     Body: {
       null: {
-        '<someRequest>CODE</someRequest>': // raw XML content
-        {Id: 1 /*, ...*/}                  // attributes
+        '<someRequest>CODE</someRequest>': // raw XML content to be injected
+        {Id: 1 /*, ...*/}                  // attributes key/value pairs
       }},
     }
   }
