@@ -27,7 +27,7 @@ xs.stringify ({
 ```
 ```xml
 <ns0:Envelope xmlns:ns0="http://schemas.xmlsoap.org/soap/envelope/">
-  <ns0:Body Id="1"><foo>bar</foo></ns0:Body>
+  <ns0:Body Id="1"><someRequest>CODE</someRequest></ns0:Body>
 </ns0:Envelope>
 ```
 
