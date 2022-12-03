@@ -9,7 +9,27 @@ const xml = m.stringify (data /*, alternativeLocalName*/)
 ```
 # Description
 
-`XMLMarshaller` can be considered a JSON to XML converter: it does the exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
+`XMLMarshaller` can be considered a JSON to XML converter: it does the almost exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
+
+A special object with `null` key is provided for dealing with `any` and `anyAttribute` types. 
+
+```js
+xs.stringify ({
+  Envelope: {
+    Body: {
+      null: {
+        '<someRequest>CODE</someRequest>': // raw XML content
+        {Id: 1 /*, ...*/}                  // attributes
+      }},
+    }
+  }
+)
+```
+```xml
+<ns0:Envelope xmlns:ns0="http://schemas.xmlsoap.org/soap/envelope/">
+  <ns0:Body Id="1"><foo>bar</foo></ns0:Body>
+</ns0:Envelope>
+```
 
 Additionally, it takes some care about type conversions for scalar values (see the next section).
 
