@@ -16,10 +16,10 @@ A special object with `null` key is provided for dealing with `any` and `anyAttr
 ```js
 xs.stringify ({
   Envelope: {
-    Body: {
-      null: {
-        '<someRequest>CODE</someRequest>': // raw XML content to be injected
-        {Id: 1 /*, ...*/}                  // attributes key/value pairs
+    Body: {                                // contains xs:any, xs:anyAttribute
+      null: { // cannot be localName, so no possible confilct here
+        '<someRequest>CODE</someRequest>': // raw XML content to be injected as xs:any
+        {Id: 1 /*, ...*/}                  // "any" attributes key/value pairs
       }},
     }
   }
