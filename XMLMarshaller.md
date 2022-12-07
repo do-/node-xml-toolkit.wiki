@@ -41,6 +41,7 @@ Additionally, it takes some care about type conversions for scalar values (see t
 * for `integer` and all its descendants, a BigInt or (for `int` and shorter types) a Number is created, checked and then serialized;
 * for `float` and `double`, a Number is created with `parseFloat`, then serialized;
 * for `decimal` too, `parseFloat` is used, but then, if `fractionDigits` restriction is set, the string is formed with `toFixed`;
+* `QName`s are expected to be supplied as `{localName, namespaceURI}` objects, for which qualified names are generated according to the current namespace map;
 * all other values are converted `toString`, special characters are escaped.
 
 # Limitations
