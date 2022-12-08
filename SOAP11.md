@@ -32,7 +32,7 @@ const {method, headers, body} = soap.http (requestDataObject)
 ```
 The given `requestDataObject` is first serialized [[XMLSchemata]].
 
-Then, a [[SOAPHTTP]] is constructed to enclose it in a SOAP 1.1 envelope.
+Then, it is wrapped in a SOAP 1.1 envelope.
 
 Additionally, the WSDL tree is scanned based on the `requestDataObject`'s only root property name to be found as some message part element local name. If the binding contains an operation using this message, the corresponding `SOAPAction` is set as an HTTP header.
 
