@@ -62,8 +62,10 @@ Actually, the serialization is done by [XMLMarshaller](XMLMarshaller) -- see the
 
 const xml = '<someRequest>CODE</someRequest>'
 const attr = {Id: 1}
+
 const Envelope = {Body: XMLSchemata.any (body)}
-// = null: {"<someRequest>CODE</someRequest>": {Id: 1}}}
+
+  // = null: {"<someRequest>CODE</someRequest>": {Id: 1}}}
 ```
 
 # Some Details
