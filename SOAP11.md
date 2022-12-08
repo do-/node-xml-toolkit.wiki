@@ -73,11 +73,12 @@ const msg = SOAP11.message (body, header, /*{
 ### Parameters
 #### `body`
 Raw SOAP Body contents in one of forms recognized by [XMLSchemata.any ()](XMLSchemata#any), including a plain string.
+
+A [SOAPFault](SOAPFault) instance can be used instead of a String.
 #### `header`
 Raw SOAP Header contents in one of forms recognized by [XMLSchemata.any ()](XMLSchemata#any): including a plain string.
 
 May be `null` or missing: in that case, the `Header` element is missing from the `Envelope`.
-
 #### `stringifyOptions`
 
 Options passed to [XMLMarshaller.stringify](XMLMarshaller#stringify) as is. Currently, only the `declaration` option have sense.
