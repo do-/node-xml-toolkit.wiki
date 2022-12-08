@@ -1,6 +1,6 @@
 A lightweight object to represent SOAP faults in a version agnostic manner.
 
-```
+```js
 const {SOAP11, SOAPFault} = require ('xml-toolkit')
 
 try {
