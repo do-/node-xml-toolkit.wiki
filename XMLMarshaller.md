@@ -1,11 +1,18 @@
 `XMLMarshaller` is a companion class to [XMLSchemata](XMLSchemata) implementing serialization of data objects to XML string according to a given XML schema element (normally, a complex type).
 
+# Instance methods
+
+## stringify
+
 ```js
 const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
 
 const m = xs.createMarshaller (localName, namespaceURI)
 
-const xml = m.stringify (data /*, alternativeLocalName*/)
+const xml = m.stringify (data /*, {
+// localName   : 'otherThanDataRootKey', 
+// declaration : {encoding: 'UTF-5'},
+}*/)
 ```
 # Description
 
@@ -34,7 +41,7 @@ yields
 
 Additionally, it takes some care about type conversions for scalar values (see the next section).
 
-## Type conversions
+### Type conversions
 * `boolean` values are always written as `false` or `true`; a mapping is predefined for strings `'0'/'1'`, `'false'/'true'`, `'N'/'Y'`, other values are subject to standard `toBoolean`;
 * if a Number or a BigInt is supplied for a `date` or `dateTime` field, it's used as an argument for the `Date` constructor (number of milliseconds since 1970-01-01);
 * for a `date` field, any string of length 10 is passed through unchecked (it's expected to de in `YYYY-MM-DD` format, be careful), otherwise the `Date` object is constructed and (re)serialized;
@@ -44,7 +51,7 @@ Additionally, it takes some care about type conversions for scalar values (see t
 * `QName`s are expected to be supplied as `{localName, namespaceURI}` objects, for which qualified names are generated according to the current namespace map;
 * all other values are converted `toString`, special characters are escaped.
 
-# Limitations
+### Limitations
 
 * Probably forever:
   * Virtually no validation of any kind
