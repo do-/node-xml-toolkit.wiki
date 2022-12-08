@@ -54,3 +54,15 @@ In most real world cases, this causes no problem as local names of elements, mes
 There is however no guarantee of any kind here. With WSDL really making use of the XML namespaces feature, the `SOAP11` is inapplicable. In that situations, one should use more low level `xml-toolkit` items (like [[XMLSchemata]]) or other software.
 
 The goal here is to provide developers with a minimalistic API helping to do routine work, but not to cover all possible cases allowed by specifications.
+
+# Static Methods
+## `message`
+```js
+const msg = SOAP11.message (body, header, /*{
+  declaration: {encoding}
+}*/)
+```
+### Parameters
+#### `body`
+#### `header`
+#### `stringifyOptions`
