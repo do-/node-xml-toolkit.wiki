@@ -14,7 +14,6 @@ const xml = m.stringify (data /*, {
 // declaration : {encoding: 'UTF-5'},
 }*/)
 ```
-# Description
 
 `XMLMarshaller` can be considered a JSON to XML converter: it does the almost exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
 
