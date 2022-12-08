@@ -63,7 +63,6 @@ In application code, such values may be produced with the [`XMLSchemata.any`](XM
     * and, maybe, later, for exotic scalar types like [gDay](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#gDay))
   * No `xsi:type` polymorphism
 * Minor performance issues not to be fixed shortly:
-  * Namespace prefixes are always prepended, `...FormDefault="unqualified"` are ignored.  
   * Elements with zero length content have explicit closing tags, self enclosing is not used.
   * `"` are escaped as `&quot;` not only in attribute values, but in text nodes too.
 * Pesky things
