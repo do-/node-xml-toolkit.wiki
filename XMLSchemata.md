@@ -57,15 +57,18 @@ Actually, the serialization is done by [XMLMarshaller](XMLMarshaller) -- see the
 # Static Methods
 
 ## `any`
+Wraps a pair of arguments in a special object to fill in `xs:any` [wildcards](https://www.w3.org/TR/xmlschema11-1/#Wildcards).
 
 ```js
 
 const xml = '<someRequest>CODE</someRequest>'
 const attr = {Id: 1}
 
-const Envelope = {Body: XMLSchemata.any (body, attr)}
-
+const Envelope = {Body: XMLSchemata.any (xml, attr)}
   // = null: {"<someRequest>CODE</someRequest>": {Id: 1}}}
+
+const Envelope = {Body: XMLSchemata.any ([xml, attr])}
+  // same result
 ```
 
 # Some Details
