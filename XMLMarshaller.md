@@ -58,3 +58,17 @@ Additionally, it takes some care about type conversions for scalar values (see t
 * Pesky things
   * `choice` is implemented as an alias to `sequence`: if data are supplied for two or more branches of one `choice`, the result will be invalid.
   * `hexBinary` and `base64Binary` encoding should be supported for `Buffer` values.
+
+# Static methods
+
+## declaration
+
+Generates the [XML declaration](https://www.w3.org/TR/xml/#sec-prolog-dtd) pseudo-tag.
+
+```js
+const decl = XMLMarshaller.declaration ({
+  version: 3.14159,  // '1.0' by default
+  encoding: 'UTF-6', // no default; may be missing
+  standalone: 'no',  // no default; may be missing
+})
+```
