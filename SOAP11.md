@@ -72,9 +72,9 @@ const msg = SOAP11.message (body, header, /*{
 ```
 ### Parameters
 #### `body`
-Raw SOAP Body contents in one of forms recognized by [XMLSchemata.any ()](XMLSchemata#any): for example, plain string.
+Raw SOAP Body contents in one of forms recognized by [XMLSchemata.any ()](XMLSchemata#any), including a plain string.
 #### `header`
-Raw SOAP Header contents in one of forms recognized by [XMLSchemata.any ()](XMLSchemata#any): for example, plain string.
+Raw SOAP Header contents in one of forms recognized by [XMLSchemata.any ()](XMLSchemata#any): including a plain string.
 
 May be `null` or missing: in that case, the `Header` element is missing from the `Envelope`.
 
