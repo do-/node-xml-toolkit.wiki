@@ -17,7 +17,22 @@ const xml = m.stringify (data /*, {
 
 `XMLMarshaller` can be considered a JSON to XML converter: it does the almost exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
 
-A special object with `null` key is provided for dealing with `any` and `anyAttribute` types used in schemas like [SOAP 1.1](https://schemas.xmlsoap.org/soap/envelope/) that allow XML fragments of totally unknown structure.
+
+### Scalar type conversions
+* `boolean` values are always written as `false` or `true`; a mapping is predefined for strings `'0'/'1'`, `'false'/'true'`, `'N'/'Y'`, other values are subject to standard `toBoolean`;
+* if a Number or a BigInt is supplied for a `date` or `dateTime` field, it's used as an argument for the `Date` constructor (number of milliseconds since 1970-01-01);
+* for a `date` field, any string of length 10 is passed through unchecked (it's expected to de in `YYYY-MM-DD` format, be careful), otherwise the `Date` object is constructed and (re)serialized;
+* for `integer` and all its descendants, a BigInt or (for `int` and shorter types) a Number is created, checked and then serialized;
+* for `float` and `double`, a Number is created with `parseFloat`, then serialized;
+* for `decimal` too, `parseFloat` is used, but then, if `fractionDigits` restriction is set, the string is formed with `toFixed`;
+* `QName`s are expected to be supplied as `{localName, namespaceURI}` objects, for which qualified names are generated according to the current namespace map;
+* all other values are converted `toString`, special characters are escaped.
+
+### Dealing with wildcards
+
+Some schemata (like [SOAP 1.1](https://schemas.xmlsoap.org/soap/envelope/)) contain `any` and `anyAttribute` [wildcards](https://www.w3.org/TR/xmlschema11-1/#Wildcards) corresponding to XML fragments of unknown structure.
+
+For `stringify` to fill in such a wildcard, the content must be presented as a special object with `null` key is provided:
 
 ```js
 xs.stringify ({
@@ -38,17 +53,7 @@ yields
 </ns0:Envelope>
 ```
 
-Additionally, it takes some care about type conversions for scalar values (see the next section).
-
-### Type conversions
-* `boolean` values are always written as `false` or `true`; a mapping is predefined for strings `'0'/'1'`, `'false'/'true'`, `'N'/'Y'`, other values are subject to standard `toBoolean`;
-* if a Number or a BigInt is supplied for a `date` or `dateTime` field, it's used as an argument for the `Date` constructor (number of milliseconds since 1970-01-01);
-* for a `date` field, any string of length 10 is passed through unchecked (it's expected to de in `YYYY-MM-DD` format, be careful), otherwise the `Date` object is constructed and (re)serialized;
-* for `integer` and all its descendants, a BigInt or (for `int` and shorter types) a Number is created, checked and then serialized;
-* for `float` and `double`, a Number is created with `parseFloat`, then serialized;
-* for `decimal` too, `parseFloat` is used, but then, if `fractionDigits` restriction is set, the string is formed with `toFixed`;
-* `QName`s are expected to be supplied as `{localName, namespaceURI}` objects, for which qualified names are generated according to the current namespace map;
-* all other values are converted `toString`, special characters are escaped.
+In application code, such values may be produced with the [`XMLSchemata.any`](XMLSchemata#any) convenience method.
 
 ### Limitations
 
