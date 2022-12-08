@@ -81,7 +81,7 @@ A raw String to be injected by `stringify` as `any`'s content without any additi
 
 #### `attr`
 
-An object to be injected as `any`'s attribute-like key/value pairs: real attributes, or maybe namespace definitions. Values are not processed, neither are keys, so the latter may contain raw namespace prefixes.
+An object to be injected as `anyAttribute`'s attribute-like key/value pairs: real attributes, or maybe namespace definitions. Values are not processed, neither are keys, so the latter may contain raw namespace prefixes.
 
 This parameter is optional.
 
