@@ -57,7 +57,9 @@ Actually, the serialization is done by [XMLMarshaller](XMLMarshaller) -- see the
 # Static Methods
 
 ## `any`
-Wraps a pair of arguments in a special object to fill in `xs:any` [wildcards](https://www.w3.org/TR/xmlschema11-1/#Wildcards).
+Wraps a pair of arguments in a special object to fill in `xs:any` [wildcards](https://www.w3.org/TR/xmlschema11-1/#Wildcards) during `stringify`.
+
+`xml` and `attr` may be passed as two separate arguments or as a 2-element Array.
 
 ```js
 
@@ -65,11 +67,23 @@ const xml = '<someRequest>CODE</someRequest>'
 const attr = {Id: 1}
 
 const Envelope = {Body: XMLSchemata.any (xml, attr)}
-  // = null: {"<someRequest>CODE</someRequest>": {Id: 1}}}
+  // = {null: {"<someRequest>CODE</someRequest>": {Id: 1}}}
 
 const Envelope = {Body: XMLSchemata.any ([xml, attr])}
   // same result
 ```
+
+### Parameters
+
+#### `xml`
+
+A raw String to be injected by `stringify` as `any`'s content without any additional processing (e. g. escaping unsafe characters).
+
+#### `attr`
+
+An object to be injected as `any`'s attribute-like key/value pairs: real attributes, or maybe namespace definitions. Values are not processed, neither are keys, so the latter may contain raw namespace prefixes.
+
+This parameter is optional.
 
 # Some Details
 
