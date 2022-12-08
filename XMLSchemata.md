@@ -54,6 +54,18 @@ Actually, the serialization is done by [XMLMarshaller](XMLMarshaller) -- see the
 
 `XMLSchemata`'s `stringify` method is only a convenience wrapper method creating a temporary `XMLMarshaller` guessing (if possible) the schema by the root element name and using it.
 
+# Static Methods
+
+## `any`
+
+```js
+
+const xml = '<someRequest>CODE</someRequest>'
+const attr = {Id: 1}
+const Envelope = {Body: XMLSchemata.any (body)}
+// = null: {"<someRequest>CODE</someRequest>": {Id: 1}}}
+```
+
 # Some Details
 
 The `[Symbol ('_index')]` field contains the map of all named schema objects to Sets of corresponding target namespaces. Normally, each of such sets must contain only one element. In this case, it's possible to unambiguously detect the schema by only a local element name (like `MyVerySpecialRequestType`). 
