@@ -61,6 +61,13 @@ The goal here is to provide developers with a minimalistic API helping to do rou
 const msg = SOAP11.message (body, header, /*{
   declaration: {encoding}
 }*/)
+
+/*
+<?xml version="1.0" encoding="${encoding}"?>
+<ns0:Envelope xmlns:ns0="http://www.w3.org/2003/05/soap-envelope">
+  <ns0:Header>${header}</ns0:Header>
+  <ns0:Body>${body}</ns0:Body>
+</ns0:Envelope>*/
 ```
 ### Parameters
 #### `body`
