@@ -47,8 +47,29 @@ which may happen to be a standard Error instance:
 
 ```js
   catch (x) {
-    const fault = new SOAPFault (xxx)    
+    const fault = new SOAPFault (x)    
   }
 ```
 
-hat 
+That object can have some additional properties:
+
+```js
+  catch (x) {
+    x.actor = 'Client'
+    const fault1 = new SOAPFault (x)    
+  }
+
+  const fault2 = new SOAPFault ({
+    message: "It's totally your fault",
+    x.actor = 'Client'
+  })    
+```
+
+Finally, a two-argument form is available, where the message text is mentioned first, followed by a bag of other options:
+
+```js
+  const fault = new SOAPFault ("It's totally your fault", {
+    x.actor = 'Client'
+  })    
+```
+## Options
