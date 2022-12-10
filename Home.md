@@ -1,8 +1,15 @@
-As of moment of writing this line, `node-xml-toolkit` is merely a hobby module, yet it's used in a couple of real world projects.
+`node-xml-toolkit` is a node.js library for solving routine software integration tasks like:
+* invoking and implementing SOAP Web services;
+* quickly reading necessary fragments from multi-GB XML files.
 
-There already is a plethora of XML parsers for node.js, the author is well aware of this fact.
+Unfortunately, unlike Java (with [JAXB](https://www.oracle.com/technical-resources/articles/javase/jaxb.html) and [JAX-WS](https://www.oracle.com/technical-resources/articles/javase/jax-ws-2.html)) and some other software development platforms, till now, the core node.js library doesn't offer any standard tool for dealing with XML. It might be a binding of a well known external library ([libxml](https://gitlab.gnome.org/GNOME/libxml2) comes to mind first -- as it's [built in PostgreSQL](https://www.postgresql.org/docs/current/functions-xml.html) in many popular distros, for example), but, alas, nothing viable of this sort seem to be available.
 
-The motive behind `node-xml-toolkit`, other than to practice in node.js, is to build a set of isolated, configurable and easy combinable components to implement real XML processing scenarios with best performance possible using low level optimizations.
+Pure js 3rd party modules are abundant, but something that worth using instead of reimplementing is really hard to find. At very best, some of them solve isolated problems exposing non-standard APIs and adding some compound dependencies to your project.
+
+This is why the author decided to start up yet another node.js DIY XML toolkit project to get the job done with:
+* minimum computing resources,
+* minimum lines of application code and
+* minimum external dependencies.
 
 # Installation
 
