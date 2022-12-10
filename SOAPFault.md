@@ -73,3 +73,13 @@ Finally, a two-argument form is available, where the message text is mentioned f
   })    
 ```
 ## Options
+
+| name   | SOAP 1.1 | SOAP 1.2 | Notes |
+| ------ | -------- | -------- | ----- |
+| `message` | `faultstring` | `Reason / Text` | mandatory |
+| `code` | `faultcode` | `Code / Value` | |
+| `actor` | `faultactor` | `Role` | `Server` by default; attached to SOAP namespace|
+| `role` | `faultactor` | `Role` | alias for `actor`|
+| `detail` | `detail` | `Detail` | injected as is, so must be a well formed XML fragment|
+
+
