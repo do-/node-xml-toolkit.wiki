@@ -126,8 +126,8 @@ rq.write (body)
   * [XMLSchemata](XMLSchemata) (several XMLSchema instances, indexed)
   * [XMLMarshaller](XMLMarshaller)
 * SOAP related
-  * [SOAP11](SOAP11) (wsdl interpreter)
-  * [SOAPHTTP](SOAPHTTP) (request builder)
+  * [SOAP11](SOAP11), [SOAP12](SOAP12) (wsdl interpreters + message builders)
+  * [SOAPFault](SOAPFault) (helper data structure)
 * Helper objects
   * [EntityResolver](EntityResolver)
   * [NamespacePrefixesMap](NamespacePrefixesMap)
