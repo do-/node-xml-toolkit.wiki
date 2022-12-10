@@ -30,3 +30,25 @@ function SomeSOAPServiceImpl (rq) {
 ```
 
 # Constructor
+
+In simplest form, SOAPFault can be constructed with just a `faultString` value:
+
+```js
+  const fault = new SOAPFault ('Internal Server Error')
+```
+
+This is exactly the same as passing an object with a property named `message`:
+
+```js
+  const fault = new SOAPFault ({message: 'Internal Server Error'})
+```
+
+which may happen to be a standard Error instance:
+
+```js
+  catch (x) {
+    const fault = new SOAPFault (xxx)    
+  }
+```
+
+hat 
