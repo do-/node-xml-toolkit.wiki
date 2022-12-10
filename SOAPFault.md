@@ -1,8 +1,11 @@
-A lightweight object to represent SOAP faults in a version agnostic manner.
+A lightweight object to represent SOAP faults in a version agnostic manner, to be stringified with [SOAP11]([SOAP11]) or [SOAP12]([SOAP12]).
 
 ```js
-const {SOAP11, SOAPFault} = require ('xml-toolkit')
-const soap = new SOAP11 ('our.wsdl'), header = '<SecureToken/>'
+const {SOAP11, SOAP12, SOAPFault} = require ('xml-toolkit')
+
+const header = '<SecureToken/>'
+
+const soap = SOAP11 // or maybe SOAP12
 
 function SomeSOAPServiceImpl (rq) {
 
@@ -10,7 +13,7 @@ function SomeSOAPServiceImpl (rq) {
  
     const rp = handleRequest (rq)
 
-    return SOAP11.message (rp, header)
+    return soap.message (rp, header)
 
   }
   catch (xxx) {
@@ -22,7 +25,7 @@ function SomeSOAPServiceImpl (rq) {
       detail: '<id>1</id>',
     })
 
-    return SOAP11.message (fault, header)
+    return soap.message (fault, header)
 
   }
 
