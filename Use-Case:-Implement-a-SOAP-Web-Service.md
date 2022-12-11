@@ -10,10 +10,12 @@ You have:
 
 Send the [HTTP response](https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse) `rp` representing the obtained result as a SOAP message.
 
-# Solution outline
+# Basic Solution
 
 ```js
-const {XMLSchemata, SOAP11, SOAPFault} = require ('xml-toolkit')
+const {XMLSchemata, SOAP11, SOAP12, SOAPFault} = require ('xml-toolkit')
+
+const SOAP = SOAP11 // or SOAP12
 
 const xs = new XMLSchemata (`myService.wsdl`)
 
@@ -27,8 +29,21 @@ catch (x) {
 }
 
 rp.writeHead (statusCode, {
-  'Content-Type': SOAP11.contentType,
+  'Content-Type': SOAP.contentType,
 })
 
-rp.end (SOAP11.message (body))
+rp.end (SOAP.message (body))
 ```
+
+# Q&A
+## How to set the SOAP Header?
+
+Provide its literal XML as the 2nd argument to `SOAP.message`
+
+```js
+rp.end (SOAP.message (body, header))
+```
+
+To add an empty Header element, use the zero length string (`''`).
+
+For missing or `null` 2nd argument, SOAP Header is omitted.
