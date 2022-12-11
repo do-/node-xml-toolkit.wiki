@@ -2,8 +2,8 @@
 
 You have:
 * a WSDL file `myService.wsdl` stored in a local filesystem with all dependencies;
-* a function named `myMethod (rq)` that calculates a response for any given [HTTP request](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest):
-  * normally, the output is a single property object `{MyMethodResponse: {...}}`, where `MyMethodResponse` is a local name of the element representing the corresponding message type;
+* a function named `myMethod (/*...*/)` that calculates:
+  * normally, a single property object `{MyMethodResponse: {...}}`, where `MyMethodResponse` is a local name of the element representing the corresponding message type;
   * otherwise, an `Error` is thrown. 
 
 # Problem
@@ -20,7 +20,7 @@ const xs = new XMLSchemata (`myService.wsdl`)
 let body, statusCode
 
 try {  
-  body = xs.stringify (myMethod (rq))
+  body = xs.stringify (myMethod (/*...*/))
   statusCode = 200
 }
 catch (x) {
