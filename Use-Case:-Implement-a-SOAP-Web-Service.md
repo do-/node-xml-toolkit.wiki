@@ -49,7 +49,7 @@ To add an empty Header element, use the zero length string (`''`).
 
 For missing or `null` 2nd argument, SOAP Header is omitted.
 
-## How to set custom attributes for the SOAP Body and Header?
+## How to add custom attributes to the SOAP `Body` and `Header` elements?
 
 Use [`XMLSchemata.any`](XMLSchemata#any) argument instead of plain XML body and/or header.
 
