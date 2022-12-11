@@ -1,4 +1,4 @@
-This scenario is basically [serializing an object](Use Case: Serializing an Object According to an XML Schema), with some extra wrapping.
+This scenario is basically [serializing an object](https://github.com/do-/node-xml-toolkit/wiki/Use-Case:-Serializing-an-Object-According-to-an-XML-Schema), with some extra wrapping.
 
 # Input
 
