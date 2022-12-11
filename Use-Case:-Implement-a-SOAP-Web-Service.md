@@ -17,9 +17,7 @@ const {XMLSchemata, SOAP11, SOAPFault} = require ('xml-toolkit')
 
 const xs = new XMLSchemata (`myService.wsdl`)
 
-let body, statusCode
-
-try {  
+let body, statusCode; try {  
   body = xs.stringify (myMethod (/*...*/))
   statusCode = 200
 }
