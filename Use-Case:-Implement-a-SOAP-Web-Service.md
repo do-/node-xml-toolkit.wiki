@@ -61,4 +61,4 @@ const xml = rp.end (SOAP.message ([body, {Id: 1}], header))
 
 ## How to set `detail` and other extra fields for a SOAP Fault?
 
-Pass it to the [SOAPFault](SOAPFault) constructor.
+Pass it to the `SOAPFault` constructor: see the corresponding [article](SOAPFault) for more information.
