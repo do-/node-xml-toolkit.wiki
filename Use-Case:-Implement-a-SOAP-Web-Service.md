@@ -59,6 +59,6 @@ For example: to add `Id: "1"` to the Body element, write
 const xml = rp.end (SOAP.message ([body, {Id: 1}], header))
 ```
 
-## How to set `detail` and other extra fields for a SOAP Fault?
+## How to set `detail` and other extra fields for a SOAP `Fault`?
 
 Pass it to the `SOAPFault` constructor: see the corresponding [article](SOAPFault) for more information.
