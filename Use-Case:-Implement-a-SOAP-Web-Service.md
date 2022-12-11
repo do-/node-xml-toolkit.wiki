@@ -1,3 +1,5 @@
+This scenario is basically [serializing an object](Use Case: Serializing an Object According to an XML Schema), with some extra wrapping.
+
 # Input
 
 You have:
