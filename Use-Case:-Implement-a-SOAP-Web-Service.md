@@ -32,7 +32,8 @@ rp.writeHead (statusCode, {
   'Content-Type': SOAP.contentType,
 })
 
-rp.end (SOAP.message (body))
+const xml = SOAP.message (body)
+rp.end (xml)
 ```
 
 # Q&A
@@ -41,7 +42,7 @@ rp.end (SOAP.message (body))
 Provide its literal XML as the 2nd argument to `SOAP.message`
 
 ```js
-rp.end (SOAP.message (body, header))
+const xml = SOAP.message (body, header)
 ```
 
 To add an empty Header element, use the zero length string (`''`).
@@ -55,5 +56,5 @@ Use [`XMLSchemata.any`](XMLSchemata#any) argument instead of plain XML body and 
 For example: to add `Id: "1"` to the Body element, write
 
 ```js
-rp.end (SOAP.message ([body, {Id: 1}], header))
+const xml = rp.end (SOAP.message ([body, {Id: 1}], header))
 ```
