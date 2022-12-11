@@ -54,6 +54,12 @@ There is however no guarantee of any kind here. With WSDL really making use of t
 
 The goal here is to provide developers with a minimalistic API helping to do routine work, but not to cover all possible cases allowed by specifications.
 
+# Static Members
+
+| name   | value |
+| ------ | ----- |
+| `SOAP12.contentType` | `application/soap+xml` | 
+
 # Static Methods
 ## `message`
 ```js
