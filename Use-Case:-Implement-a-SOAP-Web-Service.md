@@ -21,13 +21,16 @@ let body, statusCode
 
 try {  
   body = xs.stringify (myMethod (rq))
-
-  statusCode
+  statusCode = 200
 }
 catch (x) {
   body = new SOAPFault (x)
+  statusCode = 500
 }
 
+rp.writeHead (statusCode, {
+  'Content-Type': SOAP11.contentType,
+})
 
-
+rp.end (SOAP11.message (body))
 ```
