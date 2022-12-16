@@ -17,7 +17,6 @@ const xml = m.stringify (data /*, {
 
 `XMLMarshaller` can be considered a JSON to XML converter: it does the almost exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
 
-
 ### Scalar type conversions
 * `boolean` values are always written as `false` or `true`; a mapping is predefined for strings `'0'/'1'`, `'false'/'true'`, `'N'/'Y'`, other values are subject to standard `toBoolean`;
 * if a Number or a BigInt is supplied for a `date` or `dateTime` field, it's used as an argument for the `Date` constructor (number of milliseconds since 1970-01-01);
@@ -27,6 +26,26 @@ const xml = m.stringify (data /*, {
 * for `decimal` too, `parseFloat` is used, but then, if `fractionDigits` restriction is set, the string is formed with `toFixed`;
 * `QName`s are expected to be supplied as `{localName, namespaceURI}` objects, for which qualified names are generated according to the current namespace map;
 * all other values are converted `toString`, special characters are escaped.
+
+### Text content vs. attributes
+
+Attribute only elements are naturally mapped from scalar valued plain objects:
+
+```js
+{Order: {amount: 1, price: 2.34}} // <Order amount="1" price="2.34"/>
+```
+
+Text only child elements are normally represented by scalar properties of data objects:
+
+```js
+{Outer: {Inner: 123}} // <Outer><Inner>123</Inner></Outer>
+```
+
+But how to represent data for elements with both attributes and text content? In this case, the text must be presented as a `null` named pseudo attribute:
+
+```js
+{Request: {Id: 1, null: 'HELO'}} // <Request Id="1">HELO</Request>
+```
 
 ### Dealing with wildcards
 
