@@ -87,3 +87,10 @@ May be `null` or missing: in that case, the `Header` element is missing from the
 #### `stringifyOptions`
 
 Options passed to [XMLMarshaller.stringify](XMLMarshaller#stringify) as is. Currently, only the `declaration` option have sense.
+
+## `createError`
+For a given [SOAPFault](SOAPFault), returns the corresponding [HTTP error](https://www.npmjs.com/package/http-errors) with:
+* the `message` set to the SOAP message
+* `statusCode: 500`,
+* `expose: true`,
+* `headers` indicating the right content type.
