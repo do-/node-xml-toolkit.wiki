@@ -2,7 +2,7 @@
 
 For plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)s, considered as generic key-value mappings, [{http://xml.apache.org/xml-soap}Map](https://web.archive.org/web/20031210134828/http://www-106.ibm.com/developerworks/webservices/library/ws-soapmap1/)s are used instead of [structs](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383519). 
 
-So, in current version, this is basically a tool for decoding documents generated with [Apache SOAP](https://svn.apache.org/repos/asf/webservices/archive/soap/site/site.html).
+So, in current version, `SOAPEncoding` mostly fits for documents generated with [Apache SOAP](https://svn.apache.org/repos/asf/webservices/archive/soap/site/site.html).
 
 ```js
 const {XMLParser, SOAPEncoding} = require ('xml-toolkit')
