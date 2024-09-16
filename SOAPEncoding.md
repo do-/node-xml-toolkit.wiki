@@ -1,6 +1,6 @@
-`SOAPEncoding` is a class partially implementing the [SOAP Encoding](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383512) style.
+`SOAPEncoding` is a tool for translating XML elements using the [SOAP Encoding](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383512) style into the corresponding javaScript values.
 
-Instead of [structs](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383519), [{http://xml.apache.org/xml-soap}Map](https://web.archive.org/web/20031210134828/http://www-106.ibm.com/developerworks/webservices/library/ws-soapmap1/)s are used as counterparts to plain javaScript [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)s.
+For plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)s, considered as generic key-value mappings, [{http://xml.apache.org/xml-soap}Map](https://web.archive.org/web/20031210134828/http://www-106.ibm.com/developerworks/webservices/library/ws-soapmap1/)s are used instead of [structs](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383519).
 
 ```js
 const {XMLParser, SOAPEncoding} = require ('xml-toolkit')
