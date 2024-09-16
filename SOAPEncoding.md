@@ -1,6 +1,7 @@
 `SOAPEncoding` is a class partially implementing the [SOAP Encoding](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383512) style.
 
 ```js
+const {XMLParser, SOAPEncoding} = require ('xml-toolkit')
 const xml = `
 <return
   xmlns:xsd="http://www.w3.org/2001/XMLSchema"
@@ -19,6 +20,14 @@ const xml = `
       <item xsi:type="xsd:int">21</item>
     </value>
   </item>
+  <item>
+    <key xsi:type="xsd:string">executed_volume</key>
+    <value xsi:nil="true"/> <!-- explicit xsi:nil -->
+  </item>
+  <item>
+    <key xsi:type="xsd:string">executed_volume_cost</key>
+    <value xsi:type="xsd:string"/> <!-- just empty, ignored -->
+  </item>
 </return>`
 
 const node = new XMLParser ().process (xml)
@@ -28,7 +37,8 @@ const pojo = new SOAPEncoding ().decode (node)
 /*
 {
   house_id: '9456',
-  eas_id: ['21'],
+  eas_id: ['21'], // number as a string, like any other scalar
+  executed_volume: null,
 }
 */
 ```
