@@ -1,5 +1,38 @@
 `SOAPEncoding` is a class partially implementing the [SOAP Encoding](https://www.w3.org/TR/2000/NOTE-SOAP-20000508/#_Toc478383512) style.
 
+```js
+const xml = `
+<return
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/"
+  xmlns:ns2="http://xml.apache.org/xml-soap" 
+  xsi:type="ns2:Map"
+>
+  <item>
+    <key xsi:type="xsd:string">house_id</key>
+    <value xsi:type="xsd:int">9456</value>
+  </item>
+  <item>
+    <key xsi:type="xsd:string">eas_id</key>
+    <value xsi:type="SOAP-ENC:Array" SOAP-ENC:arrayType="xsd:int[1]">
+      <item xsi:type="xsd:int">21</item>
+    </value>
+  </item>
+</return>`
+
+const node = new XMLParser ().process (xml)
+
+const pojo = new SOAPEncoding ().decode (node)
+
+/*
+{
+  house_id: '9456',
+  eas_id: ['21'],
+}
+*/
+```
+
 # Constructor
 ```js
  const se = new SOAPEncoding (
