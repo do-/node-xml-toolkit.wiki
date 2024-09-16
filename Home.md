@@ -134,6 +134,7 @@ rq.write (body)
   * [XMLMarshaller](XMLMarshaller)
 * SOAP related
   * [SOAP11](SOAP11), [SOAP12](SOAP12) (wsdl interpreters + message builders)
+  * [SOAPEncoding](SOAPEncoding)
 * Helper objects
   * [EntityResolver](EntityResolver)
   * [NamespacePrefixesMap](NamespacePrefixesMap)
