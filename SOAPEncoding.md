@@ -12,7 +12,7 @@
 ## Options
 |Name|Defaullt|Description|
 |-|-|-|
-|`emptyScalar` | `undefined` | The value for empty simple typed elements like `<value xsi:type="xsd:string"/>`
+|`emptyScalar` | `undefined` | The value for empty simple typed elements without `xsi:nil` set, e.g. `<value xsi:type="xsd:string"/>`
 
 # Methods
 
