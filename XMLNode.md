@@ -58,6 +58,17 @@ Elements are represented as Object instances with following properties:
 
 Both `attributes` and `children` may be empty but never `null` or `undefined`.
 
+## `toString`
+Overrides the default [toString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString) with the method reconctructing the node's source XML text fragment.
+
+The value returned may differ from the original source because:
+* XML comments are lost;
+* with the `stripSpace` option set on [XMLParser](https://github.com/do-/node-xml-toolkit/wiki/XMLParser) / [XMLReader](https://github.com/do-/node-xml-toolkit/wiki/XMLReader), insignificant spaces are lost too.
+
+The XML prolog is missing from the result (as it doesn't belong to any element, even the root one).
+
+What's important to note, namespace prefixes are restored as is, but corresponding declarations are not guaranteed to be present in the output.
+
 # Global functions
 |Name, parameters|Type|Description|
 |-|-|-|
