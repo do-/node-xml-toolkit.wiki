@@ -29,7 +29,7 @@ for (const element of document.detach ().children) {
 |-|-|-|
 |useEntities | true  | If `true`, the [EntityResolver](EntityResolver) is in use, otherwise `&...;` may occur in output|
 |useNamespaces | true  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
-|stripSpace  | `true` if `filterElements` is set, otherwise `false` | If `true`, text fragments are trimmed|
+|stripSpace  | `true` | If `true`, text fragments are trimmed|
 
 # Methods
 ## `process (src)`
