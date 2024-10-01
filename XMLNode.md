@@ -74,6 +74,9 @@ The XML prolog is missing from the result (as it doesn't belong to any element, 
 
 What's important to note, namespace prefixes are restored as is, but corresponding declarations are not guaranteed to be present in the output.
 
+### `toString (options, level=0)`
+Called with arguments, this method returns the pretty printed XML.
+
 # Global functions
 |Name, parameters|Type|Description|
 |-|-|-|
