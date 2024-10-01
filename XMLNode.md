@@ -59,7 +59,11 @@ Elements are represented as Object instances with following properties:
 Both `attributes` and `children` may be empty but never `null` or `undefined`.
 
 ## `toString`
-Overrides the default [toString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString) with the method reconctructing the node's source XML text fragment.
+Overrides the default [toString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString) with the method returning the XML string representing the node.
+
+### `toString ()`
+
+When called without parameters, `toString ()` returns the reconstructed node's source XML fragment.
 
 The value returned may differ from the original source because:
 * XML comments are ignored;
