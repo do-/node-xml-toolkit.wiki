@@ -80,7 +80,7 @@ Called with arguments, this method returns the pretty printed XML.
 
 All line breaks in text nodes and attribute values are substituted with numerical entities (`&#xA;`, `&#xD;`), so each piece of content lies on a single line.
 
-Without `options.space` set, it's one line without any extra space. Otherwise `options.space` is is used to indent elements and other options listed right below are taken into account.
+Without `options.space` set, the result is one line without a single break. Otherwise `options.space` is is used to indent elements, and other options listed right below are taken into account.
 
 |Name|Description|
 | - | - |
