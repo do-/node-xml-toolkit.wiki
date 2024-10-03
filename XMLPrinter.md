@@ -10,6 +10,8 @@ By default, attributes are printed inside the containing opening tags without an
 
 For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities for both character nodes and attribute values. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
 
+XML comments are not supported by the API, neither are DTDs.
+
 # Constructor
 ```js
 const xp = new XMLPrinter ({
