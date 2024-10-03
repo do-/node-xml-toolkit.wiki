@@ -1,1 +1,15 @@
-.
+
+# Constructor
+```js
+const xp = new XMLPrinter ({
+//  space: 2, 
+//  attrSpace: 1, 
+//  EOL: '\n',
+})
+```
+## Options
+|Name|Description|
+| - | - |
+| `space` | A literal string or the number of space (0x20) characters to indent opening and closing tags |
+| `attrSpace` | The additional indent for attributes. Similarly to `space`, can be set as a string or a number. When set, a line is added for each attribute. Otherwise, each opening tag belong to one line|
+| `EOL` | [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) by default, this value is used for line breaks |
