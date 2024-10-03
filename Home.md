@@ -139,6 +139,7 @@ rq.write (body)
   * [EntityResolver](EntityResolver)
   * [NamespacePrefixesMap](NamespacePrefixesMap)
   * [SOAPFault](SOAPFault)
+  * [XMLPrinter](XMLPrinter)
 
 # References
 * W3C specifications
