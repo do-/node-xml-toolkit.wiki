@@ -50,6 +50,6 @@ Otherwise, closes the opening tag (if not yet) and prints the escaped `value`. R
 Prints the indented `</${name}>` (with the `name` taken out from the internal stack) or just ` />`.
 
 ## Convenience Methods
-## `writeNode (node)`
+### `writeNode (node)`
 Prints out a complete [XMLNode](https://github.com/do-/node-xml-toolkit/wiki/XMLNode), recursively.
 
