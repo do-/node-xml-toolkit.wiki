@@ -51,4 +51,5 @@ Prints the indented `</${name}>` (with the `name` taken out from the internal st
 
 ## Convenience Methods
 ## writeNode (node)
+Prints out a complete [XMLNode](https://github.com/do-/node-xml-toolkit/wiki/XMLNode), recursively.
 
