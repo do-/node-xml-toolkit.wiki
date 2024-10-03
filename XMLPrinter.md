@@ -2,7 +2,7 @@
 
 Depending on the `space` option, the output can be:
 * either onelined (when `space` is undefined) 
-* or pretty printed, with each nesting level indented with the `space` string or `space` number of `0x20` characters.
+* or pretty printed, with each nesting level indented with the `space` string (`\t` for instance) or `space` number of `0x20` characters.
 
 For pretty printing, [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) is used as the default line ending. It's overridable with the eponymous option.
 
@@ -31,4 +31,8 @@ const xp = new XMLPrinter ({
 | `level` | `0` | The additional indent level for each string |
 | `EOL` | `undefined` | [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) by default, this value is used for line breaks |
 
- 
+# Methods
+Hereafter, the methods are listed in typical calling order, not alphabetically.
+
+## openElement (name)
+Prints `<${name}` prepended with the necessary whitespace leaving the tag opened for appending attributes.
