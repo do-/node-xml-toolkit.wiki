@@ -4,11 +4,11 @@ Depending on the `space` option, the output can be:
 * either onelined (when `space` is undefined) 
 * or pretty printed, with each nesting level indented with the `space` string or `space` number of `0x20` characters.
 
+For pretty printing, [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) is used as the default line ending. It's overridable with the eponymous option.
+
 By default, attributes are printed inside the containing opening tags without any breaks, but you can set the additional `attrSpace`: in this case, each attribute is presented on a new line.
 
-For pretty printing [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) is used as the default line ending. It's overridable with the eponymous option.
-
-For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
+For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities for both character nodes and attribute values. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
 
 # Constructor
 ```js
