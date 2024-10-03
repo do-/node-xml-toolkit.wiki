@@ -1,3 +1,6 @@
+`XMLPrinter` is a utility class for generating well formed XML text using a minimalistic low level API.
+
+Depending on the `space` option, the output can be either onelined (undefined `space`) or pretty printed, when each nesting level is indented with the `space` string or `space` number of `0x20` characters.
 
 # Constructor
 ```js
