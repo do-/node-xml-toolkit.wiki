@@ -33,7 +33,7 @@ const xp = new XMLPrinter ({
 
 # Methods
 ## Low Level API
-Hereafter, the methods are listed in typical calling order, not alphabetically.
+Hereafter, the methods are listed in typical calling order, not alphabetically. The return value is always `this`, to allow chaining.
 
 ### `writeXMLDecl (encoding?, standalone?)`
 Prints `<?xml version="1.0" ... ?>` with `encoding and `standalone` (when set). Throws an error unless called not first.
