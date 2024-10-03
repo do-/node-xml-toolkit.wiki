@@ -35,16 +35,19 @@ const xp = new XMLPrinter ({
 ## Low Level API
 Hereafter, the methods are listed in typical calling order, not alphabetically.
 
+### writeXMLDecl (encoding?, standalone?)
+Prints `<?xml version="1.0" ... ?>` with `encoding and `standalone` (when set). Throws an error unless called not first.
+
 ### `openElement (name)`
 Prints `<${name}` prepended with the necessary whitespace leaving the tag opened for appending attributes.
 
 ### `writeAttribute (name, value)`
-Prints `${name}="${value}"` with the needed spacing and character escaping. Both `name`, `value` must be given as strings. Raises an error unless an opening tag is still pending.
+Prints `${name}="${value}"` with the needed spacing and character escaping. Both `name`, `value` must be given as strings. Throws an error unless an opening tag is still pending.
 
 ### `writeCharacters (value)`
 For a zero length `value`, does nothing.
 
-Otherwise, closes the opening tag (if not yet) and prints the escaped `value`. Raises an error when called before opening of after closing the root element.
+Otherwise, closes the opening tag (if not yet) and prints the escaped `value`. Throws an error when called before opening of after closing the root element.
 
 ### `closeElement ()`
 Prints the indented `</${name}>` (with the `name` taken out from the internal stack) or just ` />`.
@@ -52,4 +55,3 @@ Prints the indented `</${name}>` (with the `name` taken out from the internal st
 ## Convenience Methods
 ### `writeNode (node)`
 Prints out a complete [XMLNode](https://github.com/do-/node-xml-toolkit/wiki/XMLNode), recursively.
-
