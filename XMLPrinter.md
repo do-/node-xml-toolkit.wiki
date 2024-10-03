@@ -1,6 +1,12 @@
 `XMLPrinter` is a utility class for generating well formed XML text using a minimalistic low level API.
 
-Depending on the `space` option, the output can be either onelined (undefined `space`) or pretty printed, when each nesting level is indented with the `space` string or `space` number of `0x20` characters.
+Depending on the `space` option, the output can be:
+* either onelined (when `space` is undefined) 
+* or pretty printed, with each nesting level indented with the `space` string or `space` number of `0x20` characters.
+
+By default, attributes are printed inside the containing opening tags without any breaks, but you can set the additional `attrSpace`: in this case, each attribute is presented on a new line.
+
+For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
 
 # Constructor
 ```js
