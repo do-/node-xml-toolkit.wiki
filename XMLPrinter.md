@@ -36,3 +36,6 @@ Hereafter, the methods are listed in typical calling order, not alphabetically.
 
 ## openElement (name)
 Prints `<${name}` prepended with the necessary whitespace leaving the tag opened for appending attributes.
+
+## writeAttribute (name, value)
+Prints `${name}="${value}"` with the needed spacing and character escaping.
