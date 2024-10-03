@@ -35,7 +35,7 @@ const xp = new XMLPrinter ({
 ## Low Level API
 Hereafter, the methods are listed in typical calling order, not alphabetically.
 
-### writeXMLDecl (encoding?, standalone?)
+### `writeXMLDecl (encoding?, standalone?)`
 Prints `<?xml version="1.0" ... ?>` with `encoding and `standalone` (when set). Throws an error unless called not first.
 
 ### `openElement (name)`
