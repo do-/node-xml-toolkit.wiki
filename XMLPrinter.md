@@ -32,18 +32,23 @@ const xp = new XMLPrinter ({
 | `EOL` | `undefined` | [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) by default, this value is used for line breaks |
 
 # Methods
+## Low Level API
 Hereafter, the methods are listed in typical calling order, not alphabetically.
 
-## `openElement (name)`
+### `openElement (name)`
 Prints `<${name}` prepended with the necessary whitespace leaving the tag opened for appending attributes.
 
-## `writeAttribute (name, value)`
+### `writeAttribute (name, value)`
 Prints `${name}="${value}"` with the needed spacing and character escaping. Both `name`, `value` must be given as strings. Raises an error unless an opening tag is still pending.
 
-## `writeCharacters (value)`
+### `writeCharacters (value)`
 For a zero length `value`, does nothing.
 
 Otherwise, closes the opening tag (if not yet) and prints the escaped `value`. Raises an error when called before opening of after closing the root element.
 
-## `closeElement ()`
+### `closeElement ()`
 Prints the indented `</${name}>` (with the `name` taken out from the internal stack) or just ` />`.
+
+## Convenience Methods
+## writeNode (node)
+
