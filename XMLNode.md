@@ -75,18 +75,8 @@ The XML prolog is missing from the result (as it doesn't belong to any element, 
 
 What's important to note, namespace prefixes are restored as is, but corresponding declarations are not guaranteed to be present in the output.
 
-### `toString (options, level=0)`
-Called with arguments, this method returns the pretty printed XML.
-
-All line breaks in text nodes and attribute values are substituted with numerical entities (`&#xA;`, `&#xD;`), so each piece of content lies on a single line.
-
-Without `options.space` set, the result is one line without a single break. Otherwise `options.space` is is used to indent elements, and other options listed right below are taken into account.
-
-|Name|Description|
-| - | - |
-| `space` | A literal string or the number of space (0x20) characters to indent opening and closing tags |
-| `attrSpace` | The additional indent for attributes. Similarly to `space`, can be set as a string or a number. When set, a line is added for each attribute. Otherwise, each opening tag belong to one line|
-| `EOL` | [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) by default, this value is used for line breaks |
+### `toString (options)`
+Called with arguments, this method returns the pretty printed XML. See [XMLPrinter](https://github.com/do-/node-xml-toolkit/wiki/XMLPrinter) for the `options` reference.
 
 # Global functions
 |Name, parameters|Type|Description|
