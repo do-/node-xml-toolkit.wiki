@@ -12,7 +12,9 @@ By default, attributes are printed in line along with the containing opening tag
 
 For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities for both character nodes and attribute values. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
 
-[Namespaces](https://www.w3.org/TR/REC-xml-names/#sec-namespaces) have no special support: names are just strings (qualified ones just contain colons), NS declarations are printed attributes, the consistency is up to the caller.
+All `value`s (for both attributes and text nodes) must be provided as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s. No attempt is made to stringify numbers, dates etc. Any non-string `value`, including `null` and `undefined`, is rejected.
+
+[Namespaces](https://www.w3.org/TR/REC-xml-names/#sec-namespaces) have no special support: all `name`s are just strings (qualified ones just contain colons), NS declarations are printed as attributes, the consistency is up to the caller.
 
 XML comments are not supported by the API, neither are [DTD](https://www.w3.org/TR/xml/#NT-doctypedecl)s nor [PI](https://www.w3.org/TR/xml/#sec-pi)s (but the XML declaration).
 
@@ -53,7 +55,7 @@ Prints `<?xml version="1.0" ... ?>` with `encoding and `standalone` (when set). 
 Prints `<${name}` prepended with the necessary whitespace leaving the tag opened for appending attributes.
 
 ### `writeAttribute (name, value)`
-Prints `${name}="${value}"` with the needed spacing and character escaping. Both `name`, `value` must be given as strings. Throws an error unless an opening tag is still pending.
+Prints `${name}="${value}"` with the needed spacing and character escaping. Throws an error unless an opening tag is still pending.
 
 ### `writeCharacters (value)`
 For a zero length `value`, does nothing.
