@@ -48,8 +48,8 @@ const xp = new XMLPrinter ({
 ## Low Level API
 Hereafter, the methods are listed in typical calling order, not alphabetically. The return value is always `this`, to allow chaining.
 
-### `writeXMLDecl (encoding?, standalone?)`
-Prints `<?xml version="1.0" ... ?>` with `encoding and `standalone` (when set). Throws an error unless called not first.
+### `writeXMLDecl ({encoding?, standalone?})`
+Prints `<?xml version="1.0" ... ?>` with `encoding` and `standalone` (when set). Throws an error unless called not first. The `encoding` value is copied as is, truthy/falsy `standalone` is mapped to `'yes'`/`'no'`.
 
 ### `openElement (name)`
 Prints `<${name}` prepended with the necessary whitespace leaving the tag opened for appending attributes.
