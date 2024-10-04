@@ -32,6 +32,7 @@ const xp = new XMLPrinter ({
 | Name | Default | Description |
 | - | - | - |
 | `attrSpace` | `undefined` | The additional indent for attributes. Similarly to `space`, can be set as a string or a number. When set, a line is added for each attribute. Otherwise, each opening tag belong to one line|
+| `decl` | `undefined` | If set, `writeXMLDecl` will be called automatically with this argument |
 | `encodeLineBreaks` | `true` | Whether to print line breaking characters as nuberical entities |
 | `space` | `undefined` | A literal string or the number of space (0x20) characters to indent opening and closing tags |
 | `level` | `0` | The additional indent level for each string |
@@ -48,8 +49,11 @@ const xp = new XMLPrinter ({
 ## Low Level API
 Hereafter, the methods are listed in typical calling order, not alphabetically. The return value is always `this`, to allow chaining.
 
+### `reset ()`
+Sets all properties to their default values. If `decl` option is set, calls `writeXMLDecl`. Called automatically by the constructor.
+
 ### `writeXMLDecl ({encoding?, standalone?})`
-Prints `<?xml version="1.0" ... ?>` with `encoding` and `standalone` (when set). Throws an error unless called not first. The `encoding` value is copied as is, truthy/falsy `standalone` is mapped to `'yes'`/`'no'`.
+Prints `<?xml version="1.0" ... ?>` with `encoding` and `standalone` (when set). Throws an error unless `text` is empty. The `encoding` value is copied as is, truthy/falsy `standalone` is mapped to `'yes'`/`'no'`.
 
 ### `openElement (name)`
 Prints `<${name}` prepended with the necessary whitespace leaving the tag opened for appending attributes.
