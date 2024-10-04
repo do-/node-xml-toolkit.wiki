@@ -1,4 +1,4 @@
-`XMLPrinter` is a utility class for generating well formed XML text using a minimalistic low level API.
+`XMLPrinter` is a utility class for generating limited size well formed XML text fragments using a minimalistic low level API.
 
 Depending on the `space` option, the output can be:
 * either onelined (when `space` is undefined) 
