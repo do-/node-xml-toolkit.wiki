@@ -21,6 +21,7 @@ XML comments are not supported by the API, neither are [DTD](https://www.w3.org/
 # Constructor
 ```js
 const xp = new XMLPrinter ({
+//  decl: {encoding: 'UTF-8', standalone: 1},
 //  space: 2, 
 //  attrSpace: 1, 
 //  EOL: '\n',
