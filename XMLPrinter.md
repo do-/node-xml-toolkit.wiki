@@ -12,7 +12,7 @@ By default, attributes are printed in line along with the containing opening tag
 
 For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities for both character nodes and attribute values. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
 
-[Namespaces](https://www.w3.org/TR/REC-xml-names/#sec-namespaces) are not supported: names are just strings (with colons inside, possibly), ns declarations are considered attributes.
+[Namespaces](https://www.w3.org/TR/REC-xml-names/#sec-namespaces) have no special support: names are just strings (qualified ones just contain colons), NS declarations are printed attributes, the consistency is up to the caller.
 
 XML comments are not supported by the API, neither are [DTD](https://www.w3.org/TR/xml/#NT-doctypedecl)s nor [PI](https://www.w3.org/TR/xml/#sec-pi)s (but the XML declaration).
 
