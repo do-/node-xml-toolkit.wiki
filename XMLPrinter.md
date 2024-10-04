@@ -1,8 +1,10 @@
-`XMLPrinter` is a utility class for generating limited size well formed XML text fragments using a minimalistic low level API.
+`XMLPrinter` is a utility class for generating limited size balanced fragments of well formed XML text using a minimalistic synchronous low level API.
 
-Depending on the `space` option, the output can be:
-* either onelined (when `space` is undefined) 
-* or pretty printed, with each nesting level indented with the `space` string (`\t` for instance) or `space` number of `0x20` characters.
+The output can be:
+* either onelined (when the `space` option is undefined) 
+* or pretty printed, with each nesting level indented with 
+  * the `space` string (`\t` for instance) 
+  * or `space` number of `0x20` characters (`2` means `'  '`).
 
 For pretty printing, [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) is used as the default line ending. It's overridable with the eponymous option.
 
