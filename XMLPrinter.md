@@ -8,7 +8,7 @@ The output can be:
 
 For pretty printing, [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) is used as the default line ending. It's overridable with the eponymous option.
 
-By default, attributes are printed inside the containing opening tags without any breaks, but you can set the additional `attrSpace`: in this case, each attribute is presented on a new line.
+By default, attributes are printed in line along with the containing opening tag, but you can set the extra `attrSpace`: in this case, each attribute is presented on a new line, indented.
 
 For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities for both character nodes and attribute values. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
 
@@ -32,6 +32,13 @@ const xp = new XMLPrinter ({
 | `space` | `undefined` | A literal string or the number of space (0x20) characters to indent opening and closing tags |
 | `level` | `0` | The additional indent level for each string |
 | `EOL` | `undefined` | [os.EOL](https://nodejs.org/docs/latest/api/os.html#oseol) by default, this value is used for line breaks |
+
+# Properties
+| Name | Type | Default | Description |
+| - | - | - | - |
+| `text` | `String` | `''` | The XML text accumulated so far |
+| `stack` | `Array` | `[]` | Names of nested unclosed elements |
+| `isOpening` | `Boolean` | `false` | Whether the opening tag is left unclosed to append attributes |
 
 # Methods
 ## Low Level API
