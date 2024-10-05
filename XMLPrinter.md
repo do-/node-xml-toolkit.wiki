@@ -16,7 +16,7 @@ const xml = xp
 .openElement ('outer')
 	.writeAttribute ('id', '1')
 	.openElement ('inner')
-		.xwriteCharacters ('txt')
+		.writeCharacters ('txt')
 	.closeElement ()
 	.openElement ('leaf').closeElement ()
 .closeElement ()
