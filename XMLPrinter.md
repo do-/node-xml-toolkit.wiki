@@ -1,5 +1,29 @@
 `XMLPrinter` is a utility class for generating limited size balanced fragments of well formed XML text using a minimalistic synchronous low level API.
 
+```js
+const {XMLParser} = require ('xml-toolkit')
+
+const xp = new XMLPrinter ({
+//  decl: {encoding: 'UTF-8', standalone: 1},
+//  space: 2, 
+//  attrSpace: 1, 
+//  EOL: '\n',
+//  level: 0, 
+//  encodeLineBreaks: false,
+})
+
+const xml = xp
+.openElement ('outer')
+	.writeAttribute ('id', '1')
+	.openElement ('inner')
+		.xwriteCharacters ('txt')
+	.closeElement ()
+	.openElement ('leaf').closeElement ()
+.closeElement ()
+.txt
+```
+
+# Description
 The output can be:
 * either onelined (when the `space` option is undefined) 
 * or pretty printed, with each nesting level indented with 
@@ -12,24 +36,15 @@ By default, attributes are printed in line along with the containing opening tag
 
 For the sake of readability, all `\n` and `\r` characters are replaced with numerical entities for both character nodes and attribute values. Though it's possible to turn off this feature with the `encodeLineBreaks` option.
 
+## Limitations
+
 All `value`s (for both attributes and text nodes) must be provided as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s. No attempt is made to stringify numbers, dates etc. Any non-string `value`, including `null` and `undefined`, is rejected.
 
 [Namespaces](https://www.w3.org/TR/REC-xml-names/#sec-namespaces) have no special support in the core API: all `name`s are just strings (qualified ones just contain colons), NS declarations can be printed as attributes, the consistency is up to the caller. However, the high level method `writeNode` scans its argument and dumps all necessary `xmlns[:...]` attributes.
 
 XML comments are not supported by the API, neither are [DTD](https://www.w3.org/TR/xml/#NT-doctypedecl)s nor [PI](https://www.w3.org/TR/xml/#sec-pi)s (but the XML declaration).
 
-# Constructor
-```js
-const xp = new XMLPrinter ({
-//  decl: {encoding: 'UTF-8', standalone: 1},
-//  space: 2, 
-//  attrSpace: 1, 
-//  EOL: '\n',
-//  level: 0, 
-//  encodeLineBreaks: false,
-})
-```
-## Options
+# Constructor Options
 | Name | Default | Description |
 | - | - | - |
 | `attrSpace` | `undefined` | The additional indent for attributes. Similarly to `space`, can be set as a string or a number. When set, a line is added for each attribute. Otherwise, each opening tag belong to one line|
