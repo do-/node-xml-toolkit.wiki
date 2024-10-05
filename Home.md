@@ -70,6 +70,18 @@ const data = await new XMLReader ({
 }).process (xmlSource).findFirst ()
 ```
 
+* [Formatting XML](https://github.com/do-/node-xml-toolkit/wiki/XMLPrinter)
+```js
+const {XMLParser} = require ('xml-toolkit')
+xml = new XMLParser ()
+  .process (fs.readFileSync ('doc.xml'))
+  .toString ({
+     space: 2,  
+     attrSpace: 2, 
+     EOL: '\n',
+   })
+```
+
 * [Patching XML](https://github.com/do-/node-xml-toolkit/wiki/Use-Case:-Patching-XML)
 
 ```js
