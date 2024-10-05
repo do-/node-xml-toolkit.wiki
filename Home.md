@@ -76,9 +76,12 @@ const {XMLParser} = require ('xml-toolkit')
 xml = new XMLParser ()
   .process (fs.readFileSync ('doc.xml'))
   .toString ({
-     space: 2,  
-     attrSpace: 2, 
-     EOL: '\n',
+//  decl: {encoding: 'UTF-8', standalone: 1},
+    space: '\t', 
+//  attrSpace: 2, 
+//  EOL: '\n',
+//  level: 0, 
+//  encodeLineBreaks: false,
    })
 ```
 
