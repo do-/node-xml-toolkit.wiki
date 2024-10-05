@@ -14,7 +14,7 @@ For the sake of readability, all `\n` and `\r` characters are replaced with nume
 
 All `value`s (for both attributes and text nodes) must be provided as [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)s. No attempt is made to stringify numbers, dates etc. Any non-string `value`, including `null` and `undefined`, is rejected.
 
-[Namespaces](https://www.w3.org/TR/REC-xml-names/#sec-namespaces) have no special support in the core API: all `name`s are just strings (qualified ones just contain colons), NS declarations can be printed as attributes, the consistency is up to the caller. However, the high level method `writeNode` scans its argument and dumps all necessary `xmlns` in the opening tag.
+[Namespaces](https://www.w3.org/TR/REC-xml-names/#sec-namespaces) have no special support in the core API: all `name`s are just strings (qualified ones just contain colons), NS declarations can be printed as attributes, the consistency is up to the caller. However, the high level method `writeNode` scans its argument and dumps all necessary `xmlns[:...]` attributes.
 
 XML comments are not supported by the API, neither are [DTD](https://www.w3.org/TR/xml/#NT-doctypedecl)s nor [PI](https://www.w3.org/TR/xml/#sec-pi)s (but the XML declaration).
 
