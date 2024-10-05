@@ -24,6 +24,8 @@ const xml = xp
 ```
 
 # Description
+`XMLPrinter` instance accumulates its `.text` chunk by chunk, synchronously. It has no protection against memory overflow, so it should not be used to print huge XML documents. Though it can be used repeatedly to format multiple isolated elements, with an arbitrary indent (see, the `level` option, the `reset ()` method).
+
 The output can be:
 * either onelined (when the `space` option is undefined) 
 * or pretty printed, with each nesting level indented with 
