@@ -24,7 +24,11 @@ This loads XML schemata starting with the provided file and then hierarchically 
 ```js
 const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
 
-const m = xs.createMarshaller (localName, namespaceURI)
+const m = xs.createMarshaller (
+  localName 
+  , namespaceURI
+  , {space: 2} // see XMLPrinter for more
+)
 
 const xml = m.stringify (data)
 ```
