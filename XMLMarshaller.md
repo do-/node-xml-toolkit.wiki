@@ -81,9 +81,6 @@ In application code, such values may be produced with the [`XMLSchemata.any`](XM
     * except for edge cases like a `true` value for a `dateTime` field: then, XMLMarshaller will throw an error
     * and, maybe, later, for exotic scalar types like [gDay](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#gDay))
   * No `xsi:type` polymorphism
-* Minor performance issues not to be fixed shortly:
-  * Elements with zero length content have explicit closing tags, self enclosing is not used.
-  * `"` are escaped as `&quot;` not only in attribute values, but in text nodes too.
 * Pesky things
   * `choice` is implemented as an alias to `sequence`: if data are supplied for two or more branches of one `choice`, the result will be invalid.
   * `hexBinary` and `base64Binary` encoding should be supported for `Buffer` values.
