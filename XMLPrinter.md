@@ -83,10 +83,15 @@ Prints `<${name}` prepended with the necessary whitespace leaving the tag opened
 ### `writeAttribute (name, value)`
 Prints `${name}="${value}"` with the needed spacing and character escaping. Throws an error unless an opening tag is still pending.
 
-### `writeCharacters (value)`
+### `writeBody (value)`
 For a zero length `value`, does nothing.
 
-Otherwise, closes the opening tag (if not yet) and prints the escaped `value`. Throws an error when called before opening of after closing the root element.
+Otherwise, closes the opening tag (if not yet) and prints the `value` as is, unescaped: it must be a well formed XML fragment. This low level method is for things like `xs:any`.
+
+Throws an error when called before opening of after closing the root element.
+
+### `writeCharacters (value)`
+Escapes `value` and proxies to `writeBody`.
 
 ### `closeElement ()`
 Prints the indented `</${name}>` (with the `name` taken out from the internal stack) or just ` />`.
