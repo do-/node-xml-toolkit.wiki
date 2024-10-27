@@ -4,7 +4,7 @@ More precisely, it's a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaSc
 
 The sole purpose of this class is to produce [XMLMarshaller](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) instances for translating data objects into valid XML documents according to a given XML Schema.
 
-Validating existing XML is not supported, as of yet.
+Validating existing XML content is not supported, as of yet.
 
 # Constructor
 
