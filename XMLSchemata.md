@@ -4,6 +4,18 @@ More precisely, it's a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaSc
 
 The sole purpose of this class is to produce [XMLMarshaller](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) instances for translating data objects into valid XML documents according to a given XML Schema.
 
+```js
+const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
+
+const m = xs.createMarshaller (
+  localName 
+  , namespaceURI
+  , {space: 2} // see XMLPrinter for more
+)
+
+const xml = m.stringify (data)
+```
+
 Validating existing XML content is not supported, as of yet.
 
 # Constructor
@@ -22,18 +34,6 @@ This loads XML schemata starting with the provided file and then hierarchically 
 # Instance Methods
 
 ## `createMarshaller`
-
-```js
-const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
-
-const m = xs.createMarshaller (
-  localName 
-  , namespaceURI
-  , {space: 2} // see XMLPrinter for more
-)
-
-const xml = m.stringify (data)
-```
 
 This method creates an instance of [XMLMarshaller](XMLMarshaller) corresponding to the complex type with the mentioned `localName` and `namespaceURI`. That object is ready to serialize data to XML according to that schema fragment.
 
