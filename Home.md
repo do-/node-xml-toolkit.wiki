@@ -1,5 +1,3 @@
-# Description
-
 `node-xml-toolkit` is a pure node.js library for solving diverse XML related application tasks, e. g.:
 * scanning through multi gigabyte long XML files with a limited memory buffer;
 * invoke SOAP Web services given a WSDL, method name and a plain data object.
