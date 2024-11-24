@@ -168,6 +168,8 @@ No W3C specification is 100% implemented here. For instance, DTDs are not suppor
 
 Though `node-xml-toolkit` has some support for [XMLSchema](https://github.com/do-/node-xml-toolkit/wiki/XMLSchema), it cannot be used for validation. Here, XML Schema is used here only as a template for outputting valid XML provided a correct set of input data. That means, each `decimal` will be formatted with proper `fractionDigits`, but no CPU cycle will be spent on checking whether the incoming 10 char string fully conforms to the [`date`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#date) lexical representation or not.
 
+In short, `node-xml-toolkit` may produce incorrect results for some input data, especially for deliberately broken ones.
+
 # References
 * W3C specifications
   * [XML](https://www.w3.org/TR/xml/)
@@ -178,4 +180,3 @@ Though `node-xml-toolkit` has some support for [XMLSchema](https://github.com/do
     * [Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
 * [The original SAX Project](http://www.saxproject.org/)
 * [StAX: JSR-000173 Streaming API for XML Specification 1.0](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)
-
