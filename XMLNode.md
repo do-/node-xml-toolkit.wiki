@@ -2,7 +2,7 @@ XMLNode is the [SAXEvent](SAXEvent) descendant connected to some parser internal
 
 This is **not** an attempt to implement the [W3C specification](https://www.w3.org/TR/WD-DOM/level-one-core.html#ID-1950641247) directly. XMLNode instances may or may not be parts of more complex structures similar to DOM Document.
 
-Application code must not construct instances of this class directly. XMLReader (and, thus, [SAXEventEmitter](SAXEventEmitter)) produces XMLNodes instead of raw [SAXEvent](SAXEvent)s.
+Application code must not construct instances of this class directly. [XMLReader](https://github.com/do-/node-xml-toolkit/wiki/XMLReader) and [XMLParser](https://github.com/do-/node-xml-toolkit/wiki/XMLParser) produce `XMLNode`s instead of raw [SAXEvent](SAXEvent)s.
 
 # Members
 |Name|Type|Description|
