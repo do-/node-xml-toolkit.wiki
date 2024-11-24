@@ -17,6 +17,10 @@ Pure js 3rd party modules are abundant, but after some real tasks based research
 * minimum lines of application code;
 * minimum external dependencies.
 
+# Limitations
+
+No W3C specification is 100% implemented here. For instance, 
+
 # Installation
 
 ```
