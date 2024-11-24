@@ -121,7 +121,6 @@ const rq = http.request (endpointURL, {method, headers})
 rq.write (body)
 ```
 
-
 # Motivation
 
 Unlike Java (with [JAXB](https://www.oracle.com/technical-resources/articles/javase/jaxb.html) and [JAX-WS](https://www.oracle.com/technical-resources/articles/javase/jax-ws-2.html)) and some other software development platforms dating back to late 1990s, the core node.js library doesn't offer any standard tool for dealing with XML.
