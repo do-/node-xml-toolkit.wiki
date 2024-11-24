@@ -8,14 +8,16 @@ It features both (fast, simple, but greedy) [synchronous](https://github.com/do-
 
 # Motivation
 
-Unfortunately, unlike Java (with [JAXB](https://www.oracle.com/technical-resources/articles/javase/jaxb.html) and [JAX-WS](https://www.oracle.com/technical-resources/articles/javase/jax-ws-2.html)) and some other software development platforms, till now, the core node.js library doesn't offer any standard tool for dealing with XML. It might be a binding of a well known external library ([libxml](https://gitlab.gnome.org/GNOME/libxml2) comes to mind first -- as it's [built in PostgreSQL](https://www.postgresql.org/docs/current/functions-xml.html) in many popular distros, for example), but, alas, nothing viable of this sort seem to be available.
+Unlike Java (with [JAXB](https://www.oracle.com/technical-resources/articles/javase/jaxb.html) and [JAX-WS](https://www.oracle.com/technical-resources/articles/javase/jax-ws-2.html)) and some other software development platforms dating back to late 1990s, the core node.js library doesn't offer any standard tool for dealing with XML.
 
-Pure js 3rd party modules are abundant, but something that worth using instead of reimplementing is really hard to find. At very best, some of them solve isolated problems exposing non-standard APIs and adding some compound dependencies to your project.
+It might be a binding of a well known external library ([libxml](https://gitlab.gnome.org/GNOME/libxml2) comes to mind first — as it's [built in PostgreSQL](https://www.postgresql.org/docs/current/functions-xml.html) in many popular distros, for example), but, alas, nothing viable of this sort seem to be available.
 
-This is why the author decided to start up yet another node.js DIY XML toolkit project to get the job done with:
+Pure js 3rd party modules are abundant, but after some real tas based researches the author decided to start up yet another node.js DIY XML toolkit project to get the job done with:
 * minimum computing resources,
-* minimum lines of application code and
-* minimum external dependencies.
+* minimum lines of application code,
+* minimum external dependencies, in particular:
+  * no binary bindings;
+  * no calls for external processes.
 
 # Installation
 
