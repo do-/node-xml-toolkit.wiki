@@ -9,7 +9,7 @@ It features both (fast and simple, but greedy) [synchronous](https://github.com/
 # Installation
 
 ```
-npm i xml-toolkit
+npm install xml-toolkit
 ```
 
 # Using
