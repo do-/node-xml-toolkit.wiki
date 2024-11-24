@@ -19,7 +19,7 @@ Pure js 3rd party modules are abundant, but after some real tasks based research
 
 # Limitations
 
-No W3C specification is 100% implemented here. For instance, 
+No W3C specification is 100% implemented here. For instance, DTDs are not supported, so, in theory, any rogue XML file using such bizarre deprecated feature as [Entity Declarations](https://www.w3.org/TR/xml/#sec-entity-decl) may crash the local XML parser.
 
 # Installation
 
