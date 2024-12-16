@@ -1,5 +1,7 @@
 `XMLMarshaller` is a companion class to [XMLSchemata](XMLSchemata) implementing serialization of data objects to XML string according to a given XML schema element (normally, a complex type).
 
+The conception is loosely based on EclipseLink MOXy's [Marshaller](https://eclipse.dev/eclipselink/documentation/4.0/moxy/moxy.html#JAXBJSON002) for JSON Documents.
+
 # Instance methods
 
 ## stringify
