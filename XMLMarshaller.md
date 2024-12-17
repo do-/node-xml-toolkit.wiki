@@ -1,6 +1,6 @@
 `XMLMarshaller` is a means for generating valid XML according to a given [XML Schema](https://www.w3.org/XML/Schema) using it as a template to be filled in with data from plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)s.
 
-The conception is loosely based on EclipseLink MOXy's [Marshaller](https://eclipse.dev/eclipselink/documentation/4.0/moxy/moxy.html#JAXBJSON002) for JSON Documents.
+The conception is based on EclipseLink MOXy's [Marshaller](https://eclipse.dev/eclipselink/documentation/4.0/moxy/moxy.html#JAXBJSON002) features related to JSON Documents.
 
 # Instance methods
 
