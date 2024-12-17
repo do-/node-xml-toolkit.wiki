@@ -7,7 +7,7 @@ The conception is based on EclipseLink MOXy's [Marshaller](https://eclipse.dev/e
 ## stringify
 
 ```js
-const xs = await XMLSchemata.fromFile ('wsdl_related_stuff.xsd')
+const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
 
 const m = xs.createMarshaller (localName, namespaceURI)
 
