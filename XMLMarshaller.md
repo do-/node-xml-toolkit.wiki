@@ -1,4 +1,4 @@
-`XMLMarshaller` is a companion class to [XMLSchemata](XMLSchemata) implementing serialization of data objects to XML string according to a given XML schema element (normally, a complex type).
+`XMLMarshaller` is a means for generating valid XML according to a given [XML Schema](https://www.w3.org/XML/Schema) using it as a template to be filled in with data from plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)s.
 
 The conception is loosely based on EclipseLink MOXy's [Marshaller](https://eclipse.dev/eclipselink/documentation/4.0/moxy/moxy.html#JAXBJSON002) for JSON Documents.
 
@@ -16,8 +16,6 @@ const xml = m.stringify (data /*, {
 // declaration : {encoding: 'UTF-5'},
 }*/)
 ```
-
-`XMLMarshaller` can be considered a JSON to XML converter: it does the almost exactly opposite to [XMLNode.toObject](XMLNode.toObject), with similar (but inverse) structure transformations.
 
 ### Scalar type conversions
 * `boolean` values are always written as `false` or `true`; a mapping is predefined for strings `'0'/'1'`, `'false'/'true'`, `'N'/'Y'`, other values are subject to standard `toBoolean`;
