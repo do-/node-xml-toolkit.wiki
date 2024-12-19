@@ -21,3 +21,6 @@ In general, the output is not guaranteed to be valid for any possible incoming v
 There is a certain functionality/performance trade-off here. The application developer is expected to supply some reasonable content.
 
 For instance, `XSSimpleTypeDateTime` passes through any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
+
+# [Restriction Facets](https://www.w3.org/TR/xmlschema11-2/#restriction) supported
+## [pattern](https://www.w3.org/TR/xmlschema11-2/#rf-pattern)
