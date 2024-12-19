@@ -6,10 +6,12 @@ Its main method, `stringify (value)`, maps an arbitrary javaScript value into th
 
 While `XSSimpleType` itself is abstract, its ancestors are heavily used by [`XMLMarshaller.stringify ()`](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#stringify). Hereafter, those derived classes are described with their specific `stringify` rules.
 
-| Subclass | XML Types | Acceptable Values | Notes
-| - | - | - | - |
+| Subclass | XML Types | Acceptable Values 
+| - | - | - |
 | `XSSimpleTypeBoolean` | [`boolean`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#boolean) | `true`, `false`, `'true'`, `'false'`, `1`, `0`, `'1'`, `'0'` | 
-| `XSSimpleTypeDecimal` | [`decimal`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#decimal) | ! [isNaN()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN) | Honors the `fractionDigits` restriction
+| `XSSimpleTypeDate` | [`date`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#date) | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date), [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) (ISO)  | 
+| `XSSimpleTypeDateTime` | [`dateTime`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#dateTime) | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date), [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) (ISO)  | 
+| `XSSimpleTypeDecimal` | [`decimal`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#decimal) | ! [isNaN()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN) | 
 | `XSSimpleTypeInteger` | [`integer`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#integer) | [Number.isInteger()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger) | 
 | `XSSimpleTypeFloat` | [`double`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#double), [`float`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#float) | ! [isNaN()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN) |
 | `XSSimpleTypeQName` | [`QName`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#QName) | `{localName, namespaceURI}` |
