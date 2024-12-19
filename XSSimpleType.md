@@ -8,6 +8,7 @@ While `XSSimpleType` itself is abstract, its ancestors are heavily used by [`XML
 
 | Subclass | XML Types | Acceptable Values | Notes
 | - | - | - | - |
+| `XSSimpleTypeBoolean` | [`boolean`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#boolean) | `true`, `false`, `'true'`, `'false'`, `1`, `0`, `'1'`, `'0'` | 
 | `XSSimpleTypeDecimal` | [`decimal`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#decimal) | ! [isNaN()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN) | Honors the `fractionDigits` restriction
 | `XSSimpleTypeInteger` | [`integer`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#integer) | [Number.isInteger()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger) | 
 | `XSSimpleTypeFloat` | [`double`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#double), [`float`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#float) | ! [isNaN()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN) |
