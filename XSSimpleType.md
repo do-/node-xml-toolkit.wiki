@@ -38,4 +38,6 @@ from some other that has
 
 the output will be calculated with [`toFixed (1)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 
-## [pattern](https://www.w3.org/TR/xmlschema11-2/#rf-pattern)
+## pattern
+
+Each `XSSimpleType` instance keeps the list of [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)s mentioned in all [pattern](https://www.w3.org/TR/xmlschema11-2/#rf-pattern) restricting facets up by inheritance tree.
