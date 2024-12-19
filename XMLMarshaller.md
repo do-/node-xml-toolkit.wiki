@@ -17,8 +17,11 @@ const xml = m.stringify (data /*, {
 }*/)
 ```
 
-### Scalar type conversions
-See [XSSimpleType](XSSimpleType)
+### Scalars
+
+[Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) values are represented either with no text at all (for `minOccurs="0"`) or with `xsi:nil` attribute, according to the schema definition.
+
+For all other values, see [XSSimpleType](XSSimpleType).
 
 ### Text content vs. attributes
 
