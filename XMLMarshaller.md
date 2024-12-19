@@ -19,7 +19,7 @@ const xml = m.stringify (data /*, {
 
 ### Scalars
 
-[Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) values are represented either with no text at all (for `minOccurs="0"`) or with `xsi:nil` attribute, according to the schema definition.
+[Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) values are represented either with no text at all (for [`minOccurs="0"`](https://www.w3.org/TR/xmlschema11-1/#Particle_details)) or with [`xsi:nil`](https://www.w3.org/TR/xmlschema11-1/#xsi_nil) attribute, according to the schema definition.
 
 For all other values, see [XSSimpleType](XSSimpleType).
 
