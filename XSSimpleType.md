@@ -20,7 +20,15 @@ In general, the output is not guaranteed to be valid for any possible incoming v
 
 There is a certain functionality/performance trade-off here. The application developer is expected to supply some reasonable content.
 
-For instance, `XSSimpleTypeDateTime` passes through any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
+# Date & Time
+
+`XSSimpleTypeDate` and `XSSimpleTypeDateTime` receive either a string or any other [Date() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date) argument, including a `Date` instance.
+
+Input strings are considered preformatted according to XML standards. In this case, no `Date` object is constructed to be serialized back, but, for the sake of performance, the value is mostly passed through, optionally truncated.
+
+For instance, `XSSimpleTypeDate` leaves any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. 
+
+It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
 
 # [Restriction Facets](https://www.w3.org/TR/xmlschema11-2/#restriction) supported
 ## fractionDigits
