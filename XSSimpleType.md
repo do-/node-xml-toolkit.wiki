@@ -23,7 +23,7 @@ There is a certain functionality/performance trade-off here. The application dev
 For instance, `XSSimpleTypeDateTime` passes through any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
 
 # [Restriction Facets](https://www.w3.org/TR/xmlschema11-2/#restriction) supported
-## [fractionDigits](https://www.w3.org/TR/xmlschema11-2/#rf-fractionDigits)
+## fractionDigits
 For simple types derived from [`decimal`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#decimal) by applying restrictions, the bottom [fractionDigits](https://www.w3.org/TR/xmlschema11-2/#rf-fractionDigits) facet is used.
 
 For instance, for a type restricted with
@@ -36,6 +36,6 @@ from some other that has
 <fractionDigits value='3'/>
 ```
 
-the output will be calculated with `[.toFixed (1)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed)`.
+the output will be calculated with [`toFixed (1)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 
 ## [pattern](https://www.w3.org/TR/xmlschema11-2/#rf-pattern)
