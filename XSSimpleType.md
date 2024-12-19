@@ -5,3 +5,7 @@ Some of them are predefined, they correspond to [built in datatypes](https://www
 Its main method, `stringify (value)`, maps an arbitrary javaScript value into the corresponding string from the type's [lexical-space](https://www.w3.org/TR/xmlschema11-2/#dt-lexical-space), or throws an error unless such conversion is possible.
 
 While `XSSimpleType` itself is abstract, its ancestors are heavily used by [`XMLMarshaller.stringify ()`](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#stringify). Hereafter, those derived classes are described with their specific `stringify` rules.
+
+# XSSimpleTypeQName 
+
+Represents the [QName](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#QName) type. Input values must be `{localName, namespaceURI}` objects with `namespaceURI`s known to the containing [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata). Stringifies such objects as prefixed names.
