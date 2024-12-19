@@ -9,3 +9,7 @@ While `XSSimpleType` itself is abstract, its ancestors are heavily used by [`XML
 # XSSimpleTypeQName 
 
 Represents the [QName](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#QName) type. Input values must be `{localName, namespaceURI}` objects with `namespaceURI`s known to the containing [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata). Stringifies such objects as prefixed names.
+
+# XSSimpleTypeFloat
+
+Represents [`float`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#float) and [`double`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#double). Input values must be numbers, more specifically must not comply to [isNaN()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN).
