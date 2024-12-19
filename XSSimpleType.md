@@ -24,7 +24,7 @@ There is a certain functionality/performance trade-off here. The application dev
 
 `XSSimpleTypeDate` and `XSSimpleTypeDateTime` receive either a string or any other [Date() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date) argument, including a `Date` instance.
 
-Input strings are considered preformatted according to [XML standards](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#dt-dt-7PropMod) (which comply to the widely used [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) specification). In this case, no `Date` object is constructed to be serialized back, but, for the sake of performance, the value is mostly passed through, optionally truncated.
+Input strings are considered preformatted according to [XML standards](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#dt-dt-7PropMod) (which comply to the widely used [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) specification). In this case, no `Date` object is constructed to be serialized back, but, for the sake of performance, the value is mostly passed through, optionally trimmed down.
 
 For instance, `XSSimpleTypeDate` leaves any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. 
 
