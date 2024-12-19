@@ -24,19 +24,11 @@ For instance, `XSSimpleTypeDateTime` passes through any 10 char long string as i
 
 # [Restriction Facets](https://www.w3.org/TR/xmlschema11-2/#restriction) supported
 ## fractionDigits
-For simple types derived from [`decimal`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#decimal) by applying restrictions, the bottom [fractionDigits](https://www.w3.org/TR/xmlschema11-2/#rf-fractionDigits) facet is used.
-
-For instance, for a type restricted with
+For simple types derived from [`decimal`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#decimal) by applying restrictions, the last [fractionDigits](https://www.w3.org/TR/xmlschema11-2/#rf-fractionDigits) facet is used. For instance, for a type restricted with
 ```xml
-<fractionDigits value='1'/>
+<fractionDigits value='2'/>
 ```
-
-from some other that has 
-```xml
-<fractionDigits value='3'/>
-```
-
-the output will be calculated with [`toFixed (1)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
+the output will be calculated with [`toFixed (2)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 
 ## pattern
 
