@@ -4,7 +4,7 @@ Some of them are predefined, they correspond to [built in datatypes](https://www
 
 Its main method, `stringify (value)`, maps an arbitrary non-[nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) value into the corresponding string from the type's [lexical-space](https://www.w3.org/TR/xmlschema11-2/#dt-lexical-space), or throws an error unless such conversion is possible.
 
-`XSSimpleType` and its ancestors are heavily used by [`XMLMarshaller.stringify ()`](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#stringify). Hereafter, those derived classes are described with their specific `stringify` rules.
+`XSSimpleType` and its ancestors are heavily used by [`XMLMarshaller.stringify ()`](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#stringify). In the following table, the classes are listed with their specific `stringify` rules.
 
 | Subclass | XML Types | Acceptable Values 
 | - | - | - |
