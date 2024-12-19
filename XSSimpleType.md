@@ -14,3 +14,6 @@ The main method, `stringify (value)`, maps an arbitrary non-[nullish](https://de
 | `XSSimpleTypeFloat` | [`double`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#double), [`float`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#float) | ! [isNaN()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN) |
 | `XSSimpleTypeQName` | [`QName`](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#QName) | `{localName, namespaceURI}` |
 | `XSSimpleType` | all other | non-[nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) |
+
+# Limitations
+In general, the output is not guaranteed to be valid for any possible incoming value. There is a certain functionality/performance trade-off here. For instance, `XSSimpleTypeDateTime` passes through any 10 char string as is, without spending CPU cycles to check for YYYY-MM-DD format, month number, leap year etc. The application developer is expected to supply some reasonable content. It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
