@@ -40,4 +40,15 @@ the output will be calculated with [`toFixed (1)`](https://developer.mozilla.org
 
 ## pattern
 
-Each `XSSimpleType` instance keeps the list of [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)s mentioned in all [pattern](https://www.w3.org/TR/xmlschema11-2/#rf-pattern) restricting facets up by inheritance tree.
+Each `XSSimpleType` instance keeps the list of [RegExp](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp)s mentioned in all [pattern](https://www.w3.org/TR/xmlschema11-2/#rf-pattern) restricting facets up by the inheritance tree. The `stringify (value)` method  scans through possible textual representations and returns the first one satisfying all restrictions.
+
+For instance, the base `XSSimpleTypeBoolean` outputs `true` as `true`, but its ancestor generated for SOAP 1.1's [`mustUnderstand`](https://schemas.xmlsoap.org/soap/envelope/#:~:text=attribute%20name%3D%22-,mustUnderstand,-%22%3E) attribute
+
+```xml
+<xs:simpleType>
+  <xs:restriction base="xs:boolean">
+    <xs:pattern value="0|1"/>
+  </xs:restriction>
+</xs:simpleType>
+```
+prints `1` instead.
