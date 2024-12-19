@@ -16,4 +16,8 @@ The main method, `stringify (value)`, maps an arbitrary non-[nullish](https://de
 | `XSSimpleType` | all other | non-[nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) |
 
 # Limitations
-In general, the output is not guaranteed to be valid for any possible incoming value. There is a certain functionality/performance trade-off here. For instance, `XSSimpleTypeDateTime` passes through any 10 char string as is, without spending CPU cycles to check for YYYY-MM-DD format, month number, leap year etc. The application developer is expected to supply some reasonable content. It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
+In general, the output is not guaranteed to be valid for any possible incoming value. 
+
+There is a certain functionality/performance trade-off here. The application developer is expected to supply some reasonable content.
+
+For instance, `XSSimpleTypeDateTime` passes through any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
