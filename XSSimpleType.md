@@ -2,7 +2,7 @@
 
 Some of them are predefined, they correspond to [built in datatypes](https://www.w3.org/TR/xmlschema11-2/#built-in-datatypes). Others are constructed while loading [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata). Anyway, those are internal objects mostly used by [`XMLMarshaller.stringify ()`](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller#stringify).
 
-The main method, `stringify (value)`, maps an arbitrary non-[nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `value` into the corresponding string from the type's [lexical space](https://www.w3.org/TR/xmlschema11-2/#dt-lexical-space), or throws an error unless such conversion is possible. In the base implementation, it simply calls [toString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString), but specific ancestor classes do some necessary validation and conversion.
+The main method, `stringify (value)`, maps an arbitrary non-[nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `value` into the corresponding string from the type's [lexical space](https://www.w3.org/TR/xmlschema11-2/#dt-lexical-space), or throws an error when the argument is unacceptable. In the base implementation, it simply calls [toString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString), but specific ancestor classes do some necessary validation and conversion.
 
 | Subclass | XML Types | Acceptable Values 
 | - | - | - |
