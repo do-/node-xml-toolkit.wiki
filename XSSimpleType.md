@@ -28,9 +28,7 @@ There is a certain functionality/performance trade-off here. The application dev
 
 Input strings are mentioned separately because they are considered preformatted according to [XML standards](https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/datatypes.html#dt-dt-7PropMod) (which comply to the widely supported [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) specification). In this case, no `Date` object is constructed to be serialized back, but, for the sake of performance, the value is mostly passed through, optionally trimmed down.
 
-For instance, `XSSimpleTypeDate` leaves any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. 
-
-It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated, but xml-toolkit will never try to fix any random content.
+For instance, `XSSimpleTypeDate` leaves any 10 char long string as is, without spending a CPU cycle on checking for YYYY-MM-DD format, month number, leap year etc. It's OK to supply a `dateTime` value for a `date` placeholder, the time part will be truncated based on length only, but `xml-toolkit` will never try to fix any random content.
 
 # [Restriction Facets](https://www.w3.org/TR/xmlschema11-2/#restriction) supported
 ## fractionDigits
