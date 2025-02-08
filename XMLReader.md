@@ -73,27 +73,9 @@ To drop insignificant whitespace, use the `stripSpace` option. When it's set to 
 
 ## Nodes subtree collection
 
-By default, XMLReader works in a manner similar to SAX parsers, emitting atomic objects one by one. They are [XMLNode](XMLNode)s, not just [SAXEvent](SAXEvent)s, but, once again, by default each XMLNode is only aware of its `parent`, not `children` (the `children` member is `null`, not an empty array).
+XMLReader works in a manner similar to SAX parsers, emitting a flat flow of objects. They are [XMLNode](XMLNode)s, not just [SAXEvent](SAXEvent)s, but each element is published twice: once with 'StartElement' `type`, then with 'EndElement'. In the first case, the `children` list is naturally empty, in the latter it may be filled in.
 
-To start collecting `children`, the application developer can explicitly mark the necessary set of nodes with the function passed as `collect` option. For example, for the complete DOM tree one can use
-
-```js
-collect: e => true,
-```
-
-for root element direct children (that may have sense with huge linear XML):
-
-```js
-collect: e => e.level === 1,
-```
-
-and so on.
-
-Each XMLNode conforming to the `collect` criterion will have the default `children = []`, and each XMLNode having it as `parent`:
-* will be added to that list;
-* if it's an element, it will collect its own children.
-
-Complete `children` content is available at `EndElemnt` event.
+For the sake of memory efficiency, with the `filter` / `filterElements` options in effect, `children` are collected only for nodes matching filter conditions. So, for example, parsing `<root><leaf /></root>` with `filterElements='leaf'` will yield the single leaf node pointing to the `parent` root with the empty `children` list. So it's safe to parse huge XML with millions of sibling leaves without a risk of memory overflow. But, sure, you can't have the complete DOM tree in that case.
 
 # Comparison to `XMLParser`
 
