@@ -10,7 +10,7 @@ Application code must not construct instances of this class directly. [XMLReader
 |src|string|XML source of the opening tag, from `<` to `>`|
 |parent|XMLNode|Element node parent to this one, `null` for root element|
 |level|int|`0` for root element, `parent.level + 1` otherwise|
-|children|[XMLNode]|Array of XMLNodes, for which this one is the `parent`|
+|children|[XMLNode]|Array of XMLNodes, for which this one is the `parent` (unless the node is `filter`ed out by [XMLReader](XMLReader))|
 
 # Computed Properties
 |Name|Type|Description|
