@@ -30,7 +30,6 @@ const theNode = await reader.findFirst () // `null` unless found
 |filter | (xmlNode) => true  | If set, this function is called for each [XMLNode](XMLNode) before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Unless if returns a true value, the push is skipped. Think [Array.filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)|
 |filterElements  | | Same as `filter`, but adds the condition `type='EndElement'`, so filtering only element nodes with `children` already parsed. Can be set as a string instead of function: in that case, acts like a filter on `localname`|
 |stripSpace  | `true` if `filterElements` is set, otherwise `false` | If `true`, text fragments are trimmed|
-|collect | (xmlNode) => false | If set, this function is called on each StartDocument except for self enclosed tags. If it returns true, the `children` array will be created for this node and all its subtree. When `filterElements` is set, omitted `collect` is assumed have the same value.|
 |map | (xmlNode) => any  | If set, this function is called for each [XMLNode](XMLNode) transforming it in place before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Think [Array.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)|
 # Computed properties
 |Name|Type|Description|
