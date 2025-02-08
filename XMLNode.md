@@ -28,7 +28,7 @@ Application code must not construct instances of this class directly. [XMLReader
 |isStartElement|Boolean|`type === 'StartElement'`|
 |isEndElement|Boolean|`type === 'EndElement'`|
 |isCharacters|Boolean|`type === 'Characters'`|
-|isLeaf|Boolean|`true` iif `children` is guaranteed to be void: so `isSelfEnclosed` or not an element|
+|isLeaf|Boolean|`true` iif `children` is guaranteed to be void: so the node `isSelfEnclosed` or not an element at all|
 
 # Methods
 ## `detach`
