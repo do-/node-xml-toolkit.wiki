@@ -1,7 +1,7 @@
 `XMLPrinter` is a utility class for generating limited size balanced fragments of well formed XML text using a minimalistic API.
 
 ```js
-const {XMLParser} = require ('xml-toolkit')
+const {XMLPrinter} = require ('xml-toolkit')
 
 const xp = new XMLPrinter ({
 //  decl: {encoding: 'UTF-8', standalone: 1},
