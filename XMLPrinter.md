@@ -20,7 +20,7 @@ const xml = xp
 	.closeElement ()
 	.openElement ('leaf').closeElement ()
 .closeElement ()
-.txt
+.text
 ```
 
 # Description
