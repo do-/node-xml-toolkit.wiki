@@ -4,7 +4,7 @@ It isn't a complete WS client or server as it hasn't any ability to actually sen
 
 What `SOAP11` do exactly is:
 * composing the SOAP XML text (basically serializing data objects with [[XMLMarshaller]] according to the XML Schema)
-* setting the HTTP request headers, including the one named `SOAPAction`.
+* setting the HTTP request headers, including the one named `SOAPAction` (guessing it from `binding`'s or `portType`'s `operation` with the corresponding `name`).
 
 ```js
 const http = require ('http')
