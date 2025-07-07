@@ -43,6 +43,21 @@ But how to represent data for elements with both attributes and text content? In
 {Request: {Id: 1, null: 'HELO'}} // <Request Id="1">HELO</Request>
 ```
 
+### Polymorphism with `xsi:type`
+
+Sometimes, the element name is not enough to choose the right complex type, you have to point it explicitly with the `xsi:type` attribute. In xml-toolkit, `Symbol.for ('type')` can be used in such situations:
+
+```js
+AppData: {
+  data: {
+    [Symbol.for ('type')]: 'TheSpecialRequest',
+    id:    123456,
+    count: 1,
+    page:  1
+  }
+}
+```
+
 ### Dealing with wildcards
 
 Some schemata (like [SOAP 1.1](https://schemas.xmlsoap.org/soap/envelope/)) contain `any` and `anyAttribute` [wildcards](https://www.w3.org/TR/xmlschema11-1/#Wildcards) corresponding to XML fragments of unknown structure.
