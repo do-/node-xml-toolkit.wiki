@@ -48,6 +48,12 @@ await new Promise ((ok, fail) => {
 })
 ```
 
+### Synchronous vs. Asynchronous Mode
+
+Based on whether the `out` option was passed to the constructor, the `stringify ()` method's semantics differs sligthtly:
+
+* with no `out` option set, 
+
 ### Scalars
 
 [Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) values are represented either with no text at all (for [`minOccurs="0"`](https://www.w3.org/TR/xmlschema11-1/#Particle_details)) or with [`xsi:nil`](https://www.w3.org/TR/xmlschema11-1/#xsi_nil) attribute, according to the schema definition.
