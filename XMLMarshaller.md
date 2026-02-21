@@ -56,7 +56,7 @@ Based on whether the `out` option was passed to the constructor, the `stringify 
 * when the `out` option is provided, it must be a [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) where the XML content is written to, so `stringify ()` returns `undefined` (unless an error is thrown) and it's up to the API consumer to watch for the `'finish'` or `'close'` event.
 
 ### Arrays and Readable Streams
-Schema elements with `maxOccurs > 1` transform arrays into series of sibling tags:
+Schema elements with `maxOccurs > 1` act like placeholders transforming [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)s into series of sibling tags:
 ```
 [
   {Order: {amount: 1, price: 2.34}},
