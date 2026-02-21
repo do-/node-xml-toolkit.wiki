@@ -57,6 +57,14 @@ Based on whether the `out` option was passed to the constructor, the `stringify 
 
 ### Arrays and Readable Streams
 
+```
+[
+  {Order: {amount: 1, price: 2.34}},
+  {Order: {amount: 2, price: 1.60}},
+]
+<Order amount="1" price="2.34"/>
+<Order amount="2" price="1.60"/>
+```
 ### Scalars
 
 [Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) values are represented either with no text at all (for [`minOccurs="0"`](https://www.w3.org/TR/xmlschema11-1/#Particle_details)) or with [`xsi:nil`](https://www.w3.org/TR/xmlschema11-1/#xsi_nil) attribute, according to the schema definition.
