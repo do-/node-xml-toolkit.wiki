@@ -52,7 +52,8 @@ await new Promise ((ok, fail) => {
 
 Based on whether the `out` option was passed to the constructor, the `stringify ()` method's semantics differs sligthtly:
 
-* with no `out` option set, 
+* with no `out` option set, the serialization is totally synchronous and the resulting XML is returned as the `stringify ()` result;
+*
 
 ### Scalars
 
