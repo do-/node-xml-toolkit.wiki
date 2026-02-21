@@ -1,4 +1,4 @@
-`XMLStreamPrinter` is a stream mode XML generator with [`XMLPrinter`](XMLPrinter)'s API.
+`XMLStreamPrinter` is a stream mode XML generator.
 
 ```js
 const fs = require ('node:fs')
