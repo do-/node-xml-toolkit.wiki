@@ -1,1 +1,1 @@
-`XMLStreamPrinter`
+`XMLStreamPrinter` is a stream mode XML generator with [`XMLPrinter`](XMLPrinter)'s API.
