@@ -66,6 +66,18 @@ Schema elements with `maxOccurs > 1` act like placeholders transforming [Array](
 <Order amount="1" price="2.34"/>
 <Order amount="2" price="1.60"/>
 ```
+
+In streaming mode (see the previous section), [Readable streams](https://nodejs.org/docs/latest/api/stream.html#readable-streams) may be used along with arrays:
+
+```
+Readable.from ([
+  {Order: {amount: 1, price: 2.34}},
+  {Order: {amount: 2, price: 1.60}},
+])
+```
+
+This makes sense when generating huge, but almost flat XML documents from large datasets.
+
 ### Scalars
 
 [Nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) values are represented either with no text at all (for [`minOccurs="0"`](https://www.w3.org/TR/xmlschema11-1/#Particle_details)) or with [`xsi:nil`](https://www.w3.org/TR/xmlschema11-1/#xsi_nil) attribute, according to the schema definition.
