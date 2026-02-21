@@ -2,9 +2,7 @@
 
 The conception is based on EclipseLink MOXy's [Marshaller](https://eclipse.dev/eclipselink/documentation/4.0/moxy/moxy.html#JAXBJSON002) features related to JSON Documents.
 
-# Instance methods
-
-## stringify
+# Constructor
 
 ```js
 // const fs = require ('node:fs')
@@ -23,7 +21,13 @@ const m = xs.createMarshaller (localName, namespaceURI
 //  encodeLineBreaks: false,
 // })
 )
+```
 
+# Instance methods
+
+## stringify
+
+```js
 const xml = m.stringify (data /*, {
 // localName   : 'otherThanDataRootKey', 
 // declaration : {encoding: 'UTF-5'},
