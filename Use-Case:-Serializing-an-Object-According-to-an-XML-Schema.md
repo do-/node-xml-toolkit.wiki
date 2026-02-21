@@ -74,7 +74,7 @@ The invalid XML may occur as a result of incorrectly prepared `data`: `choice` a
 
 ## What does "-ta" mean in "schemata"?
 
-This the Greek plural ending. The word _"schemata"_ is plural for _"schema"_, in Greek and in English.
+This is the Greek plural ending. The word _"schemata"_ is plural for _"schema"_, in Greek and in English.
 
 In `xml-toolkit`:
 * [XMLSchema](XMLSchema) represents a single target namespace;
