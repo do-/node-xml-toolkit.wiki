@@ -48,12 +48,12 @@ await new Promise ((ok, fail) => {
 })
 ```
 
-### Synchronous vs. Asynchronous Mode
+### Synchronous vs. Streaming Mode
 
 Based on whether the `out` option was passed to the constructor, the `stringify ()` method's semantics differs sligthtly:
 
-* with no `out` option set, the serialization is totally synchronous and the resulting XML is returned as the `stringify ()` result;
-*
+* with no `out` option set, the serialization is totally synchronous and the resulting XML is the `stringify ()` return value;
+* when the `out` option is provided, it must be a [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) where the XML content is written to, so `stringify ()` returns `undefined` (unless an error is thrown) and it's up to the API consumer to watch for the 'finish' or 'close' event.
 
 ### Scalars
 
