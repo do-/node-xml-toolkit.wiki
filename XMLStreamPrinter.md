@@ -29,4 +29,6 @@ out.end ()
 ```
 
 The API is almost the same as [`XMLPrinter`](XMLPrinter)'s (see there for details). Only differences are:
-* a [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) must be provided as the `out` constructor option
+* a [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) must be provided as the `out` constructor option;
+* no `text` property is available;
+* 
