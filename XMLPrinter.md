@@ -1,6 +1,6 @@
 `XMLPrinter` is a utility class for generating limited size balanced fragments of well formed XML text using a minimalistic API.
 
-For generating large XML, the cousin [`XMLStreamPrinter`](XMLStreamPrinter) class is provided.
+For producing large XML, the cousin [`XMLStreamPrinter`](XMLStreamPrinter) class is provided.
 
 ```js
 const {XMLPrinter} = require ('xml-toolkit')
