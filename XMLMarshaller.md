@@ -40,14 +40,11 @@ const xml = m.stringify (data
 
 // `out` option set: writing to a stream
 await new Promise ((ok, fail) => {
-
   out.on ('error', fail)
   out.on ('close', ok)
-
   m.stringify (data 
     //, {declaration : {encoding: 'UTF-5'}}
   )
-
 })
 ```
 
