@@ -13,7 +13,7 @@ const xp = new XMLStreamPrinter ({
 //  encodeLineBreaks: false,
 })
 
-const xml = xp
+xp
 .openElement ('outer')
 	.writeAttribute ('id', '1')
 	.openElement ('inner')
@@ -21,5 +21,4 @@ const xml = xp
 	.closeElement ()
 	.openElement ('leaf').closeElement ()
 .closeElement ()
-.text
 ```
