@@ -23,6 +23,8 @@ const m = xs.createMarshaller (localName, namespaceURI
 )
 ```
 
+The 3rd, optional, argument is the bag of options for 
+
 # Instance methods
 
 ## stringify
