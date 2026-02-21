@@ -176,6 +176,7 @@ There are perfectly reliable external tools for XML validation: for instance,
   * [NamespacePrefixesMap](NamespacePrefixesMap)
   * [SOAPFault](SOAPFault)
   * [XMLPrinter](XMLPrinter)
+  * [XMLStreamPrinter](XMLStreamPrinter)
 
 # References
 * W3C specifications
