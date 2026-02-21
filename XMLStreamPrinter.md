@@ -1,10 +1,13 @@
 `XMLStreamPrinter` is a stream mode XML generator with [`XMLPrinter`](XMLPrinter)'s API.
 
 ```js
+const fs = require ('node:fs')
+out = fs.createWriteStream ('out.xml')
+
 const {XMLStreamPrinter} = require ('xml-toolkit')
 
 const xp = new XMLStreamPrinter ({
-//  out: 
+//  out,
 //  decl: {encoding: 'UTF-8', standalone: 1},
 //  space: 2, 
 //  attrSpace: 1, 
@@ -21,4 +24,5 @@ xp
 	.closeElement ()
 	.openElement ('leaf').closeElement ()
 .closeElement ()
+out.end ()
 ```
