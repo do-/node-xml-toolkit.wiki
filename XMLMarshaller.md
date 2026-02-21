@@ -24,8 +24,8 @@ const m = xs.createMarshaller (localName, namespaceURI
 ```
 
 The 3rd, optional, argument is the bag of options for:
-* either an [XMLStreamPrinter](XMLStreamPrinter) instance (with the `out` provided)
-* or [XMLPrinter](XMLPrinter) (without one)
+* either an [XMLStreamPrinter](XMLStreamPrinter) instance (with the `out` provided);
+* or [XMLPrinter](XMLPrinter) (without one).
 
 
 # Instance methods
