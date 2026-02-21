@@ -33,6 +33,7 @@ The 3rd, optional, argument is the bag of options for:
 ## stringify
 
 ```js
+// appending a string, the result is available immediately
 const xml = m.stringify (data /*
 //, {
 // localName   : 'otherThanDataRootKey', 
