@@ -33,13 +33,22 @@ The 3rd, optional, argument is the bag of options for:
 ## stringify
 
 ```js
-// appending a string, the result is available immediately
-const xml = m.stringify (data /*
-//, {
-// localName   : 'otherThanDataRootKey', 
-// declaration : {encoding: 'UTF-5'},
-//}
+// no `out` option: appending a string, the result is available immediately
+const xml = m.stringify (data
+//, {declaration : {encoding: 'UTF-5'}}
 )
+
+// `out` option set: writing to a stream
+await new Promise ((ok, fail) => {
+
+  out.on ('error', fail)
+  out.on ('close', ok)
+
+  m.stringify (data 
+    //, {declaration : {encoding: 'UTF-5'}}
+  )
+
+})
 ```
 
 ### Scalars
