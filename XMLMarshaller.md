@@ -28,10 +28,12 @@ const m = xs.createMarshaller (localName, namespaceURI
 ## stringify
 
 ```js
-const xml = m.stringify (data /*, {
+const xml = m.stringify (data /*
+//, {
 // localName   : 'otherThanDataRootKey', 
 // declaration : {encoding: 'UTF-5'},
-}*/)
+//}
+)
 ```
 
 ### Scalars
