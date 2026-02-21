@@ -7,9 +7,22 @@ The conception is based on EclipseLink MOXy's [Marshaller](https://eclipse.dev/e
 ## stringify
 
 ```js
+// const fs = require ('node:fs')
+// out = fs.createWriteStream ('out.xml')
+
 const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
 
-const m = xs.createMarshaller (localName, namespaceURI)
+const m = xs.createMarshaller (localName, namespaceURI
+//, {
+//  out,
+//  decl: {encoding: 'UTF-8', standalone: 1},
+//  space: 2, 
+//  attrSpace: 1, 
+//  EOL: '\n',
+//  level: 0, 
+//  encodeLineBreaks: false,
+// })
+)
 
 const xml = m.stringify (data /*, {
 // localName   : 'otherThanDataRootKey', 
