@@ -27,3 +27,5 @@ xp
 
 out.end ()
 ```
+
+The API is almost the same as [`XMLPrinter`](XMLPrinter)'s (see there for details).
