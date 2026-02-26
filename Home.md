@@ -183,6 +183,7 @@ There are perfectly reliable external tools for XML validation: for instance,
   * [XML](https://www.w3.org/TR/xml/)
   * [DOM](https://www.w3.org/TR/WD-DOM/)
   * [Namespaces in XML](https://www.w3.org/TR/xml-names/)
+    * James Clark's [explanation](http://www.jclark.com/xml/xmlns.htm)
   * XML Schema Definition Language
     * [Part 1: Structures](https://www.w3.org/TR/xmlschema11-1/)
     * [Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
