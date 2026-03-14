@@ -56,7 +56,7 @@ Here:
   * and the `map` option requiring the [XMLNode.toObject](XMLNode.toObject) transformation;
 * the `process` method implicitly creates an [XMLLexer](XMLLexer) instance, performs all the necessary piping and produces the desired object mode readable stream.
 
-If an [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) is provided as the 'xs' option, the content is checked tag by tag and, in case of a validation error, the stream is [destroy](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)ed.
+If an [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) is provided as the `xs` option, the content is checked tag by tag and, in case of a validation issue, the stream gets [destroy](https://nodejs.org/docs/latest/api/stream.html#readabledestroyerror)ed with the corresponding error.
 
 # Q&A
 ## How to alter field names?
