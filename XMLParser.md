@@ -30,7 +30,7 @@ for (const element of document.detach ().children) {
 |useEntities | `true`  | If `true`, the [EntityResolver](EntityResolver) is in use, otherwise `&...;` may occur in output|
 |useNamespaces | `true`  | If `true`, all element attributes are scanned for `xmlns...` prefixes|
 |stripSpace  | `true` | If `true`, text fragments are trimmed|
-|xs  | `undefined` | [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) used for validation (is set) |
+|xs  | `undefined` | [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) used for validation (if set) |
 
 # Methods
 ## `process (src)`
