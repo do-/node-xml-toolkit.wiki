@@ -16,7 +16,7 @@ along with various tools for writing well formed XML: [according to a schema](ht
 npm install xml-toolkit
 ```
 
-# Using
+# Usage
 * [Parsing a small file completely](XMLParser) (optionally validating)
 
 ```js
