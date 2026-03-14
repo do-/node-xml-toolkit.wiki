@@ -4,7 +4,7 @@ More precisely, it's a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaSc
 
 This class has two basic purposes:
 
-1) to produce [XMLMarshaller](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) instances for translating data objects into valid XML documents according to a given XML Schema:
+1) to produce [XMLMarshaller](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) instances for printing valid XML based on plain data objects:
 
 ```js
 const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
@@ -18,7 +18,7 @@ const m = xs.createMarshaller (
 const xml = m.stringify (data)
 ```
 
-2) To represent an XML Schema for validation while parsing:
+2) To represent an XML Schema for validation while parsing incoming XML:
 
 ```js
 const xs  = new XMLSchemata ('business_data.xsd')
