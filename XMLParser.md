@@ -16,6 +16,7 @@ const {XMLParser, XMLSchemata} = require ('xml-toolkit')
 
 const xml    = fs.readFileSync ('doc.xml')
 // const xs  = new XMLSchemata ('schema.xsd')
+
 const parser = new XMLParser  ({
 // xs,
 })
