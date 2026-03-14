@@ -19,6 +19,9 @@ The main goal is to transfrorm `xmlSource`, a readable utf8 bytes stream represe
 }
 //...
 ```
+
+Optionally, you may have an XML schema to validate incoming records on the fly.
+
 # Basic Solution
 ```js
 const {XMLReader, XMLNode, XMLSchemata} = require ('xml-toolkit')
