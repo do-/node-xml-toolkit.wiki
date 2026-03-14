@@ -21,9 +21,12 @@ The main goal is to transfrorm `xmlSource`, a readable utf8 bytes stream represe
 ```
 # Basic Solution
 ```js
-const {XMLReader, XMLNode} = require ('xml-toolkit')
+const {XMLReader, XMLNode, XMLSchemata} = require ('xml-toolkit')
+
+// const xs  = new XMLSchemata ('schema.xsd')
 
 const records = new XMLReader ({
+// xs,  
   filterElements : 'Record', 
   map            : XMLNode.toObject ({})
 }).process (xmlSource)
