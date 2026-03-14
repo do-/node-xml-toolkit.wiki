@@ -17,7 +17,7 @@ npm install xml-toolkit
 ```
 
 # Using
-* [Parsing a small file completely](XMLParser)
+* [Parsing a small file completely](XMLParser) (optionally validating by schema)
 
 ```js
 const fs = require ('fs')
