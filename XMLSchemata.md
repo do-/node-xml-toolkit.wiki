@@ -2,7 +2,9 @@
 
 More precisely, it's a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) of target namespace URIs to corresponding [XMLSchema](XMLSchema) objects, with some additional fields and methods.
 
-The sole purpose of this class is to produce [XMLMarshaller](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) instances for translating data objects into valid XML documents according to a given XML Schema.
+This class has two basic purposes:
+
+1) to produce [XMLMarshaller](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) instances for translating data objects into valid XML documents according to a given XML Schema:
 
 ```js
 const xs = new XMLSchemata ('wsdl_related_stuff.xsd')
@@ -16,7 +18,13 @@ const m = xs.createMarshaller (
 const xml = m.stringify (data)
 ```
 
-Validating existing XML content is not supported, as of yet.
+2) To represent an XML Schema for validation while parsing:
+
+```js
+const xs  = new XMLSchemata ('business_data.xsd')
+const p   = new XMLParser ({xs})
+const doc = XMLNode.toObject () (p.process (xml))
+```
 
 # Constructor
 
