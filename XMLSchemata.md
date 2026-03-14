@@ -21,9 +21,11 @@ const xml = m.stringify (data)
 2) To represent an XML Schema for validation while parsing incoming XML:
 
 ```js
-const xs  = new XMLSchemata ('business_data.xsd')
-const p   = new XMLParser ({xs})
-const doc = XMLNode.toObject () (p.process (xml))
+const xs     = new XMLSchemata ('business_data.xsd')
+
+const parser = new XMLParser ({xs})
+
+const data   = XMLNode.toObject () (parser.process (xml))
 ```
 
 # Constructor
