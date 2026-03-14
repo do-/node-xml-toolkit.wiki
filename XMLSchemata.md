@@ -1,7 +1,5 @@
 `XMLSchemata` is a class representing a complete set of [XMLSchema](https://github.com/do-/node-xml-toolkit/wiki/XMLSchema) instances, with all [import](https://www.w3.org/TR/xmlschema11-1/#composition-schemaImport)s resolved.
 
-More precisely, it's a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) of target namespace URIs to corresponding [XMLSchema](XMLSchema) objects, with some additional fields and methods.
-
 This class has two basic purposes:
 
 1) to produce [XMLMarshaller](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) instances for printing valid XML based on plain data objects:
@@ -27,6 +25,8 @@ const parser = new XMLParser ({xs})
 
 const data   = XMLNode.toObject () (parser.process (xml))
 ```
+
+Technically, it's a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) of target namespace URIs to corresponding [XMLSchema](XMLSchema) objects, with some additional fields and methods.
 
 # Constructor
 
