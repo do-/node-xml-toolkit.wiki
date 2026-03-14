@@ -12,10 +12,13 @@ In application code, it may be convenient not to use raw [XMLNode](XMLNode), but
 
 ```js
 const fs = require ('fs')
-const {XMLParser} = require ('xml-toolkit')
+const {XMLParser, XMLSchemata} = require ('xml-toolkit')
 
 const xml    = fs.readFileSync ('doc.xml')
-const parser = new XMLParser  ({...options})
+// const xs  = new XMLSchemata ('schema.xsd')
+const parser = new XMLParser  ({
+// xs,
+})
 
 const document = parser.process (xml)
 
