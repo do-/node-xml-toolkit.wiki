@@ -2,6 +2,8 @@
 
 It takes the source XML text in the form of a String (that must be loaded entirely) and gives out an [XMLNode](XMLNode) instance representing  its root (aka document) node with all hierarchy filled in.
 
+If an [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) is provided as the `xs` option, the content is additionally validated against it.
+
 Elements and text/CDATA nodes are present in the output, all other (comments, prolog/processing instructions and exotic stuff like DTD) are ignored.
 
 In application code, it may be convenient not to use raw [XMLNode](XMLNode), but somehow normalize it with:
