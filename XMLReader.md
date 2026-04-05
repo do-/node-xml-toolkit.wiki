@@ -13,7 +13,9 @@ XMLReader is
 ```js
 const {XMLReader} = require ('xml-toolkit')
 
-const reader = new XMLReader ({...options}).process (readableStreamOrStringOrBuffer)
+const reader = new XMLReader ({...options})
+//.on ('validation-message', s => console.log (s))
+  .process (readableStreamOrStringOrBuffer)
 
 // scanning through the content:
 for await (const e of reader) console.log (e)
