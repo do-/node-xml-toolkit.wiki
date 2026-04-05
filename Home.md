@@ -32,6 +32,8 @@ const parser = new XMLParser  ({
 
 const document = parser.process (xml)
 
+// console.log (parser.validationMessages)
+
 for (const element of document.detach ().children) {
   console.log (element.attributes)
 }
