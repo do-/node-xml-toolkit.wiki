@@ -7,6 +7,11 @@ It centralizes:
 
 # Usage
 
+## Localization
+```js
+XMLMessages.VOCABULARY.set('XVC-00005', 'Отсутствует обязательный атрибут: "%s"')
+```
+
 ## In a Validator
 ```js
 if (!node.attributes.has('id')) {
@@ -24,11 +29,6 @@ process.on('uncaughtException', err => {
     throw err
   }
 })
-```
-
-## Localization Hook (advanced)
-```js
-XMLMessages.VOCABULARY.set('XVC-00005', 'Отсутствует обязательный атрибут: "%s"')
 ```
 
 ---
