@@ -5,6 +5,24 @@ It centralizes:
 * message formatting with argument substitution,
 * error object creation with debug metadata.
 
+# Static Methods
+
+## `format(args)`
+
+Formats an error message by substituting arguments into the template.
+
+| Param | Type | Description |
+|-------|------|-------------|
+| `args` | `Array` | `[code, ...substitutions]` — error code followed by values for `%s`, `%i`, `%j` etc. |
+
+**Returns**: `string` — formatted message with code prefix.
+
+**Example**:
+```js
+XMLMessages.format(['XVS-00004', 'abc', 3, 2])
+// → 'XVS-00004 The value \'abc\' has the length 3, which exceeds the allowed maximum of 2'
+```
+
 # Error Code Vocabulary
 
 All messages are stored in `XMLMessages.VOCABULARY` — a `Map<code, template>`.
