@@ -9,19 +9,19 @@ It centralizes:
 
 ## Localization
 ```js
-XMLMessages.VOCABULARY.set('XVC-00005', `Il manque l'attribut obligatiore: "%s"`)
+XMLMessages.VOCABULARY.set ('XVC-00005', `Il manque l'attribut obligatiore: "%s"`)
 ```
 
 ## In a Validator
 ```js
 if (!node.attributes.has('id')) {
-  XMLMessages.raise(['XVC-00005', 'id'])
+  XMLMessages.raise (['XVC-00005', 'id'])
 }
 ```
 
 ## Custom Error Handler
 ```js
-process.on('uncaughtException', err => {
+process.on ('uncaughtException', err => {
   if (err.args?.[0]?.startsWith('XVS-')) {
     // Handle simple type validation errors specially
     logger.warn('Data validation failed:', err.message)
