@@ -31,20 +31,6 @@ process.on ('uncaughtException', err => {
 })
 ```
 
----
-
-## # Extending the Vocabulary
-
-To add custom error codes:
-
-```js
-// In your application initialization
-XMLMessages.VOCABULARY.set('APP-00001', 'Custom business rule violated: %s')
-
-// Later usage
-XMLMessages.raise(['APP-00001', 'Order total exceeds limit'])
-
-
 # Static Methods
 
 ## `format(args)`
