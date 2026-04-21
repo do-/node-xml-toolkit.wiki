@@ -73,7 +73,7 @@ When at least one listener is attached to any of these events, `XMLReader` switc
 Emitted when XML Schema validation produces a message (warning or error). Handler receives a string with position and description.
 
 ```js
-reader.on('validation-message', msg => console.warn('Schema:', msg))
+reader.on ('validation-message', msg => console.warn ('Schema:', msg))
 ```
 
 ## Standard Stream Events
