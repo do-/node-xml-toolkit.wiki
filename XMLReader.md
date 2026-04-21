@@ -61,12 +61,10 @@ Returns `null` if end of XML (`EndDocument` event) reached without any node foun
 
 Throws an error if some [SAX event type](SAXEvent#event-types) listener was set prior to calling `findFirst`.
 
-
-
 # Events
 
 ## SAX Events
-All event types from `SAXEvent.TYPES` are supported:
+All event types from [`SAXEvent.TYPES`](https://github.com/do-/node-xml-toolkit/wiki/SAXEvent) are supported:
 * `START_ELEMENT`, `END_ELEMENT`, `CHARACTERS`, `START_DOCUMENT`, `END_DOCUMENT`, etc.
 
 When at least one listener is attached to any of these events, `XMLReader` switches to SAX mode (`isSAX === true`) and emits events instead of pushing to the readable stream.
