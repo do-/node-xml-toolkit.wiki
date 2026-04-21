@@ -24,12 +24,6 @@ if (e.type === SAXEvent.TYPES.START_ELEMENT && e.isSelfEnclosed)
 |-|-|-|
 |writeAttributesToMap (map)||Fills in the provided `map` with **raw** `attributes` content. To decode entities etc., use [AttributesMap](AttributesMap)|
 
-# Members
-|Name|Type|Description|
-|-|-|-|
-|src|string|The original string, unparsed|
-|_afterName|int|For element tags, some position after the name, before the first attribute (if any)|
-
 # Event types
 
 This list is loosely based on [JSR-000173](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/).
