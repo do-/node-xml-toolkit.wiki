@@ -62,6 +62,8 @@ Returns `null` if end of XML (`EndDocument` event) reached without any node foun
 Throws an error if some [SAX event type](SAXEvent#event-types) listener was set prior to calling `findFirst`.
 
 # Events
+## Standard Stream Events
+* `error`, `data`, `finish`, `close` — inherited from [`Transform`](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform).
 
 ## SAX Events
 All event types from [`SAXEvent.TYPES`](https://github.com/do-/node-xml-toolkit/wiki/SAXEvent#event-types) are supported:
@@ -75,9 +77,6 @@ Emitted when XML Schema validation produces a message (warning or error). Handle
 ```js
 reader.on ('validation-message', msg => console.warn ('Schema:', msg))
 ```
-
-## Standard Stream Events
-* `error`, `data`, `finish`, `close` — inherited from `Transform`.
 
 # Data transformation
 ## Event substitution
