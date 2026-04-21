@@ -5,6 +5,8 @@ It centralizes:
 * message formatting with argument substitution,
 * error object creation with debug metadata.
 
+The standard [util.format](https://nodejs.org/docs/latest/api/util.html#utilformatformat-args) is used as a template system.
+
 # Usage
 
 ## Localization
