@@ -9,7 +9,7 @@ It centralizes:
 
 ## Localization
 ```js
-XMLMessages.VOCABULARY.set('XVC-00005', 'Отсутствует обязательный атрибут: "%s"')
+XMLMessages.VOCABULARY.set('XVC-00005', `Il manque l'attribut obligatiore: "%s"`)
 ```
 
 ## In a Validator
