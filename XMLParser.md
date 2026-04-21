@@ -40,6 +40,12 @@ for (const element of document.detach ().children) {
 |stripSpace  | `true` | If `true`, text fragments are trimmed|
 |xs  | `undefined` | [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) used for validation (if provided) |
 
+# Properties
+| Name | Type | Description |
+|------|------|-------------|
+| `validationMessages` | `Array<string>` | Array of validation messages (warnings/errors) collected during parsing. Populated only if `xs` option was provided. Safe to inspect after `process()` completes. |
+| `document` | `XMLNode` \| `null` | Reference to the root node returned by `process()`. May be `null` if source was empty or contained no root element. |
+
 # Methods
 ## `process (src)`
 
