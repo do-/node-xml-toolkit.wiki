@@ -25,7 +25,10 @@ const parser = new XMLParser  ({
 
 const document = parser.process (xml)
 
-// console.log (parser.validationMessages)
+// Check for validation messages (if xs was provided)
+if (parser.validationMessages.length > 0) {
+  console.warn('Validation issues:', parser.validationMessages)
+}
 
 for (const element of document.detach ().children) {
   console.log (element.attributes)
