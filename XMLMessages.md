@@ -5,6 +5,46 @@ It centralizes:
 * message formatting with argument substitution,
 * error object creation with debug metadata.
 
+# Usage
+
+## In a Validator
+```js
+if (!node.attributes.has('id')) {
+  XMLMessages.raise(['XVC-00005', 'id'])
+}
+```
+
+## Custom Error Handler
+```js
+process.on('uncaughtException', err => {
+  if (err.args?.[0]?.startsWith('XVS-')) {
+    // Handle simple type validation errors specially
+    logger.warn('Data validation failed:', err.message)
+  } else {
+    throw err
+  }
+})
+```
+
+## Localization Hook (advanced)
+```js
+XMLMessages.VOCABULARY.set('XVC-00005', 'Отсутствует обязательный атрибут: "%s"')
+```
+
+---
+
+## # Extending the Vocabulary
+
+To add custom error codes:
+
+```js
+// In your application initialization
+XMLMessages.VOCABULARY.set('APP-00001', 'Custom business rule violated: %s')
+
+// Later usage
+XMLMessages.raise(['APP-00001', 'Order total exceeds limit'])
+
+
 # Static Methods
 
 ## `format(args)`
