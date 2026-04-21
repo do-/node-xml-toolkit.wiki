@@ -33,6 +33,7 @@ const theNode = await reader.findFirst () // `null` unless found
 |filterElements  | | Same as `filter`, but adds the condition `type='EndElement'`, so filtering only element nodes with `children` already parsed. Can be set as a string instead of function: in that case, acts like a filter on `localname`|
 |stripSpace  | `true` if `filterElements` is set, otherwise `false` | If `true`, text fragments are trimmed|
 |map | (xmlNode) => any  | If set, this function is called for each [XMLNode](XMLNode) transforming it in place before [`push`](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)ing it out. Think [Array.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)|
+| `xs` | `null` | Reference to an XML Schema definition object. Enables schema validation; validation messages are emitted via `validation-message` event. |
 # Computed properties
 |Name|Type|Description|
 |-|-|-|
