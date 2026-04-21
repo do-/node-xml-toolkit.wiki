@@ -23,6 +23,30 @@ XMLMessages.format(['XVS-00004', 'abc', 3, 2])
 // → 'XVS-00004 The value \'abc\' has the length 3, which exceeds the allowed maximum of 2'
 ```
 
+## `raise(args)`
+
+Creates and throws an `Error` with formatted message and debug metadata.
+
+| Param | Type | Description |
+|-------|------|-------------|
+| `args` | `Array` | Same as for `format()` |
+
+**Throws**: `Error` with properties:
+| Property | Type | Description |
+|----------|------|-------------|
+| `message` | `string` | Formatted error text (code + description) |
+| `args` | `Array` | Original arguments array (for debugging/logging) |
+
+**Example**:
+```js
+try {
+  XMLMessages.raise(['XVC-00005', 'id'])
+} catch (e) {
+  console.log(e.message)  // 'XVC-00005 Missing required attribute: "id"'
+  console.log(e.args)     // ['XVC-00005', 'id']
+}
+```
+
 # Error Code Vocabulary
 
 All messages are stored in `XMLMessages.VOCABULARY` — a `Map<code, template>`.
