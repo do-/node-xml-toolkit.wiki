@@ -37,8 +37,6 @@ const xs = new XMLSchemata ('wsdl_related_stuff.xsd') // or some.wsdl
 This loads XML schemata starting with the provided file and then hierarchically by `import` elements.
 
 ### Limitations
-
-* `import` is supported, but `include` is not yet;
 * only relative paths are supported as `schemaLocation`s.
 
 # Instance Methods
