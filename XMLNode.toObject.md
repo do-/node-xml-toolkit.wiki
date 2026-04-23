@@ -111,10 +111,9 @@ If the document was obtained by parsing in context of an XML schema, single elem
 <MyElement> <id>1</id> </MyElement>    ->                {id: ["1"]}  // default
 ```
 
-
 ### Singletons
 
-Each child element is treated the same way as the top one, except for it is always added as key-value pair in the content object representing its parent:
+Single elements without an explicit sampling potention (`maxOccurs="1"` or not at all covered by a schema) are represented in a manner similar to attributes:
 
 ```
 <MyElement><id>1</id></MyElement>    ->    {MyElement: {id: "1"}} // wrap: true
