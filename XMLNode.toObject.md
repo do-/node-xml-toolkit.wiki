@@ -94,6 +94,26 @@ XML elements with both text content and attibutes/child elements cannot be proce
 
 ## Nested elements
 
+### Multiple values
+
+Each sequence of nodes with the same name and same parent are translated into a single key-value pair, where the key is their common name and the value is the array of their content representations:
+
+```
+<MyElement> <id>1</id> <id>2</id> </MyElement>    ->    {MyElement: {id: ["1", "2"]}} // wrap: true
+<MyElement> <id>1</id> <id>2</id> </MyElement>    ->                {id: ["1", "2"]}  // default
+```
+
+If the document was obtained by parsing in context of an XML schema, single elements decalred with `maxOccurs` more than `1` are too translated into array values:
+
+```
+// <xsd:element name="id" maxOccurs="unbounded">
+<MyElement> <id>1</id> </MyElement>    ->    {MyElement: {id: ["1"]}} // wrap: true
+<MyElement> <id>1</id> </MyElement>    ->                {id: ["1"]}  // default
+```
+
+
+### Singletons
+
 Each child element is treated the same way as the top one, except for it is always added as key-value pair in the content object representing its parent:
 
 ```
@@ -103,16 +123,6 @@ Each child element is treated the same way as the top one, except for it is alwa
 
 So, for instance, child elements with text content give out same results as attributes.
 
-### Multiple values
-
-Sequence of nodes with the same name and same parent are translated into one key-value pair, where the key is their name and the value is the array of their content representations:
-
-```
-<MyElement> <id>1</id> <id>2</id> </MyElement>    ->    {MyElement: {id: ["1", "2"]}} // wrap: true
-<MyElement> <id>1</id> <id>2</id> </MyElement>    ->                {id: ["1", "2"]}  // default
-```
-
-Arrays are generated only for multiple homonymous children. There is no way to force the transformer to expose some single valued field as an array.
 
 # Notes
 ## Scalars
