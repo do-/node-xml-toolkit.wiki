@@ -96,7 +96,7 @@ XML elements with both text content and attibutes/child elements cannot be proce
 
 ### Multiple values
 
-Each sequence of nodes with the same name and same parent is translated into a single key-value pair, where the key is their common name and the value is the array of their content representations:
+Each sequence of eponymic nodes with and same parent is translated into a key-value pair, where the key is the nodes' common name and the value is the array of their content representations:
 
 ```
 <MyElement> <id>1</id> <id>2</id> </MyElement>    ->    {MyElement: {id: ["1", "2"]}} // wrap: true
