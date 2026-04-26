@@ -143,7 +143,7 @@ req.end();
 
 ## 💡 Motivation
 
-Node.js lacks built-in XML tooling comparable to Java's JAXB/JAX-WS. While many pure-JS XML modules exist, `node-xml-toolkit` was created to deliver:
+Node.js lacks built-in XML tooling comparable to Java's [JAXB](https://javaee.github.io/jaxb-v2/)/[JAX-WS](https://javaee.github.io/metro-jax-ws/). While many pure-JS XML modules exist, `node-xml-toolkit` was created to deliver:
 
 - ✅ Minimal computing resources  
 - ✅ Minimal application code  
