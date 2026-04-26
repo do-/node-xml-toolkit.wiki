@@ -18,7 +18,7 @@
 - 🧠 **Memory-efficient**: Scan multi-GB XML files with limited buffer
 - 🧬 **Schema support**: Validate and serialize objects using XML Schema (XSD)
 - 🧼 **SOAP 1.1, 1.2 adapters**: Invoke web services directly from WSDL + plain JS objects
-- 🛠️ **Flexible output**: Format, patch, or transform XML with configurable options
+- 🖨️ **Flexible output**: Format, patch, or transform XML with configurable options
 - 🎏 **Stream-ready**: Works with Node.js streams, async iterators, and event emitters
 
 ---
