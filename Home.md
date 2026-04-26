@@ -147,7 +147,7 @@ Node.js lacks built-in XML tooling comparable to Java's JAXB/JAX-WS. While many 
 
 - ✅ Minimal computing resources  
 - ✅ Minimal application code  
-- ✅ Minimal external dependencies  
+- ✅ (Almost no)[https://www.npmjs.com/package/xml-toolkit?activeTab=dependencies] external dependencies  
 
 All in a pure JavaScript implementation.
 
