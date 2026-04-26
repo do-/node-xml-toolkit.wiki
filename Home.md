@@ -92,19 +92,6 @@ const formatted = new XMLParser()
   });
 ```
 
-### Patch XML Content On-the-Fly
-
-```js
-const { XMLReader } = require('xml-toolkit');
-
-let result = '';
-for await (const node of new XMLReader().process(xmlSource)) {
-  result += node.isCharacters && node.parent.localName === 'Placeholder'
-    ? replacementValue
-    : node.xml;
-}
-```
-
 ### Serialize Objects to XML (via XSD)
 
 ```js
