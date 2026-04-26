@@ -14,7 +14,7 @@
 
 ## ✨ Features
 
-- 🔄 **Dual parsing modes**: Fast synchronous parser for small documents; streaming asynchronous parser for large files
+- ♊︎ **Dual parsing modes**: Fast synchronous parser for small documents; streaming asynchronous parser for large files
 - 📦 **Memory-efficient**: Scan multi-GB XML files with limited buffer
 - 🧩 **Schema support**: Validate and serialize objects using XML Schema (XSD)
 - 🧼 **SOAP 1.1, 1.2 adapters**: Invoke web services directly from WSDL + plain JS objects
