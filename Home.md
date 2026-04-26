@@ -17,7 +17,7 @@
 - 🔄 **Dual parsing modes**: Fast synchronous parser for small documents; streaming asynchronous parser for large files
 - 📦 **Memory-efficient**: Scan multi-GB XML files with limited buffer
 - 🧩 **Schema support**: Validate and serialize objects using XML Schema (XSD)
-- 🔌 **SOAP 1.1 adapter**: Invoke web services directly from WSDL + plain JS objects
+- 🧼 **SOAP 1.1, 1.2 adapters**: Invoke web services directly from WSDL + plain JS objects
 - 🛠️ **Flexible output**: Format, patch, or transform XML with configurable options
 - 🎏 **Stream-ready**: Works with Node.js streams, async iterators, and event emitters
 
@@ -142,7 +142,7 @@ req.end();
 | `XMLReader`        | Streaming parser with filtering & mapping    | Async/Stream |
 | `XMLNode`          | DOM-like node representation + utilities     | Both       |
 | `XMLSchemata`      | XSD-based validation & object→XML serialization | Sync    |
-| `SOAP11`           | SOAP 1.1 client adapter using WSDL           | Sync setup |
+| `SOAP`             | SOAP adapter using WSDL                      | Sync setup |
 
 ---
 
