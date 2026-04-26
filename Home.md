@@ -142,7 +142,7 @@ req.end();
 | `XMLReader`        | Streaming parser with filtering & mapping    | Async/Stream |
 | `XMLNode`          | DOM-like node representation + utilities     | Both       |
 | `XMLSchemata`      | XSD-based validation & object→XML serialization | Sync    |
-| `SOAP`             | SOAP adapter using WSDL                      | Sync setup |
+| [`SOAP`](https://do-.github.io/node-xml-toolkit/chapter_09.html#version-selection)             | SOAP adapter using WSDL                      | Sync setup |
 
 ---
 
