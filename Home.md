@@ -140,7 +140,7 @@ req.end();
 |--------------------|----------------------------------------------|------------|
 | `XMLParser`        | Synchronous full-document parsing            | Sync       |
 | `XMLReader`        | Streaming parser with filtering & mapping    | Async/Stream |
-| `XMLNode`          | DOM-like node representation + utilities     | Both       |
+| [`XMLNode`](https://github.com/do-/node-xml-toolkit/wiki/XMLNode)          | DOM-like node representation + utilities     | Both       |
 | `XMLSchemata`      | XSD-based [validation](https://do-.github.io/node-xml-toolkit/chapter_03.html#34-optional-validation-with-xmlschemata) & object→XML [serialization](https://do-.github.io/node-xml-toolkit/chapter_08.html) | Both    |
 | [`SOAP`](https://do-.github.io/node-xml-toolkit/chapter_09.html#version-selection)             | SOAP adapter using WSDL                      | Sync setup |
 
