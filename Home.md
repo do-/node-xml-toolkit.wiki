@@ -1,7 +1,7 @@
 # node-xml-toolkit
 
 ![workflow](https://github.com/do-/node-xml-toolkit/actions/workflows/main.yml/badge.svg)
-![Jest coverage](./badges/coverage-jest%20coverage.svg)
+![Jest coverage](https://github.com/do-/node-xml-toolkit/blob/main/badges/coverage-jest%20coverage.svg)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/do-/node-xml-toolkit)
 [![npm version](https://img.shields.io/npm/v/xml-toolkit.svg)](https://www.npmjs.com/package/xml-toolkit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
