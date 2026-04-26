@@ -174,17 +174,15 @@ MIT © [do-](https://github.com/do-)
 - [GitHub Repository](https://github.com/do-/node-xml-toolkit)  
 - [npm Package](https://www.npmjs.com/package/xml-toolkit)  
 - [Documentation](https://do-.github.io/node-xml-toolkit)
-
-*Keywords*: `xml` `soap` `xsd` `wsdl` `sax` `streaming` `parser` `nodejs`
-
-# References
-* W3C specifications
-  * [XML](https://www.w3.org/TR/xml/)
-  * [DOM](https://www.w3.org/TR/WD-DOM/)
-  * [Namespaces in XML](https://www.w3.org/TR/xml-names/)
-    * James Clark's [explanation](http://www.jclark.com/xml/xmlns.htm)
-  * XML Schema Definition Language
-    * [Part 1: Structures](https://www.w3.org/TR/xmlschema11-1/)
-    * [Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
-* [The original SAX Project](http://www.saxproject.org/)
-* [StAX: JSR-000173 Streaming API for XML Specification 1.0](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)
+- More References on Topic:
+  - W3C specifications
+    - [XML](https://www.w3.org/TR/xml/)
+    - [DOM](https://www.w3.org/TR/WD-DOM/)
+    - [Namespaces in XML](https://www.w3.org/TR/xml-names/)
+      - James Clark's [explanation](http://www.jclark.com/xml/xmlns.htm)
+    - XML Schema Definition Language
+      - [Part 1: Structures](https://www.w3.org/TR/xmlschema11-1/)
+      - [Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
+    - About SAX:
+      - [The original SAX Project](http://www.saxproject.org/)
+      - [StAX: JSR-000173 Streaming API for XML Specification 1.0](https://download.oracle.com/otndocs/jcp/streaming_xml-1.0-fr-spec-oth-JSpec/)
